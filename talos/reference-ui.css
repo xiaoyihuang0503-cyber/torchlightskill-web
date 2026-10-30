@@ -200,3 +200,7 @@ main.game-screen:is(.mobile-landscape, .mobile-portrait) .decision-event.special
   .reference-marker-card { padding: 10px; }
   .reference-marker-tooltip { max-height: calc(100dvh - 24px); overflow-y: auto; }
 }
+
+.reward-return{position:fixed;z-index:200;top:72px;left:50%;transform:translateX(-50%);box-shadow:0 3px 22px #000;min-height:44px;}
+.reward-return[hidden]{display:none;}
+#round-refresh{margin:12px 0;}

@@ -1,5 +1,5 @@
-import {SPECIES,TOOLS} from './rules.js?v=0.6.8-1';
-import {seedNumber} from './engine.js?v=0.6.14-1';
+import {SPECIES,TOOLS} from './rules.js?v=0.6.18-20261030';
+import {seedNumber} from './engine.js?v=0.6.18-20261030';
 
 export const CHALLENGE_V2='talos-original-contract-v2';
 

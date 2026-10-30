@@ -1,0 +1,37 @@
+/* One flat coordinate plane for drawing, hit targets and recognition ROIs. */
+.game-stage.flat-reference{background:radial-gradient(ellipse at 50% 35%,#3c3529,#171713 65%,#080a09);}
+.flat-reference::before{background:repeating-linear-gradient(0deg,transparent 0 4cqw,#0004 4.05cqw 4.12cqw),repeating-linear-gradient(90deg,transparent 0 7cqw,#0004 7.05cqw 7.12cqw);}
+.flat-reference .scene-shell{inset:0;width:100%;height:100%;perspective:none;z-index:2;pointer-events:none}
+.flat-reference .arena#prison-scene{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;box-shadow:none;transform:none;transform-style:flat}
+.flat-reference .arena#prison-scene::before{inset:22% 31% 43%;border:1cqw ridge #343532;background:repeating-linear-gradient(90deg,#353732 0 3cqw,#252825 3.05cqw 3.15cqw);box-shadow:inset 0 0 3cqw #000a;}
+.flat-reference #board{position:absolute;inset:0;display:block;transform:none;transform-style:flat;width:100%;height:100%;pointer-events:none}
+.flat-reference .courtyard,.flat-reference .scene-ambient{display:none}
+.flat-reference #board .room{position:absolute;display:block;transform:none!important;transform-style:flat;pointer-events:auto;padding:0;border:.42cqw ridge #555b54;background:linear-gradient(#242b29,#171d1c);box-shadow:inset 0 0 1.2cqw #000,0 .3cqw .3cqw #0009;transition:filter .15s,box-shadow .15s}
+.flat-reference #board .room:hover,.flat-reference #board .room:focus-visible{border-color:#cabf9f;outline:1px solid #f4d99b;outline-offset:1px;filter:brightness(1.2)}
+.flat-reference #board .room.selected,.flat-reference #board .room.candidate{border-color:#e3c992;box-shadow:0 0 .7cqw #e1b45a88,inset 0 0 .8cqw #a77d3833}
+.flat-reference #board .room.pair-target{border-color:#b2e0a6;box-shadow:0 0 .8cqw #76d77788}
+.flat-reference #board .room .cell-door{display:none}
+.flat-reference #board .room .cell-lock{top:auto;bottom:0;height:19%;width:13%;left:43.5%}
+.flat-reference #board .room .portrait{position:absolute;inset:6% 25% 25%;opacity:1;transform:none;clip-path:polygon(0 0,100% 0,100% 83%,50% 100%,0 83%)}
+.flat-reference #board .room-number{top:-1.25cqw;bottom:auto;left:50%;color:#ded9c8;font-size:1cqw}
+.flat-reference #board .room:nth-of-type(n+9):nth-of-type(-n+14) .room-number{top:auto;bottom:-1.4cqw}
+.flat-reference #board .room[data-room="6"] .room-number,.flat-reference #board .room[data-room="7"] .room-number{top:40%;left:auto;right:-1.3cqw;transform:none}
+.flat-reference #board .room[data-room="14"] .room-number,.flat-reference #board .room[data-room="15"] .room-number{top:40%;left:-1.5cqw;transform:none}
+.flat-reference #board .room .room-name{position:absolute;left:0;right:0;bottom:13%;font-size:.86cqw;text-shadow:0 2px 3px #000}
+.flat-reference #board .room .room-rarity{position:absolute;left:0;right:0;bottom:0;font-size:.76cqw;text-shadow:0 2px 3px #000}
+.flat-reference .game-decision{left:23%;top:69%;width:55%;height:26%}
+.flat-reference .scene-goal .goal-main{display:block;font-size:1.4cqw;color:#f1e2c6;font-weight:600}
+/* Portrait view letterboxes the entire calibration plane instead of cropping it. */
+main.game-screen.mobile-portrait .game-stage.flat-reference{width:100%;height:auto;aspect-ratio:16/9}
+/* Optional live geometry shares the frozen room plane; readable HTML stays above it. */
+.game-stage.flat-reference.ui-model-ready::before{z-index:1;background:linear-gradient(90deg,#050403df 0%,#080706a8 17%,transparent 23%,transparent 78%,#080706b8 84%,#050403e8 100%),linear-gradient(#0008,transparent 18%,transparent 62%,#0009)}
+.flat-reference.ui-model-ready .arena#prison-scene::before{display:none}
+.flat-reference.ui-model-ready #board .room{border:0;background:transparent;box-shadow:none;filter:none;outline:0}
+.flat-reference.ui-model-ready #board .room::before,.flat-reference.ui-model-ready #board .room::after,.flat-reference.ui-model-ready .cell-interior,.flat-reference.ui-model-ready .cell-lock,.flat-reference.ui-model-ready .cell-pedestal{display:none}
+.flat-reference.ui-model-ready .cell-empty{position:absolute;left:30%;top:20%;width:40%;height:60%;display:grid;place-items:center;color:#ded7c1;opacity:.65;text-shadow:0 1px 3px #000}
+.flat-reference.ui-model-ready #board .room:hover,.flat-reference.ui-model-ready #board .room:focus-visible{outline:2px solid #f4d99b;outline-offset:-2px}
+.flat-reference.ui-model-ready #board .room .room-name,.flat-reference.ui-model-ready #board .room .room-rarity{text-shadow:0 1px 2px #000,0 0 4px #000,0 0 8px #000}
+main.game-screen.mobile-landscape .game-stage.flat-reference{width:min(100cqw,177.77778cqh);height:auto;aspect-ratio:16/9}
+/* Keep action feedback inside the empty courtyard, clear of prisoner labels. */
+.game-stage.flat-reference .motion-status{left:33%;right:33%;top:26%;bottom:auto;max-height:18%;overflow:auto;pointer-events:auto;box-sizing:border-box}
+.game-stage.flat-reference .game-footer{color:#eee5d2;background:#090806ed;text-shadow:0 1px 2px #000;z-index:5}

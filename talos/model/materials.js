@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three/three.module.js';
+import * as THREE from '../vendor/three/three.module.js?v=0.6.18-20261030';
 
 // 所有表面均在本地生成；修改配色、噪声参数即可继续精修，无外部贴图依赖。
 const TEXTURE_SIZE = 256;

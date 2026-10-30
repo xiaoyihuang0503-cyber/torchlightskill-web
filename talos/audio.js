@@ -1,4 +1,4 @@
-import {isReference} from './reference-rules.js?v=0.6.14-1';
+import {isReference} from './reference-rules.js?v=0.6.18-20261030';
 
 const STORAGE_KEY='ss14-prison-audio-v1';
 const DEFAULTS=Object.freeze({enabled:true,sfx:true,voice:true,ambience:true,music:true,volume:.65,musicVolume:.8});

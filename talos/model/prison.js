@@ -1,5 +1,5 @@
-import * as THREE from '../vendor/three/three.module.js';
-import { createMaterials, makeLabelTexture } from './materials.js?v=0.6.4-1';
+import * as THREE from '../vendor/three/three.module.js?v=0.6.18-20261030';
+import { createMaterials, makeLabelTexture } from './materials.js?v=0.6.18-20261030';
 
 export const CELL_LAYOUT = Object.freeze([[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[5,1],[5,2],[5,3],[4,3],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1]].map(Object.freeze));
 export const DEFAULTS = Object.freeze({ seed:14, cellPitchX:3, cellPitchZ:3.2, wallHeight:1.25, environment:true, chains:true, props:true, labels:true });

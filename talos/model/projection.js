@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three/three.module.js';
+import * as THREE from '../vendor/three/three.module.js?v=0.6.18-20261030';
 
 /** Shared camera for the entire scene, including HTML interaction rectangles. */
 export function fitPrisonCamera(camera,width,height){

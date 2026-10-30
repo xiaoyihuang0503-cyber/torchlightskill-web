@@ -1,8 +1,15 @@
-import {TOOLS,GIFTS,SPECIES} from './rules.js?v=0.6.8-1';
+import {hasClientProgress,clientGoalState,trimClientDice} from './client-progress.js?v=0.6.18-20261030';
+import {hasClientRoute} from './client-route.js?v=0.6.18-20261030';
+import {isClient,clientToolAllowed,clientDayTools,clientPrimaryOpen} from './client-rules.js?v=0.6.18-20261030';
+import {TOOLS,GIFTS,SPECIES} from './rules.js?v=0.6.18-20261030';
+
+import {isRoundtable,toolCatalogue,destinationCount} from './roundtable.js?v=0.6.18-20261030';
+
+import {roundtablePrimaryOpen} from './roundtable-effects.js?v=0.6.18-20261030';
 
 // Known preview samples only. The host owns rooms, markers, events and RNG.
 // Callback hooks avoid importing either engine and keep those states intact.
-export const hasReferenceRewards=s=>s?.reference?.version==='public-preview-v3';
+export const hasReferenceRewards=s=>s?.reference?.version==='public-preview-v3'||isRoundtable(s);
 const ids=items=>items.map(item=>item.id);
 const toolIds=ids(TOOLS),giftIds=ids(GIFTS);
 const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length===keys.length&&keys.every(key=>Object.hasOwn(value,key));
@@ -14,17 +21,20 @@ export function referenceRerollBlockReason(s){
 }
 
 function rewardRecord(s,kind,source,inmateId,options){
-  const record={id:`r${s.reference.rewardRecords.length+1}`,kind,source,inmateId,day:s.day,options:[...options],status:options.length?'pending':'exhausted',chosen:null,chosenDay:null};
+  const record={id:`r${s.reference.rewardRecords.length+1}`,kind,source,inmateId,day:s.day,options:[...options],status:options.length?'pending':'exhausted',chosen:null,chosenDay:null,...(isRoundtable(s)?{refreshes:0}:{})};
   s.reference.rewardRecords.push(record);
   if(options.length)s.pending.push({kind,options:[...options],source:'referenceSample',rewardId:record.id});
   return record;
 }
 export function queueReferenceMilestone(s,p,hooks){
-  if(!hasReferenceRewards(s)||s.goalIndex||p.tier<4)return;
+  if(hasClientProgress(s)){
+    if(p?.tier>=4)s.reference.progress.reachedExquisite=true;
+    if(s.goalIndex||!clientGoalState(s).complete)return;
+  }else if(!hasReferenceRewards(s)||s.goalIndex||p.tier<4)return;
   s.goalIndex=1;
-  const options=hooks.shuffle(s,toolIds.filter(id=>!owns(s,id))).slice(0,3);
-  rewardRecord(s,'tool','goal',p.id,options);
-  hooks.log(s,options.length?'至臻目标达成：从已展示刑具样本中选择一件；三选一与等权抽样为练习策略。':'至臻目标达成：已展示刑具样本全部持有，不生成空的奖励选择。');
+  const options=hooks.shuffle(s,ids(toolCatalogue(s)).filter(id=>!owns(s,id)&&(!isClient(s)||clientToolAllowed(s,id)))).slice(0,3);
+  rewardRecord(s,'tool','goal',hasClientProgress(s)?null:p.id,options);
+  hooks.log(s,hasClientProgress(s)?`${clientGoalState(s).name}达成：${options.length?'选择一件刑具，随后继续培养绮彩。':'当前没有可领取的刑具。'}`:options.length?'至臻目标达成：从已展示刑具样本中选择一件；三选一与等权抽样为练习策略。':'至臻目标达成：已展示刑具样本全部持有，不生成空的奖励选择。');
 }
 export function queueReferenceTreasure(s,p,hooks){
   const record=rewardRecord(s,'gift','rainbow',p.id,giftIds);
@@ -36,10 +46,18 @@ export function chooseReferenceReward(s,id,hooks){
   const pending=s.pending.shift(),record=s.reference.rewardRecords.find(record=>record.id===pending.rewardId);
   record.status='chosen';record.chosen=id;record.chosenDay=s.day;
   if(pending.kind==='tool'){
-    s.tools.push(id);hooks.log(s,`获得刑具：${TOOLS.find(tool=>tool.id===id).name}。刑具保留，并在满足对应条件时持续生效。`);
-    if(id==='fire'&&s.phase==='patrol'){
-      const count=Math.max(1,s.config.destinations-1);
-      s.destinations=s.destinations.slice(0,count);hooks.log(s,'刑具·火刑柱生效：本日尚未巡监的目的地减少一项，保留原选项顺序，不重新随机。');
+    s.tools.push(id);hooks.log(s,`获得刑具：${toolCatalogue(s).find(tool=>tool.id===id).name}。刑具保留，并在满足对应条件时持续生效。`);
+    if(isClient(s))for(const queued of s.pending.filter(p=>p.kind==='tool')){
+      const retained=queued.options.filter(option=>!owns(s,option)&&clientToolAllowed(s,option));
+      if(retained.length===queued.options.length)continue;
+      const replacements=hooks.shuffle(s,ids(toolCatalogue(s)).filter(option=>!owns(s,option)&&!retained.includes(option)&&clientToolAllowed(s,option)));
+      queued.options=[...retained,...replacements.slice(0,3-retained.length)];
+      s.reference.rewardRecords.find(r=>r.id===queued.rewardId).options=[...queued.options];
+      hooks.log(s,'其他待领刑具已移除重复或互斥候选，并按本地练习等权补满；不消耗刷新次数。');
+    }
+    if(['fire',...(isRoundtable(s)?['forged','whip']:[])].includes(id)&&s.phase==='patrol'){
+      const count=destinationCount(s);
+      if(hasClientProgress(s))trimClientDice(s,count);else s.destinations=s.destinations.slice(0,count);hooks.log(s,`刑具·${toolCatalogue(s).find(t=>t.id===id).name}生效：本日尚未巡监的目的地减少一项，保留原选项顺序，不重新随机。`);
     }
     return;
   }
@@ -87,6 +105,7 @@ export function referenceEatToolPlan(s,{code,beforeCount,afterCount,baseGain},ho
     if(effect==='saw'&&owns(s,'saw')&&hooks.random(s)<.25){gain++;hooks.log(s,'刑具·锈锯触发：额外升 1 阶（25%为练习概率）。');}
     if(effect==='revenge'&&owns(s,'revenge')&&hooks.random(s)<.3)revenge=true;
   }
+  if(isRoundtable(s)&&owns(s,'whip')&&hooks.random(s)<.35){gain++;hooks.log(s,'刑具·棘刺铁鞭触发：额外升 1 阶。');}
   return {gain,revenge};
 }
 export function referenceAfterEat(s,inmateId,revenge,hooks){
@@ -100,6 +119,12 @@ export function referenceAfterEat(s,inmateId,revenge,hooks){
   hooks.log(s,`刑具·复仇者之匣触发：${room.id+1} 号补入当前代号可吃的同阶目标；不连带其他开门效果（30%为练习概率）。`);
 }
 export function referencePrimaryOpen(s,roomId,hooks){
+  clientPrimaryOpen(s,roomId,hooks);
+  roundtablePrimaryOpen(s,hooks);
+  if(isRoundtable(s)){
+    if(owns(s,'badge')&&hooks.random(s)<.25){hooks.promote(s,s.rooms[roomId],1);hooks.log(s,'刑具·重刑铭牌触发：当前囚犯升 1 阶。');}
+    if(owns(s,'forged')&&hooks.random(s)<.5){const pool=s.rooms.filter(r=>r.status==='closed');if(pool.length){const r=pool[Math.floor(hooks.random(s)*pool.length)];hooks.extraOpen(s,r.id);hooks.log(s,`刑具·伪造钥匙触发：额外开启 ${r.id+1} 号，不触发其他效果。`);}}
+  }
   if(!owns(s,'keys')||hooks.random(s)>=.8)return;
   const neighbors=[roomId-1,roomId+1].map(id=>s.config.circularNeighbors?(id+16)%16:id).filter(id=>id>=0&&id<16);
   let opened=0;for(const id of neighbors)if(s.rooms[id].status==='closed'){hooks.extraOpen(s,id);opened++;}
@@ -111,9 +136,11 @@ export function referenceRerollInmate(s,before,hooks){
   let tier=hooks.weighted(s,weights);const code=SPECIES[hooks.weighted(s,s.config.codeWeights)].id;
   if(owns(s,'fire')&&(s.config.fireEligibility==='before'?before.tier:tier)<3&&hooks.random(s)<.4){tier=3;hooks.log(s,'刑具·火刑柱触发：更换后的囚犯调整为传奇（40%为练习概率）。');}
   if(owns(s,'rope'))hooks.log(s,'刑具·绞首绳生效：更换排除普通和魔法；代号仍随机。');
-  return hooks.inmate(s,code,tier);
+  if(isRoundtable(s)&&owns(s,'iron'))hooks.log(s,'刑具·铁杵生效：更换保留原代号。');
+  return hooks.inmate(s,isRoundtable(s)&&owns(s,'iron')?before.code:code,tier);
 }
 export function referenceDayTools(s,hooks){
+  clientDayTools(s,hooks);
   if(!owns(s,'nest'))return;
   const available=s.rooms.filter(room=>room.status==='closed'&&!room.nest);if(!available.length)return;
   const room=available[Math.floor(hooks.random(s)*available.length)];room.nest={due:s.day+s.config.nestDays,source:'referenceTool'};
@@ -121,13 +148,15 @@ export function referenceDayTools(s,hooks){
 }
 
 export function validateReferenceRewards(s){
+  const toolIds=ids(toolCatalogue(s)),round=isRoundtable(s);
   const fail=()=>{throw new Error('样本刑具、珍藏或奖励队列记录无效');};
   if(!Array.isArray(s.tools)||new Set(s.tools).size!==s.tools.length||s.tools.some(id=>!toolIds.includes(id))||!Array.isArray(s.pending)||!Array.isArray(s.reference.rewardRecords)||![0,1].includes(s.goalIndex)||!equal(s.config.goalTiers,[4]))fail();
+  if(isClient(s)&&s.tools.some(id=>!clientToolAllowed({...s,tools:s.tools.filter(t=>t!==id)},id)))fail();
   const records=s.reference.rewardRecords;
   let waiting=false;
   for(const [i,record] of records.entries()){
     const pool=record.kind==='tool'?toolIds:giftIds;
-    if(!exact(record,['id','kind','source','inmateId','day','options','status','chosen','chosenDay'])||record.id!==`r${i+1}`||!['tool','gift'].includes(record.kind)||record.source!==(record.kind==='tool'?'goal':'rainbow')||!identity(record.inmateId,s)||!Number.isInteger(record.day)||record.day<1||record.day>s.day||!Array.isArray(record.options)||new Set(record.options).size!==record.options.length||record.options.some(id=>!pool.includes(id))||!['pending','chosen','exhausted'].includes(record.status))fail();
+    if(!exact(record,['id','kind','source','inmateId','day','options','status','chosen','chosenDay',...(round?['refreshes']:[])])||record.id!==`r${i+1}`||!['tool','gift'].includes(record.kind)||!(record.source===(record.kind==='tool'?'goal':'rainbow')||round&&record.kind==='tool'&&record.source==='initial')||!(round&&record.source==='initial'?record.inmateId===null&&record.day===1:hasClientProgress(s)&&record.source==='goal'?record.inmateId===null:identity(record.inmateId,s))||round&&(![0,1].includes(record.refreshes)||record.kind==='gift'&&record.refreshes!==0)||!Number.isInteger(record.day)||record.day<1||record.day>s.day||!Array.isArray(record.options)||new Set(record.options).size!==record.options.length||record.options.some(id=>!pool.includes(id))||!['pending','chosen','exhausted'].includes(record.status))fail();
     if(record.kind==='gift'&&!equal(record.options,giftIds))fail();
     if(record.kind==='tool'&&record.status!=='exhausted'&&record.options.length!==3)fail();
     if(record.status==='pending')waiting=true;else if(waiting&&record.status==='chosen')fail();
@@ -136,10 +165,10 @@ export function validateReferenceRewards(s){
     }else if(!record.options.length||record.status==='pending'&&(record.chosen!==null||record.chosenDay!==null)||record.status==='chosen'&&(!record.options.includes(record.chosen)||!Number.isInteger(record.chosenDay)||record.chosenDay<record.day||record.chosenDay>s.day))fail();
   }
   const goals=records.filter(record=>record.kind==='tool');
-  if(goals.length!==s.goalIndex||!equal(s.tools,goals.filter(record=>record.status==='chosen').map(record=>record.chosen)))fail();
+  if((round?goals.filter(r=>r.source==='goal').length:goals.length)!==s.goalIndex||round&&(goals.filter(r=>r.source==='initial').length!==1||records[0]?.source!=='initial')||!equal(s.tools,goals.filter(record=>record.status==='chosen').map(record=>record.chosen)))fail();
   const pending=records.filter(record=>record.status==='pending');
   if(pending.length!==s.pending.length||s.pending.some((item,index)=>!exact(item,['kind','options','source','rewardId'])||item.kind!==pending[index].kind||item.source!=='referenceSample'||item.rewardId!==pending[index].id||!equal(item.options,pending[index].options)))fail();
-  if(s.pending.length&&!['patrol','manage','event'].includes(s.phase))fail();
+  if(s.pending.length&&!['patrol','manage','event',...(hasClientRoute(s)?['goal','interrogation','interrogationReward']:[])].includes(s.phase))fail();
   const gifts=records.filter(record=>record.kind==='gift');
   if(gifts.length!==s.rainbow.length||!Array.isArray(s.reference.treasures)||s.reference.treasures.length!==gifts.length||new Set(gifts.map(record=>record.inmateId)).size!==gifts.length)fail();
   for(const [index,treasure] of s.reference.treasures.entries()){
@@ -151,4 +180,27 @@ export function validateReferenceRewards(s){
 export function referenceRewardsView(s){
   const records=structuredClone(s.reference.rewardRecords);
   return {rewardRecords:records,rewardSummary:{enabled:true,goalReached:s.goalIndex===1,toolRewards:records.filter(record=>record.kind==='tool').length,giftRewards:records.filter(record=>record.kind==='gift').length,pending:s.pending.length,chosen:records.filter(record=>record.status==='chosen').length,catalogue:'displayed_samples',completeCatalogue:false,rerollBlockReason:referenceRerollBlockReason(s)}};
+}
+
+export function queueInitialTool(s,hooks){
+  rewardRecord(s,'tool','initial',null,hooks.shuffle(s,ids(toolCatalogue(s))).slice(0,3));
+  hooks.log(s,'开局刑具：先选择一件刑具，再巡监。候选样本等权；每次可免费刷新一次为练习设置。');
+}
+export function canRefreshReferenceReward(s){
+  const pending=s.pending[0];
+  return isRoundtable(s)&&pending?.kind==='tool'&&s.reference.rewardRecords.find(r=>r.id===pending.rewardId)?.refreshes===0;
+}
+export function refreshReferenceReward(s,hooks){
+  if(!canRefreshReferenceReward(s))throw new Error('本次刑具已经刷新或当前无刑具选择');
+  const pending=s.pending[0],record=s.reference.rewardRecords.find(r=>r.id===pending.rewardId);
+  const pool=ids(toolCatalogue(s)).filter(id=>!owns(s,id)&&!pending.options.includes(id)&&(!isClient(s)||clientToolAllowed(s,id)));
+  const options=hooks.shuffle(s,pool).slice(0,3);
+  if(options.length!==3)throw new Error('没有足够的新刑具候选');
+  pending.options=options;record.options=[...options];record.refreshes=1;
+  hooks.log(s,'刷新刑具：更换三项候选，本次刷新已用完（免费一次为练习设置）。');
+}
+export function referenceConsumedRoom(s,roomId,hooks){
+  if(isRoundtable(s)&&owns(s,'cage')&&hooks.random(s)<.4&&s.rooms[roomId].status==='closed'){
+    hooks.extraOpen(s,roomId);hooks.log(s,`刑具·拥挤兽笼触发：重新开启 ${roomId+1} 号，不触发其他效果。`);
+  }
 }
