@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; worker-src 'none'; img-src 'self'; style-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#101113">
+  <title>火炬导师 · 界面预览</title>
+  <link rel="icon" href="./mentor-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./mentor-mark.svg" width="28" height="28" alt="">
+      <span class="brand-name">火炬导师</span>
+      <span class="preview-label">界面预览</span>
+    </div>
+    <a class="back-link" href="/">工具箱首页</a>
+  </header>
+
+  <main>
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="portrait">
+        <img src="/assets/torchlight-mentor-avatars/mentors/mia.png" width="602" height="1274" alt="">
+      </div>
+      <p class="greeting">我是米娅，你的火炬导师</p>
+      <h1 id="welcome-title">这次，有人更了解你的卡点了</h1>
+      <p class="intro">从英雄、主技能和卡点开始，先看依据，再改配置。</p>
+    </section>
+
+    <section class="composer" aria-label="提问预览">
+      <p class="composer-status" id="preview-status">模型问答、账号连接、角色采集和定时任务暂停</p>
+      <div class="composer-field">
+        <label for="sample">示例问题</label>
+        <textarea id="sample" rows="2" disabled aria-describedby="preview-status">我打 K8 总是暴毙，先查哪里？</textarea>
+        <button class="send" type="button" disabled aria-label="发送（预览中停用）">
+          <span aria-hidden="true">↑</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="task-cards" aria-label="导师用途">
+      <article class="task-card task-card-primary">
+        <h2>完整看号</h2>
+        <p>核对角色配置，找出最值得改的地方。</p>
+      </article>
+      <article class="task-card">
+        <h2>参考对比</h2>
+        <p>用同英雄、同主技能的构筑作参考，查看配置差异。</p>
+      </article>
+      <article class="task-card">
+        <h2>换装复查</h2>
+        <p>对照新旧配置和实战表现，确认这次换装有没有改善。</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
