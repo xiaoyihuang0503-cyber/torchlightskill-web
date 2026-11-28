@@ -1,0 +1,288 @@
+:root {
+  color-scheme: dark;
+  --ink: #101113;
+  --surface: #1c1d22;
+  --raised: #25262c;
+  --border: #393a42;
+  --text: #f2f2f5;
+  --muted: #a1a1ab;
+  --accent: #775cfe;
+  --accent-text: #c3b8ff;
+  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 100%, var(--raised), transparent 75%), var(--ink);
+  color: var(--text);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px clamp(16px, 3.2vw, 48px);
+  border-bottom: 1px solid #24252a;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand img {
+  flex: none;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.preview-label {
+  padding: 3px 8px;
+  border: 1px solid #48406a;
+  border-radius: 6px;
+  background: #211c34;
+  color: var(--accent-text);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.back-link {
+  padding-block: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.back-link:hover, .back-link:focus-visible {
+  color: var(--text);
+}
+
+.back-link:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+}
+
+main {
+  width: min(884px, calc(100% - 64px));
+  margin-inline: auto;
+  padding: 48px 0 64px;
+}
+
+.welcome {
+  margin-bottom: 64px;
+  text-align: center;
+}
+
+.portrait {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 8px 32px #0006;
+}
+
+.portrait img {
+  position: absolute;
+  /* Face framing from the 64 px mentor portrait in the Harness welcome. */
+  inset: -15.63% auto auto -43.75%;
+  width: 265.63%;
+  height: 562.51%;
+  object-fit: contain;
+}
+
+.greeting {
+  margin: 0;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+h1 {
+  margin: 5px 0 8px;
+  font-size: clamp(24px, 3.1vw, 38px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.composer {
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--raised);
+}
+
+.composer-status {
+  margin: 0;
+  padding: 8px 14px 10px;
+  color: #c7c4d0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.composer-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 16px;
+  padding: 16px 18px;
+  border: 1px solid #31323a;
+  border-radius: 19px;
+  background: #17181c;
+}
+
+.composer-field label {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.composer-field textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  opacity: 1;
+  resize: none;
+  font: inherit;
+  line-height: 1.5;
+  -webkit-text-fill-color: var(--text);
+}
+
+.send {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #4c3d7e;
+  border-radius: 50%;
+  background: #32274c;
+  color: var(--accent-text);
+  opacity: 1;
+  font: 24px / 1 system-ui, sans-serif;
+}
+
+.task-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.task-card {
+  min-height: 136px;
+  padding: 22px;
+  border: 1px solid #484065;
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.task-card-primary {
+  border-color: var(--accent);
+}
+
+.task-card h2 {
+  margin: 0 0 9px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.task-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+@media (max-width: 599px) {
+  .topbar {
+    padding-block: 12px;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brand img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  main {
+    width: calc(100% - 32px);
+    padding-block: 28px;
+  }
+
+  .welcome {
+    margin-bottom: 30px;
+  }
+
+  .portrait {
+    width: 104px;
+    height: 104px;
+    margin-bottom: 14px;
+  }
+
+  .greeting {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .intro {
+    font-size: 14px;
+  }
+
+  .composer-status {
+    padding-inline: 10px;
+  }
+
+  .composer-field {
+    padding: 12px;
+  }
+
+  .task-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .task-card {
+    min-height: 88px;
+    padding: 15px 16px;
+  }
+
+  .task-card h2 {
+    margin-bottom: 4px;
+  }
+}
