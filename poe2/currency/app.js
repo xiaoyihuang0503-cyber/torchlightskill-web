@@ -159,7 +159,7 @@
   'use strict';
 
   const EXPECTED_SEASON = '瓦尔克拉斯征服者';
-  const DATA_URL = './data.json?v=8cd465bf30';
+  const DATA_URL = './data.json?v=733b1fbd57';
   const PULSE_URL = '../market/pulse.json';
   const THEME_KEY = 'poe.theme';
   const PIN_PREFIX = 'poe2.currency.pins.v1:';
@@ -1172,6 +1172,9 @@
       searchParts.push(m.name, m.how);
     });
     const runeshapes=normalizedShapes(raw.runeshapes);
+    const catalyst=raw.catalyst && ['珠宝','戒指或项链'].includes(raw.catalyst.target) &&
+      typeof raw.catalyst.alternate==='string' && SAFE_ID_RE.test(raw.catalyst.alternate)
+        ? {target:raw.catalyst.target,alternate:raw.catalyst.alternate} : null;
     if(runeshapes.length) searchParts.push('维金残片 先祖秘藏 符文组合',...runeshapes.map(shape=>shape.glyphs.length+'槽'));
 
     return {
@@ -1186,6 +1189,7 @@
       intro: cleanStr(raw.intro) || '',
       steps: steps,
       runeshapes: runeshapes,
+      catalyst: catalyst,
       materials: materials,
       risk: cleanStr(raw.risk) || '',
       repeat: cleanStr(raw.repeat) || '',
@@ -1646,6 +1650,10 @@
       pricedCount +
       ' 件可比价' +
       (localCount > 0 && state.seasonValid ? '（含 ' + localCount + ' 件本机填价）' : '');
+    if (visible.length && !pricedCount && state.seasonValid && !state.cacheStatus &&
+        !state.items.some(v=>v.sellD!==null)) {
+      els.ledgerSummary.textContent=visible.length+' / '+state.items.length+' 件 · 暂无公开价，填价后排序';
+    }
     if (byRuns) {
       const known=visible.filter(e=>e.stat).length;
       els.ledgerSummary.textContent=known+' / '+visible.length+' 条路线有复刷记录';
@@ -1953,13 +1961,15 @@
     // Body
     clearNode(els.drawerBody);
     const from = history.state && state.itemById.get(history.state.from);
-    if (from && (from.materials.some(m => m.name === item.name) || item.materials.some(m => m.name === from.name))) {
+    if (from && (from.materials.some(m => m.name === item.name) || item.materials.some(m => m.name === from.name) || item.catalyst?.alternate===from.id)) {
       const back = el('button','row-btn part-back','← 返回' + from.name);
       back.type = 'button';
       back.addEventListener('click', () => history.back());
       els.drawerBody.appendChild(back);
     }
 
+    const pair=catalystPair(item);
+    if(pair)els.drawerBody.appendChild(pair);
     // Intro
     if (item.intro) {
       els.drawerBody.appendChild(el('p', 'drawer-intro', item.intro));
@@ -2290,6 +2300,37 @@
     return sec;
   }
 
+  function catalystPair(item) {
+    if(!item.catalyst)return null;
+    const other=state.itemById.get(item.catalyst.alternate);
+    if(!other || other===item || other.catalyst?.alternate!==item.id ||
+       other.catalyst.target===item.catalyst.target ||
+       other.name.replace(/^精炼/,'')!==item.name.replace(/^精炼/,''))return null;
+    const group=el('div','catalyst-pair');
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label','按使用部位选择催化剂');
+    const options=item.catalyst.target==='珠宝'?[other,item]:[item,other];
+    options.forEach(dest=>{
+      const p=resolvePricing(dest,state.nowMs,true);
+      const tab=el('button','catalyst-tab');
+      tab.type='button';tab.dataset.variant=dest.id;
+      tab.setAttribute('aria-pressed',String(dest.id===item.id));
+      const pic=el('span','use-pic');renderIconInto(pic,dest);
+      const lines=el('span','');
+      lines.append(el('strong','',dest.catalyst.target),el('span','',dest.name));
+      const price=el('span','num variant-amount',(p.sellSource==='local'?'手填 ':'')+fmtD(p.effectiveSellD));
+      if(p.effectiveSellD===null)price.classList.add('no-value');
+      tab.append(pic,lines,price);
+      if(dest===item)tab.disabled=true;
+      else tab.addEventListener('click',()=>{
+        if(history.state?.from===dest.id)history.back();
+        else navigateToItem(dest.id,false,item.id);
+      });
+      group.appendChild(tab);
+    });
+    return group;
+  }
+
   // Reverse the same links as the materials panel. A listed use can be an
   // alternative route; it must never be counted as a guaranteed output.
   function buildUses(item,from) {
@@ -2297,7 +2338,7 @@
     if (!related.length) return null;
     const groups=new Map();
     related.forEach(dest=>{
-      const kind=dest.name.endsWith('的命运')?'命运':dest.category;
+      const kind=dest.name.endsWith('的命运')?'命运':dest.catalyst?'催化剂':dest.category;
       if(!groups.has(kind))groups.set(kind,[]);
       const p=resolvePricing(dest,state.nowMs,true);
       groups.get(kind).push({dest,price:p.effectiveSellD,own:p.sellSource==='local'});
@@ -2323,6 +2364,7 @@
     const tabs=el('div','use-tabs'),list=el('div','use-list');
     const pref=item.id+':use:',more=pref+'more';
     const options=Array.from(groups.keys());
+    if(groups.has('催化剂'))options.sort((a,b)=>Number(b==='催化剂')-Number(a==='催化剂'));
     let active=options.find(v=>state.openMaterials.has(pref+v)) || options[0];
     const buttons=new Map();
     if (options.length>1){
@@ -2345,7 +2387,7 @@
       clearNode(list);
       advice.textContent=item.id==='inscribed-ultimatum'
         ? (active==='命运'?'挑区域等级 75 以上的十关票。看票上的命运提示，决定第一段第十关打谁。':'灵核看掉落等级和结算奖励。目标要求 65 级时，区域等级 65 至 74 的七关票也能用，不必专买命运票。')
-        :'点目标看用法。部分路线也能用其他材料，单价不含消耗与掉率。';
+        : (active==='催化剂'?'普通版用在戒指、项链，精炼版用在珠宝。通货槽会随机出货。':'点目标看用法。部分路线也能用其他材料，单价不含消耗与掉率。');
       buttons.forEach((b,v)=>b.setAttribute('aria-pressed',String(active===v)));
       const all=groups.get(active);
       all.sort((a,b)=>(b.price??-1)-(a.price??-1));
