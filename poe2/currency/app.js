@@ -159,7 +159,7 @@
   'use strict';
 
   const EXPECTED_SEASON = '瓦尔克拉斯征服者';
-  const DATA_URL = './data.json?v=733b1fbd57';
+  const DATA_URL = './data.json?v=f4d00900f3';
   const PULSE_URL = '../market/pulse.json';
   const THEME_KEY = 'poe.theme';
   const PIN_PREFIX = 'poe2.currency.pins.v1:';
@@ -473,18 +473,18 @@
     // Only explicit one-round inputs count. Do not recurse into other recipes
     // or mistake a ticket earned at the end of a run for the price to enter it.
     return item.materials.filter(m => m.priceInput).map(m => {
-      const target = state.itemByName.get(m.name);
+      const target = !m.manualOnly && state.itemByName.get(m.name);
       const sale = target && target.id !== item.id ? resolvePricing(target, nowMs, true) : null;
-      const embedded = allowSnapshot && isValidAmount(m.unitD) ? m.unitD : null;
+      const embedded = !m.manualOnly && allowSnapshot && isValidAmount(m.unitD) ? m.unitD : null;
       const unit = sale && sale.effectiveSellD !== null ? sale.effectiveSellD : embedded;
-      return { name: m.name, count: m.count, unit: unit, local: !!sale && sale.sellSource === 'local' };
+      return { name: m.name, count: m.count, unit: unit, manualOnly: m.manualOnly, local: !!sale && sale.sellSource === 'local' };
     });
   }
 
   function sumIngredients(parts) {
     if (!parts.length || parts.some(p => !Number.isSafeInteger(p.count) || p.count <= 0 || !isValidAmount(p.unit))) return null;
     const total = parts.reduce((n,p) => n + p.count * p.unit, 0);
-    return isValidAmount(total) ? Number(total.toFixed(8)) : null;
+    return isValidAmount(total) ? Number(total.toPrecision(14)) : null;
   }
 
   function resolvePricing(item, nowMs, unitOnly) {
@@ -533,7 +533,7 @@
     } else if (state.seasonValid && calculated !== null) {
       effectiveCostD = calculated;
       costSource = 'materials';
-    } else if (!parts.length && publicCostD !== null && state.seasonValid && isFresh) {
+    } else if (!unitOnly && !parts.length && publicCostD !== null && state.seasonValid && isFresh) {
       effectiveCostD = publicCostD;
       costSource = 'public';
     }
@@ -1145,7 +1145,8 @@
             const count = typeof m.count === 'number' && Number.isFinite(m.count) && m.count > 0 ? m.count : null;
             const how = cleanStr(m.how);
             return { name: mName, count: count, how: how, icon:safeIconPath(m.icon),
-              priceInput:m.priceInput === true, unitD:isValidAmount(m.unitD) ? m.unitD : null };
+              priceInput:m.priceInput === true, manualOnly:m.manualOnly === true,
+              unitD:isValidAmount(m.unitD) ? m.unitD : null };
           })
           .filter(Boolean)
       : [];
@@ -2039,11 +2040,95 @@
     }
   }
 
+  // Compare mutually exclusive ways to reach the same boss. Only the amount explicitly
+  // selected by the player can replace a per-run cost. None of these fields record sales.
+  function compareTicket(ritual, costField, refresh) {
+    const node=el('div','alt-ticket');
+    const route=ritual?'自己刷碎片':'自己修票';
+    const name=ritual?'君王之颅':'破损三耀之火';
+    const target=state.itemByName.get(name);
+    const quoted=target ? resolvePricing(target,Date.now(),true).effectiveSellD : null;
+    const title=el('div','parts-title');
+    title.append(el('strong','',route),el('small','',ritual?'与直接买 5 份二选一':'与买成品二选一'));
+    node.append(title);
+    function field(key, label, fallback, limit) {
+      const row=el('label','field alt-row');
+      const input=document.createElement('input');
+      input.name=key;
+      input.type='number';
+      input.min='0';
+      input.step=limit?'1':'any';
+      input.max=limit ? String(limit) : '1000000000';
+      input.inputMode=limit?'numeric':'decimal';
+      input.setAttribute('aria-label',label);
+      input.placeholder=fallback===null?'必填':String(fallback);
+      input.addEventListener('input',refresh);
+      row.append(el('span','',label),input);
+      node.append(row);
+      return () => {
+        const value=input.value===''?fallback:input.valueAsNumber;
+        input.setAttribute('aria-invalid',String(!input.validity.valid));
+        return input.validity.valid && isValidAmount(value) ? value : null;
+      };
+    }
+    const key=field('alt-key',name+' × 1（D）',quoted);
+    const maps=ritual && field('alt-maps','这一组开图总花费（D）',null);
+    const collected=ritual && field('alt-count','本组拿到几份（0–6）',5,6);
+    const info=el('div','alt-info');
+    const footer=el('div','parts-footer');
+    const total=el('output','num parts-total');
+    total.setAttribute('aria-live','polite');
+    const choose=el('button','row-btn','用这笔成本');
+    choose.type='button';
+    footer.append(total,choose);
+    const hint=ritual ?
+      '默认按拿齐 5 份算，少了就按上方单价补买，多出的留到下轮。开图总花费含本组所有引路石和额外耗材。自有头颅按现金支出可填 0。' :
+      '在维金锻砧用 1 件普通破损三耀之火修票。只比较材料费，自己去打欧罗什的时间另记。';
+    node.append(info,footer,el('div','workbench-note',hint));
+    let result=null;
+    function update(direct, unit) {
+      const actual=ritual ? collected() : 0;
+      const more=ritual && actual!==null ? Math.max(0,5-actual) : 0;
+      const lines=[{count:1,unit:key()}];
+      if(ritual)lines.push({count:1,unit:maps()});
+      if(more)lines.push({count:more,unit});
+      result=actual===null?null:sumIngredients(lines);
+      choose.disabled=result===null || !state.seasonValid;
+      total.textContent=result===null?'待补费用':'合计 '+fmtD(result);
+      const parts=[];
+      if(ritual && actual!==null)parts.push(more?'需补买 '+more+' 份':actual>5?'余 1 份留到下轮':'无需补买');
+      if(actual===null)parts.push('份数填 0 到 6 的整数');
+      else if(result===null)parts.push('缺少费用或输入超出范围，没花钱请填 0');
+      else if(direct===null)parts.push('填上方单价可比较');
+      else {
+        const delta=Number((direct-result).toPrecision(12));
+        parts.push(Math.abs(delta)<1e-12?'两种花费相同':(delta>0?route:'直接买票')+'少花 '+fmtD(Math.abs(delta)));
+      }
+      info.textContent=parts.join(' · ');
+    }
+    choose.addEventListener('click',()=>{
+      refresh();
+      if(result===null || !state.seasonValid)return;
+      costField.value=String(result);
+      costField.focus();
+      showToast('已填入'+route+'的成本，保存后生效');
+    });
+    return {node,update};
+  }
+
   function buildCostParts(item, pricing, costField) {
     const sheet = el('div', 'cost-parts');
-    const rune = item.category === '符文';
+    const rune = pricing.parts.some(p=>p.name==='萃取石');
+    const tome = pricing.parts.some(p=>p.manualOnly && p.name==='灵核');
+    const shield = pricing.parts.some(p=>p.manualOnly && p.name==='幻芒圣盾');
+    const gift = item.name === '启示孕育赠礼';
+    const single = pricing.parts.length === 1 ? pricing.parts[0] : null;
+    const ritual = single?.name==='暗影呼唤' && single.count===5;
+    const star = single?.name==='重铸三耀之火' && single.count===1;
     const ticket = item.method !== '合成';
-    const label = rune ? '卖一枚散件要买什么' : ticket ? '单次门票' : '合成一件要买什么';
+    const label = rune ? '卖一枚散件要买什么' : tome ? '尝试一次的耗材' :
+      ritual ? '直接买票 · 5 份开一场' : star ? '直接买票 · 1 件开一场' :
+      ticket ? '复刷一场的门票' : '合成一件要买什么';
     const title = el('div', 'parts-title');
     title.append(el('strong', '', label), el('small', '', '填买入单价 · D'));
     sheet.appendChild(title);
@@ -2059,7 +2144,7 @@
       input.max = '1000000000';
       input.inputMode = 'decimal';
       input.setAttribute('aria-label', part.name + '买入单价 D');
-      input.placeholder = part.unit === null ? '缺单价' : String(part.unit);
+      input.placeholder = part.manualOnly ? '填实付' : part.unit === null ? '缺单价' : String(part.unit);
       const subtotal = el('span', 'num part-value');
       row.append(name,input,subtotal);
       sheet.appendChild(row);
@@ -2070,6 +2155,7 @@
     const apply = el('button', 'row-btn', '填入单轮成本');
     apply.type = 'button';
     let amount = null;
+    let alternative = null;
     function refresh() {
       const values = inputs.map(({part, input, subtotal}) => {
         const value = input.value === '' ? part.unit : input.valueAsNumber;
@@ -2084,6 +2170,7 @@
       const missing = values.filter(p => p.unit === null).length;
       total.textContent = amount !== null ? '合计 ' + fmtD(amount) : missing ? '还缺 ' + missing + ' 项单价' : '请核对用量或单价';
       apply.disabled = amount === null || !state.seasonValid;
+      if (alternative) alternative.update(amount, values[0].unit);
     }
     inputs.forEach(({input})=>input.addEventListener('input', refresh));
     apply.addEventListener('click', () => {
@@ -2096,9 +2183,18 @@
     footer.append(total,apply);
     sheet.appendChild(footer);
     const message = rune ? '按单孔出售算三种材料，另加底材和交易开销。自用免萃取，第三项可填 0。' :
+      tome ? '手填本次选用的灵核价格。可能摧毁底材，花一份成本不保证出圣典。' :
+      shield ? '盾牌要未腐化并有空增幅器槽，按你找到的那一面填价。制作会消耗原盾。' :
+      gift ? '这笔只算 300 片。培育还需虫巢之血，别把赠礼当作成品裂隙石。' :
+      ritual ? '复刷算 5 份单价。首通交五种任务部件，打王不保证掉目标雕像。' :
+      star ? '按能交易的成品票算，首通任务版不计。畸变者可能掉其他物品。' :
       ticket ? '这里只计入场票。即使没掉目标，票也会消耗。' : '按上面的数量乘单价，其他开销可自行加到单轮成本。';
     const ref = pricing.parts.some(p=>p.unit !== null) ? '灰字沿用单件估价，实际买价可直接改。' : '材料单价仅用于这次试算。';
     sheet.appendChild(el('div','workbench-note', ref+message));
+    if (ritual || star) {
+      alternative = compareTicket(ritual, costField, refresh);
+      sheet.appendChild(alternative.node);
+    }
     refresh();
     return sheet;
   }
@@ -2145,7 +2241,7 @@
 
     // Cell 2: Cost per run
     const c2 = el('div', 'metric-cell');
-    c2.appendChild(el('span', 'metric-label', pricing.costSource === 'materials' ? (item.method === '合成' ? '单轮材料费' : '单张门票') : '单轮成本'));
+    c2.appendChild(el('span', 'metric-label', pricing.costSource === 'materials' ? (item.method === '合成' ? '单轮材料费' : '复刷票费') : '单轮成本'));
     const v2 = el('span', 'metric-val num');
     const s2 = el('span', 'metric-sub');
     if (pricing.effectiveCostD !== null) {
@@ -2164,7 +2260,8 @@
       const diff = Number((pricing.effectiveSellD - pricing.effectiveCostD).toFixed(8));
       c3.appendChild(el('span', 'metric-label', '出 1 件时的差额'));
       const v3 = el('span', 'metric-val num ' + (diff < 0 ? 'is-neg' : 'is-pos'), (diff > 0 ? '+' : '') + fmtNum(diff, Math.abs(diff) < 0.01 ? 8 : 4) + ' D');
-      c3.append(v3, el('span', 'metric-sub', item.method === '合成' ? '未扣额外开销' : '未计掉率和空跑'));
+      const random = item.method !== '合成' || pricing.parts.some(p=>p.manualOnly && p.name==='灵核');
+      c3.append(v3, el('span', 'metric-sub', random ? '未计掉率和空跑' : '未扣额外开销'));
     } else {
       c3.appendChild(el('span', 'metric-label', '参考单轮耗时'));
       const sample=state.seasonValid && runSummary(item.id);
@@ -2828,7 +2925,7 @@
       : [{key:'sellD',label:'单件卖价'},{key:'costD',label:'单轮成本'}];
     if(mode==='item'){
       els.drawerBody.querySelectorAll('.cost-parts input').forEach(input=>{
-        if(/^buy-\d+$/.test(input.name))fx.options.push({key:input.name,label:input.getAttribute('aria-label')||'材料单价'});
+        if(/^(?:buy-\d+|alt-key|alt-maps)$/.test(input.name))fx.options.push({key:input.name,label:input.getAttribute('aria-label')||'材料单价'});
       });
     }
     clearNode(fx.field);

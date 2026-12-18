@@ -1246,6 +1246,25 @@ a:hover {
 .part-value { text-align: right; overflow-wrap: anywhere; }
 .parts-total { color: var(--gold-hi); font-weight: 700; }
 .parts-footer .row-btn:disabled { opacity: .5; cursor: not-allowed; }
+.alt-ticket {
+  display:grid;
+  gap:7px;
+  border-top:1px solid var(--line);
+  padding-top:12px;
+  margin-top:5px;
+}
+.alt-ticket .alt-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(82px,34%);
+  align-items:center;
+  gap:6px;
+}
+.alt-ticket .alt-row span { color:var(--ink); font-size:12px; }
+.alt-row input { min-width:0; width:100%; padding-inline:6px; }
+.alt-row input::placeholder { color:var(--ink-3); opacity:1; }
+.alt-row input[aria-invalid="true"] { border-color:var(--danger); }
+.alt-info { font-size:13px; color:var(--ink-2); line-height:1.5; overflow-wrap:anywhere; }
+.alt-ticket .parts-total, .cost-parts .parts-total { overflow-wrap:anywhere; }
 
 /* 本机实刷记录 */
 .sort-mode {display:inline-flex;gap:2px;border:1px solid var(--line);padding:2px;border-radius:6px;background:var(--surface-input)}
