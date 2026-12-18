@@ -1216,6 +1216,39 @@ a:hover {
   border-bottom: 1px solid var(--line-subtle);
 }
 
+.cost-parts {
+  display: grid;
+  gap: 7px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+.parts-title, .parts-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 13px;
+}
+.parts-title small { color: var(--ink-2); }
+.part-row.field {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(60px,26%) minmax(60px,24%);
+  gap: 7px;
+  align-items: center;
+}
+.part-row.field .part-name { color: var(--ink); font-size: 12px; }
+.part-name b { white-space: nowrap; color: var(--gold-hi); }
+.part-row.field input { min-width: 0; width: 100%; padding-inline: 6px; appearance: textfield; }
+.part-row.field input::-webkit-inner-spin-button { appearance: none; }
+.part-row.field input[aria-invalid="true"] { border-color: var(--danger); }
+.part-row.field input::placeholder { color: var(--ink-3); opacity: 1; }
+.part-value { text-align: right; overflow-wrap: anywhere; }
+.parts-total { color: var(--gold-hi); font-weight: 700; }
+.parts-footer .row-btn:disabled { opacity: .5; cursor: not-allowed; }
+.price-readout-row > *, .price-readout-row .metric-val { min-width: 0; overflow-wrap: anywhere; }
+.price-workbench .inline-price-form input { min-width: 0; width: 100%; }
+
 .metric-cell {
   display: flex;
   flex-direction: column;

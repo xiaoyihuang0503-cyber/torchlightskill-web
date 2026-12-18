@@ -159,7 +159,7 @@
   'use strict';
 
   const EXPECTED_SEASON = '瓦尔克拉斯征服者';
-  const DATA_URL = './data.json?v=00a562c0d6';
+  const DATA_URL = './data.json?v=cfc358873f';
   const PULSE_URL = '../market/pulse.json';
   const THEME_KEY = 'poe.theme';
   const PIN_PREFIX = 'poe2.currency.pins.v1:';
@@ -224,11 +224,15 @@
     error: null,
     season: '',
     checkedAt: '',
-    seasonValid: true,
+    seasonValid: false,
+    pulsePending: true,
+    cacheStatus: '',
+    storageSeason: '',
     seasonReason: '',
     activeSeason: EXPECTED_SEASON,
     items: [],
     itemById: new Map(),
+    itemByName: new Map(),
     categories: [],
     category: 'all',
     method: 'all',
@@ -407,9 +411,12 @@
   }
 
   function loadLocalState() {
+    const scope = storageScope();
+    // A denied storage write must not silently throw away this tab's edits on refresh.
+    if (!state.storageOk && state.storageSeason === scope) return;
+    state.storageSeason = scope;
     state.pins = [];
     state.localPrices = Object.create(null);
-    const scope = storageScope();
     try {
       const rawPins = localStorage.getItem(PIN_PREFIX + scope);
       if (rawPins) {
@@ -440,7 +447,6 @@
           });
         }
       }
-      state.storageOk = true;
     } catch (_) {
       state.storageOk = false;
     }
@@ -449,7 +455,6 @@
   function savePins() {
     try {
       localStorage.setItem(PIN_PREFIX + storageScope(), JSON.stringify(state.pins));
-      state.storageOk = true;
     } catch (_) {
       state.storageOk = false;
     }
@@ -458,14 +463,31 @@
   function saveLocalPrices() {
     try {
       localStorage.setItem(LOCAL_PRICE_PREFIX + storageScope(), JSON.stringify(state.localPrices));
-      state.storageOk = true;
     } catch (_) {
       state.storageOk = false;
     }
   }
 
   /* ===== Pricing & Ranking Core ===== */
-  function resolvePricing(item, nowMs) {
+  function ingredientQuotes(item, nowMs, allowSnapshot) {
+    // Only explicit one-round inputs count. Do not recurse into other recipes
+    // or mistake a ticket earned at the end of a run for the price to enter it.
+    return item.materials.filter(m => m.priceInput).map(m => {
+      const target = state.itemByName.get(m.name);
+      const sale = target && target.id !== item.id ? resolvePricing(target, nowMs, true) : null;
+      const embedded = allowSnapshot && isValidAmount(m.unitD) ? m.unitD : null;
+      const unit = sale && sale.effectiveSellD !== null ? sale.effectiveSellD : embedded;
+      return { name: m.name, count: m.count, unit: unit, local: !!sale && sale.sellSource === 'local' };
+    });
+  }
+
+  function sumIngredients(parts) {
+    if (!parts.length || parts.some(p => !Number.isSafeInteger(p.count) || p.count <= 0 || !isValidAmount(p.unit))) return null;
+    const total = parts.reduce((n,p) => n + p.count * p.unit, 0);
+    return isValidAmount(total) ? Number(total.toFixed(8)) : null;
+  }
+
+  function resolvePricing(item, nowMs, unitOnly) {
     const local = state.localPrices[item.id] || null;
     const localSellD = local && isValidAmount(local.sellD) ? local.sellD : null;
     const localCostD = local && isValidAmount(local.costD) ? local.costD : null;
@@ -474,11 +496,13 @@
     const publicCostD = isValidAmount(item.costD) ? item.costD : null;
     const asOfMs = parseAsOfMs(item.asOf);
     const ageMs = Number.isFinite(asOfMs) ? nowMs - asOfMs : NaN;
-    const isFresh = Number.isFinite(ageMs) && ageMs >= -FUTURE_SKEW_MS && ageMs <= PRICE_TTL_MS;
+    const isFresh = Number.isFinite(ageMs) && ageMs >= -FUTURE_SKEW_MS && ageMs < PRICE_TTL_MS;
 
     let publicState = 'missing';
     if (publicSellD !== null) {
-      if (!state.seasonValid) {
+      if (!state.seasonValid && !state.activeSeason) {
+        publicState = 'unconfirmed';
+      } else if (!state.seasonValid) {
         publicState = 'season-expired';
       } else if (!Number.isFinite(asOfMs)) {
         publicState = 'missing-time';
@@ -499,17 +523,23 @@
       sellSource = 'public';
     }
 
+    const parts = unitOnly ? [] : ingredientQuotes(item, nowMs, state.seasonValid && isFresh);
+    const calculated = sumIngredients(parts);
     let effectiveCostD = null;
     let costSource = 'none';
     if (localCostD !== null && state.seasonValid) {
       effectiveCostD = localCostD;
       costSource = 'local';
-    } else if (publicCostD !== null && state.seasonValid && isFresh) {
+    } else if (state.seasonValid && calculated !== null) {
+      effectiveCostD = calculated;
+      costSource = 'materials';
+    } else if (!parts.length && publicCostD !== null && state.seasonValid && isFresh) {
       effectiveCostD = publicCostD;
       costSource = 'public';
     }
 
     return {
+      parts: parts,
       publicSellD: publicSellD,
       publicCostD: publicCostD,
       asOfMs: asOfMs,
@@ -575,7 +605,7 @@
 
     const category = cleanStr(raw.category) || '通货';
     const methodRaw = cleanStr(raw.method);
-    const method = VALID_METHODS.has(methodRaw) ? methodRaw : '定向';
+    const method = VALID_METHODS.has(methodRaw) ? methodRaw : '待核';
 
     const steps = Array.isArray(raw.steps)
       ? raw.steps
@@ -597,7 +627,8 @@
             if (!mName) return null;
             const count = typeof m.count === 'number' && Number.isFinite(m.count) && m.count > 0 ? m.count : null;
             const how = cleanStr(m.how);
-            return { name: mName, count: count, how: how, icon:safeIconPath(m.icon) };
+            return { name: mName, count: count, how: how, icon:safeIconPath(m.icon),
+              priceInput:m.priceInput === true, unitD:isValidAmount(m.unitD) ? m.unitD : null };
           })
           .filter(Boolean)
       : [];
@@ -725,6 +756,7 @@
 
       state.nowMs = Date.now();
       state.checkedAt = cleanStr(data.checkedAt);
+      state.cacheStatus = cleanStr(data.privateState);
       state.pulsePending=!ready;
       evaluateSeason(data, pulseActive);
       if(!ready){
@@ -733,12 +765,13 @@
           if(seq!==loadSeq || state.error)return;
           state.pulsePending=false;
           evaluateSeason(data,pulseActive);
+          state.nowMs = Date.now();
           renderHeaderMeta();
           const ranked=buildRankedList();
           renderAlerts(ranked);
           renderPinnedStrip(new Map(ranked.map(entry=>[entry.item.id,entry])));
           renderLedger(ranked);
-          if(state.openItemId && !els.drawerBody.querySelector('input:focus'))renderDrawerContent(state.openItemId);
+          if (state.openItemId) renderDrawerContent(state.openItemId, true);
         });
       }
 
@@ -751,11 +784,13 @@
         items.push(norm);
       });
 
+      if (!items.length) throw new Error('暂无有效物品');
       state.items = items;
       if (typeof window.renderShelf === 'function') {
         const box=document.getElementById('quickShelf');
         try {box.replaceChildren();window.renderShelf(box,items,id=>navigateToItem(id));}catch(e){box.hidden=true;}
       }
+      state.itemByName = new Map(items.map(it => [it.name, it]));
       state.itemById = new Map(
         items.map(function (it) {
           return [it.id, it];
@@ -858,7 +893,17 @@
         if (entry.pricing.publicState === 'stale') staleCount++;
         else if (entry.pricing.publicState === 'missing-time') missingTsCount++;
       });
-      if (staleCount > 0 || missingTsCount > 0) {
+      if (state.cacheStatus && state.cacheStatus !== 'ready') {
+        const bar = el('div', 'alert-bar is-warn');
+        const explain = {
+          stale: '本机行情已满 2 小时，旧估价已退出排序。更新本机行情后再点刷新。',
+          invalid: '当前行情文件无法核验，暂时只显示手填价。',
+          missing: '本机还没有行情。可先手填，数据更新后再点刷新。',
+          mismatch: '行情所属赛季不符，只显示本赛季手填价。'
+        };
+        bar.textContent = Object.prototype.hasOwnProperty.call(explain, state.cacheStatus) ? explain[state.cacheStatus] : '本机行情暂不可用，可先手填单价。';
+        els.alertStack.appendChild(bar);
+      } else if (staleCount > 0 || missingTsCount > 0) {
         const bar = el('div', 'alert-bar is-warn');
         const text = el('div');
         const parts = [];
@@ -994,7 +1039,7 @@
         fig.classList.add('is-local');
         const parts = ['本机自填'];
         if (pricing.effectiveCostD !== null) {
-          parts.push('成本 ' + fmtNum(pricing.effectiveCostD, 2) + 'D');
+          parts.push((pricing.costSource === 'materials' ? '备料 ' : '成本 ') + fmtD(pricing.effectiveCostD));
         }
         meta.textContent = parts.join(' · ');
         meta.classList.add('is-local');
@@ -1003,10 +1048,13 @@
         const ageText = formatAgeShort(pricing.ageMs);
         if (ageText) parts.push(ageText);
         if (pricing.effectiveCostD !== null) {
-          parts.push('成本 ' + fmtNum(pricing.effectiveCostD, 2) + 'D');
+          parts.push((pricing.costSource === 'materials' ? '备料 ' : '成本 ') + fmtD(pricing.effectiveCostD));
         }
         meta.textContent = parts.join(' · ');
       }
+    } else if (pricing.publicState === 'unconfirmed') {
+      fig.textContent = '赛季待核';
+      meta.textContent = '暂停比价';
     } else if (pricing.publicState === 'season-expired') {
       fig.textContent = '赛季失效';
       fig.classList.add('is-expired-season');
@@ -1026,7 +1074,7 @@
       fig.textContent = '未报价';
       fig.classList.add('is-missing');
       meta.textContent = pricing.effectiveCostD !== null
-        ? '仅填成本 ' + fmtNum(pricing.effectiveCostD, 2) + 'D'
+        ? (pricing.costSource === 'materials' ? '备料 ' : '成本 ') + fmtD(pricing.effectiveCostD)
         : '按需填价';
     }
 
@@ -1061,7 +1109,7 @@
     const pricedCount = visible.filter(function (e) {
       return e.pricing.effectiveSellD !== null;
     }).length;
-    const localCount = Object.values(state.localPrices).filter(x=>x.sellD!==null).length;
+    const localCount = visible.filter(e=>e.pricing.sellSource==='local').length;
     els.clearLocalPricesBtn.hidden = !Object.keys(state.localPrices).length;
 
     els.ledgerSummary.textContent =
@@ -1198,7 +1246,7 @@
     els.ledgerBody.appendChild(frag);
   }
 
-  function renderAll() {
+  function renderAll(preserveDraft) {
     renderHeaderMeta();
     const rankedAll = buildRankedList();
     const rankedMap = new Map(
@@ -1213,7 +1261,7 @@
     renderLedger(rankedAll);
 
     if (state.openItemId && state.itemById.has(state.openItemId)) {
-      renderDrawerContent(state.openItemId);
+      renderDrawerContent(state.openItemId, preserveDraft === true);
     }
   }
 
@@ -1231,7 +1279,7 @@
       savePins();
       showToast('已置顶目标：' + item.name);
     }
-    renderAll();
+    renderAll(true);
   }
 
   function clearAllPins() {
@@ -1254,14 +1302,19 @@
     return { id: null, fromQuery: false };
   }
 
-  function navigateToItem(id, replace) {
+  function navigateToItem(id, replace, fromId) {
     if (!id || !state.itemById.has(id)) return;
     const targetHash = '#/item/' + id;
     const url = new URL(location.href);
     url.searchParams.delete('item');
     url.hash = targetHash;
     if (location.hash !== targetHash || location.search !== url.search) {
-      history[replace ? 'replaceState' : 'pushState'](null, '', url.pathname + url.search + url.hash);
+      const from = fromId && state.openItemId === fromId ? fromId : null;
+      if (from) {
+        history.replaceState({ ...(history.state || {}), parentId: from, pos: els.drawerBody.scrollTop,
+          expanded: Array.from(state.openMaterials) }, '', location.href);
+      }
+      history[replace ? 'replaceState' : 'pushState'](from ? {from} : null, '', url.pathname + url.search + url.hash);
     }
     openDrawer(id);
   }
@@ -1305,14 +1358,15 @@
       document.body.classList.add('modal-open');
     }
     state.openItemId = id;
+    const resume = history.state && history.state.parentId === id ? history.state : null;
     if (switching) {
-      state.openMaterials = new Set();
+      state.openMaterials = new Set(resume && Array.isArray(resume.expanded) ? resume.expanded : []);
     }
     els.drawerBackdrop.hidden = false;
     renderDrawerContent(id);
     document.title = item.name + ' · 高价值通货图鉴';
     if (switching) {
-      els.drawerBody.scrollTop = 0;
+      els.drawerBody.scrollTop = resume && Number.isFinite(resume.pos) ? resume.pos : 0;
       els.detailDrawer.focus({ preventScroll: true });
     }
     updateActiveRowHighlight();
@@ -1337,11 +1391,18 @@
     });
   }
 
-  function renderDrawerContent(id) {
+  function renderDrawerContent(id, preserveDraft) {
     const item = state.itemById.get(id);
     if (!item) return;
     const pricing = resolvePricing(item, state.nowMs);
     const pinned = state.pins.includes(id);
+    const drafts = new Map();
+    const scrollTop = els.drawerBody.scrollTop;
+    if (preserveDraft) {
+      els.drawerBody.querySelectorAll('input[name]').forEach(input => {
+        drafts.set(input.name, {value: input.value, focused: document.activeElement === input});
+      });
+    }
 
     // Header
     renderIconInto(els.drawerIcon, item);
@@ -1357,6 +1418,13 @@
 
     // Body
     clearNode(els.drawerBody);
+    const from = history.state && state.itemById.get(history.state.from);
+    if (from && from.materials.some(m => m.name === item.name)) {
+      const back = el('button','row-btn part-back','← 返回' + from.name);
+      back.type = 'button';
+      back.addEventListener('click', () => history.back());
+      els.drawerBody.appendChild(back);
+    }
 
     // Intro
     if (item.intro) {
@@ -1395,6 +1463,81 @@
       els.drawerBody.appendChild(sec);
     }
     els.drawerBody.appendChild(calc);
+    if (preserveDraft) {
+      calc.querySelectorAll('input[name]').forEach(input => {
+        const draft = drafts.get(input.name);
+        if (!draft) return;
+        input.value = draft.value;
+        if (draft.focused) input.focus({preventScroll:true});
+      });
+      const first = calc.querySelector('.cost-parts input');
+      if (first && state.seasonValid) first.dispatchEvent(new Event('input'));
+      els.drawerBody.scrollTop = scrollTop;
+    }
+  }
+
+  function buildCostParts(item, pricing, costField) {
+    const sheet = el('div', 'cost-parts');
+    const rune = item.category === '符文';
+    const ticket = item.method !== '合成';
+    const label = rune ? '卖一枚散件要买什么' : ticket ? '单次门票' : '合成一件要买什么';
+    const title = el('div', 'parts-title');
+    title.append(el('strong', '', label), el('small', '', '填买入单价 · D'));
+    sheet.appendChild(title);
+    const inputs = pricing.parts.map((part, idx) => {
+      const row = el('label', 'part-row field');
+      const name = el('span', 'part-name', part.name);
+      name.appendChild(el('b', 'num', ' × ' + (part.count || '待核')));
+      const input = document.createElement('input');
+      input.name = 'buy-' + idx;
+      input.type = 'number';
+      input.step = 'any';
+      input.min = '0';
+      input.max = '1000000000';
+      input.inputMode = 'decimal';
+      input.setAttribute('aria-label', part.name + '买入单价 D');
+      input.placeholder = part.unit === null ? '缺单价' : String(part.unit);
+      const subtotal = el('span', 'num part-value');
+      row.append(name,input,subtotal);
+      sheet.appendChild(row);
+      return {part, input, subtotal};
+    });
+    const footer = el('div', 'parts-footer');
+    const total = el('output', 'num parts-total');
+    const apply = el('button', 'row-btn', '填入单轮成本');
+    apply.type = 'button';
+    let amount = null;
+    function refresh() {
+      const values = inputs.map(({part, input, subtotal}) => {
+        const value = input.value === '' ? part.unit : input.valueAsNumber;
+        const valid = input.validity.valid && isValidAmount(value);
+        const line = {count:part.count,unit:valid ? value : null};
+        const sub = sumIngredients([line]);
+        subtotal.textContent = sub === null ? '待补' : fmtD(sub);
+        input.setAttribute('aria-invalid', String(!input.validity.valid));
+        return line;
+      });
+      amount = sumIngredients(values);
+      const missing = values.filter(p => p.unit === null).length;
+      total.textContent = amount !== null ? '合计 ' + fmtD(amount) : missing ? '还缺 ' + missing + ' 项单价' : '请核对用量或单价';
+      apply.disabled = amount === null || !state.seasonValid;
+    }
+    inputs.forEach(({input})=>input.addEventListener('input', refresh));
+    apply.addEventListener('click', () => {
+      refresh();
+      if (amount === null || !state.seasonValid) return;
+      costField.value = String(amount);
+      costField.focus({preventScroll:true});
+      showToast('已填入，点保存后按这笔成本计算');
+    });
+    footer.append(total,apply);
+    sheet.appendChild(footer);
+    const message = rune ? '按单孔出售算三种材料，另加底材和交易开销。自用免萃取，第三项可填 0。' :
+      ticket ? '这里只计入场票。即使没掉目标，票也会消耗。' : '按上面的数量乘单价，其他开销可自行加到单轮成本。';
+    const ref = pricing.parts.some(p=>p.unit !== null) ? '灰字沿用单件估价，实际买价可直接改。' : '材料单价仅用于这次试算。';
+    sheet.appendChild(el('div','workbench-note', ref+message));
+    refresh();
+    return sheet;
   }
 
   function buildDrawerPriceSection(item, pricing) {
@@ -1415,6 +1558,9 @@
     if (pricing.effectiveSellD !== null) {
       v1.textContent = fmtD(pricing.effectiveSellD);
       s1.textContent = pricing.sellSource === 'local' ? '本机自填' : '公开现价 · ' + formatAgeShort(pricing.ageMs);
+    } else if (pricing.publicState === 'unconfirmed') {
+      v1.textContent = '赛季待核';
+      s1.textContent = '暂停比价';
     } else if (pricing.publicState === 'season-expired') {
       v1.textContent = '赛季失效';
       v1.classList.add('is-danger');
@@ -1436,12 +1582,12 @@
 
     // Cell 2: Cost per run
     const c2 = el('div', 'metric-cell');
-    c2.appendChild(el('span', 'metric-label', '单轮成本'));
+    c2.appendChild(el('span', 'metric-label', pricing.costSource === 'materials' ? (item.method === '合成' ? '单轮材料费' : '单张门票') : '单轮成本'));
     const v2 = el('span', 'metric-val num');
     const s2 = el('span', 'metric-sub');
     if (pricing.effectiveCostD !== null) {
       v2.textContent = fmtD(pricing.effectiveCostD);
-      s2.textContent = pricing.costSource === 'local' ? '本机自填' : '公开参考';
+      s2.textContent = pricing.costSource === 'local' ? '本机自填' : pricing.costSource === 'materials' ? '按单价估算' : '公开参考';
     } else {
       v2.textContent = '未填写';
       v2.classList.add('is-muted');
@@ -1452,10 +1598,10 @@
     // Cell 3: Arithmetic difference ONLY when both exist, else time
     const c3 = el('div', 'metric-cell');
     if (pricing.effectiveSellD !== null && pricing.effectiveCostD !== null) {
-      const diff = pricing.effectiveSellD - pricing.effectiveCostD;
+      const diff = Number((pricing.effectiveSellD - pricing.effectiveCostD).toFixed(8));
       c3.appendChild(el('span', 'metric-label', '出 1 件时的差额'));
-      const v3 = el('span', 'metric-val num ' + (diff < 0 ? 'is-neg' : 'is-pos'), (diff > 0 ? '+' : '') + fmtNum(diff, 2) + ' D');
-      c3.append(v3, el('span', 'metric-sub', '直减参考，未计掉率'));
+      const v3 = el('span', 'metric-val num ' + (diff < 0 ? 'is-neg' : 'is-pos'), (diff > 0 ? '+' : '') + fmtNum(diff, Math.abs(diff) < 0.01 ? 8 : 4) + ' D');
+      c3.append(v3, el('span', 'metric-sub', item.method === '合成' ? '未扣额外开销' : '未计掉率和空跑'));
     } else {
       c3.appendChild(el('span', 'metric-label', '参考单轮耗时'));
       const v3 = el('span', 'metric-val num is-muted', item.minutes !== null ? fmtNum(item.minutes, 1) + ' 分钟' : '暂无实测');
@@ -1537,10 +1683,12 @@
       note.classList.add('is-warn');
       note.textContent = '提示：公开价缺少有效时间戳，未参与排行；可在此手填本机报价。';
     } else {
-      note.textContent = '0 D 为有效报价；留空保存即恢复公开价或未报价状态。';
+      note.textContent = '0 D 算有效报价。手填成本优先，清空后保存可恢复自动试算。';
     }
 
-    box.append(readout, form, errMsg, note);
+    box.appendChild(readout);
+    if (pricing.parts.length && state.seasonValid) box.appendChild(buildCostParts(item, pricing, inCost));
+    box.append(form, errMsg, note);
     sec.append(head, box);
     return sec;
   }
@@ -1630,7 +1778,7 @@
       }
       if(match){
         const more=el('button','row-btn','查看刷法 →');
-        more.type='button';more.addEventListener('click',()=>navigateToItem(match.id));
+        more.type='button';more.addEventListener('click',()=>navigateToItem(match.id, false, item.id));
         ops.appendChild(more);
         const v=resolvePricing(match,state.nowMs).effectiveSellD;
         if(v!==null) panel.appendChild(el('p','mat-how','单件参考 '+fmtD(v)+(mat.count>1?' · '+mat.count+' 件合计 '+fmtD(v*mat.count):'')));
@@ -1862,7 +2010,7 @@
     if (!state.items.length) return;
     state.nowMs = Date.now();
     if(els.drawerBackdrop.hidden && els.priceModalBackdrop.hidden) renderAll();
-    else if(state.openItemId && state.items.some(it=>{const stamp=parseAsOfMs(it.asOf);return Number.isFinite(stamp)&&Math.abs(state.nowMs-stamp-PRICE_TTL_MS)<FRESHNESS_TICK_MS;})) renderAll();
+    else if (state.openItemId && state.items.some(it=>{const stamp=parseAsOfMs(it.asOf);return Number.isFinite(stamp)&&Math.abs(state.nowMs-stamp-PRICE_TTL_MS)<=FRESHNESS_TICK_MS;})) renderAll(true);
   }, FRESHNESS_TICK_MS);
 
 
