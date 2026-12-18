@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","priceDate":"2026-12-17","priceMode":"snapshot","name":"梅德维德的砍伐","id":28,"price":"2.65D","sortE":901.0,"icon":{"x":31,"y":640,"size":51},"routeId":"vorana","status":"定向","source":"沃拉娜","zone":"恸哭悬崖","route":"./cards/v1/route/vorana.json","iconSheet":"./gems.png","type":"gem","href":"./#/gem/28","embed":"./?embed=1#/gem/28","json":"./cards/v1/gem/28.json"}

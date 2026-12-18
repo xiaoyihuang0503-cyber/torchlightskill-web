@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","priceDate":"2026-12-17","priceMode":"snapshot","name":"扎洛卡的反叛","id":8,"price":"38E","sortE":38.0,"icon":{"x":328,"y":199,"size":51},"routeId":"zarokh","status":"定向","source":"扎洛卡","zone":"丝克玛试炼","route":"./cards/v1/route/zarokh.json","iconSheet":"./gems.png","type":"gem","href":"./#/gem/8","embed":"./?embed=1#/gem/8","json":"./cards/v1/gem/8.json"}

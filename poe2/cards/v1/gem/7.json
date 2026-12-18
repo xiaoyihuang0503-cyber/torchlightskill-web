@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","priceDate":"2026-12-17","priceMode":"snapshot","name":"泽佛伊的恶名","id":7,"price":"0.6D","sortE":204.0,"icon":{"x":31,"y":199,"size":51},"routeId":"atziri","status":"定向","source":"红女王阿兹里","zone":"神庙主宝库","route":"./cards/v1/route/atziri.json","iconSheet":"./gems.png","type":"gem","href":"./#/gem/7","embed":"./?embed=1#/gem/7","json":"./cards/v1/gem/7.json"}

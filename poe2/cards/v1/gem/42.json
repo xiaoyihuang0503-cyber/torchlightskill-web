@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","priceDate":"2026-12-17","priceMode":"snapshot","name":"塞维拉的虔诚","id":42,"price":"4.08D","sortE":1387.2,"icon":{"x":625,"y":892,"size":51},"routeId":"sevira","status":"定向","source":"塞维拉","zone":"血兽圣所","route":"./cards/v1/route/sevira.json","iconSheet":"./gems.png","type":"gem","href":"./#/gem/42","embed":"./?embed=1#/gem/42","json":"./cards/v1/gem/42.json"}

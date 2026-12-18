@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","priceDate":"2026-12-17","priceMode":"snapshot","name":"原型十七","id":16,"price":"16E","sortE":16.0,"icon":{"x":31,"y":388,"size":51},"routeId":"divinity","status":"定向","source":"神圣仲裁官","zone":"起源之塔","route":"./cards/v1/route/divinity.json","iconSheet":"./gems.png","type":"gem","href":"./#/gem/16","embed":"./?embed=1#/gem/16","json":"./cards/v1/gem/16.json"}

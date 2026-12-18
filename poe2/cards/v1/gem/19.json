@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","priceDate":"2026-12-17","priceMode":"snapshot","name":"欺诈者碎片","id":19,"price":"8E","sortE":8.0,"icon":{"x":31,"y":451,"size":51},"routeId":"raven","status":"定向","source":"黑鸦欺诈者","zone":"萎败细柳","route":"./cards/v1/route/raven.json","iconSheet":"./gems.png","type":"gem","href":"./#/gem/19","embed":"./?embed=1#/gem/19","json":"./cards/v1/gem/19.json"}

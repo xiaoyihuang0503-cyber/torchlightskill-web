@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","priceDate":"2026-12-17","priceMode":"snapshot","name":"莫丽根的洞察","id":32,"price":"0.64D","sortE":217.6,"icon":{"x":328,"y":703,"size":51},"routeId":"bodach","status":"定向","source":"伯达克","zone":"赛尔塔斯","route":"./cards/v1/route/bodach.json","iconSheet":"./gems.png","type":"gem","href":"./#/gem/32","embed":"./?embed=1#/gem/32","json":"./cards/v1/gem/32.json"}

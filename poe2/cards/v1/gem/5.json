@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","priceDate":"2026-12-17","priceMode":"snapshot","name":"阿兹里的圣礼","id":5,"price":"73D","sortE":24820.0,"icon":{"x":328,"y":136,"size":51},"routeId":"atziri","status":"定向","source":"红女王阿兹里","zone":"神庙主宝库","route":"./cards/v1/route/atziri.json","iconSheet":"./gems.png","type":"gem","href":"./#/gem/5","embed":"./?embed=1#/gem/5","json":"./cards/v1/gem/5.json"}

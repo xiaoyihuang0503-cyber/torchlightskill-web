@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="流放之路 2 国服血脉辅助宝石图鉴。按参考价找宝石，查看所需门票、道具来源、入场流程和首领走位。">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/json" href="./cards/v1/index.json" title="PoE2 卡片索引">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('poe.theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script><title>血脉辅助宝石刷法 · 流放之路 2 国服</title>
+  <style>
+    :root {
+      --bg: #0c0d11;
+      --bg-card: #14161e;
+      --bg-card-hover: #1a1d28;
+      --bg-elevated: #1b1f2b;
+      --bg-input: #101218;
+
+      --border: rgba(218, 186, 128, 0.14);
+      --border-strong: rgba(218, 186, 128, 0.34);
+      --border-muted: rgba(148, 163, 184, 0.22);
+
+      --text: #f2ede2;
+      --text-2: #b5b0a4;
+      --text-3: #837f76;
+
+      --gold: #e4c17a;
+      --gold-bright: #f5dca4;
+      --gold-bg: rgba(228, 193, 122, 0.13);
+
+      --exalt: #d29457;
+      --exalt-bg: rgba(210, 148, 87, 0.14);
+
+      --atlas: #6eb5d8;
+      --atlas-bg: rgba(110, 181, 216, 0.12);
+
+      --pending: #9aa3b2;
+      --pending-bg: rgba(154, 163, 178, 0.11);
+
+      --ok: #58c691;
+      --ok-bg: rgba(88, 198, 145, 0.14);
+
+      --warn: #e2a44c;
+      --warn-bg: rgba(226, 164, 76, 0.13);
+
+      --radius: 12px;
+      --radius-lg: 16px;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(960px 360px at 50% -100px, rgba(228, 193, 122, 0.08), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--gold-bright);
+      text-decoration: underline;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono), var(--font-sans);
+    }
+
+    /* ===== Sprite Icon Window (915x1077, 51x51 crop) ===== */
+    .gem-icon-wrap {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      overflow: hidden;
+      position: relative;
+      background: #090a0d;
+      border: 1px solid rgba(228, 193, 122, 0.28);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.65);
+    }
+    .gem-icon-wrap.sz-51 {
+      width: 51px;
+      height: 51px;
+      border-radius: 10px;
+    }
+    .gem-icon-wrap.sz-34 {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+    }
+    .gem-icon-wrap.sz-26 {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+    }
+
+    .gem-icon-crop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 51px;
+      height: 51px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      transform: scale(0.862745);
+    }
+    .gem-icon-wrap.sz-51 .gem-icon-crop {
+      transform: scale(1);
+    }
+    .gem-icon-wrap.sz-34 .gem-icon-crop {
+      transform: scale(0.666667);
+    }
+    .gem-icon-wrap.sz-26 .gem-icon-crop {
+      transform: scale(0.509804);
+    }
+
+    .gem-icon-crop img {
+      position: absolute;
+      width: 915px;
+      height: 1077px;
+      max-width: none;
+      max-height: none;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ===== Compact Sticky Header ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(12, 13, 17, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 720px) {
+      .topbar-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 20px;
+      }
+    }
+
+    .title-group {
+      min-width: 0;
+    }
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--gold-bright);
+      line-height: 1.25;
+    }
+    .meta-sub {
+      font-size: 11.5px;
+      color: var(--text-3);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-2);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .filter-pill.active {
+      background: var(--gold-bg);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+    .filter-pill .cnt {
+      opacity: 0.78;
+      font-size: 11.5px;
+      margin-left: 3px;
+    }
+
+    /* ===== Main Wrap ===== */
+    .main-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 14px 48px;
+    }
+    @media (min-width: 720px) {
+      .main-wrap {
+        padding: 16px 20px 56px;
+      }
+    }
+
+    /* ===== Pinned Routes Tray ===== */
+    .pinned-section {
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, rgba(228, 193, 122, 0.09), rgba(20, 22, 30, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+    }
+    .pinned-section[hidden] {
+      display: none;
+    }
+    .pinned-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .pinned-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .storage-warn {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--warn);
+      background: var(--warn-bg);
+      border: 1px solid rgba(226, 164, 76, 0.35);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .clear-pinned-btn {
+      border: 0;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-2);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 12px;
+    }
+    .clear-pinned-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+    }
+
+    .pinned-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 9px;
+    }
+    @media (min-width: 760px) {
+      .pinned-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .pinned-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(228, 193, 122, 0.25);
+      border-radius: var(--radius);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .pinned-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pinned-route-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .pinned-route-zone {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 500;
+      margin-left: 5px;
+    }
+    .pinned-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-sm {
+      border: 1px solid var(--border-strong);
+      background: var(--gold-bg);
+      color: var(--gold-bright);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn-sm:hover {
+      background: rgba(228, 193, 122, 0.22);
+    }
+    .btn-sm-ghost {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-2);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .btn-sm-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pinned-targets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pinned-gem-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 6px 3px 4px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text);
+      max-width: 100%;
+    }
+    .pinned-gem-open {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      min-width: 0;
+    }
+    .pinned-gem-open:hover {
+      color: var(--gold-bright);
+    }
+    .pinned-gem-price {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .pinned-gem-rm {
+      border: 0;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-3);
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      font-size: 12px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+    .pinned-gem-rm:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--text);
+    }
+
+    .pinned-step1 {
+      font-size: 12px;
+      color: var(--text-2);
+      background: var(--bg-input);
+      border-radius: 8px;
+      padding: 7px 9px;
+      line-height: 1.45;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .pinned-step1 strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ===== Gem Catalog Grid ===== */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 680px) {
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+    @media (min-width: 1040px) {
+      .catalog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 11px;
+      }
+    }
+
+    .gem-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      color: inherit;
+      width: 100%;
+      min-width: 0;
+      position: relative;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+    }
+    .gem-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+    .gem-card.is-pinned {
+      border-color: rgba(228, 193, 122, 0.5);
+      background: linear-gradient(135deg, rgba(228, 193, 122, 0.08), var(--bg-card) 58%);
+    }
+    .gem-card.status-pending {
+      border-color: rgba(148, 163, 184, 0.16);
+    }
+    .gem-card.status-atlas {
+      border-color: rgba(110, 181, 216, 0.18);
+    }
+
+    .gem-main-btn {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .gem-rank {
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      font-size: 10px;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 11px 0 6px 0;
+      background: rgba(12, 13, 17, 0.86);
+      color: var(--text-3);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .gem-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .gem-name-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .gem-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gem-where {
+      font-size: 12px;
+      color: var(--text-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .where-boss {
+      color: #dfd6c4;
+      font-weight: 600;
+    }
+    .where-zone {
+      color: var(--text-3);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-target {
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid rgba(228, 193, 122, 0.25);
+    }
+    .tag-atlas {
+      background: var(--atlas-bg);
+      color: var(--atlas);
+      border: 1px solid rgba(110, 181, 216, 0.28);
+    }
+    .tag-pending {
+      background: var(--pending-bg);
+      color: var(--pending);
+      border: 1px dashed rgba(154, 163, 178, 0.34);
+    }
+    .tag-multi {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gem-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .price-val {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+    .price-d {
+      color: var(--gold-bright);
+    }
+    .price-e {
+      color: var(--exalt);
+    }
+    .price-null {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pending);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px dashed rgba(154, 163, 178, 0.35);
+      background: var(--pending-bg);
+    }
+
+    .quick-pin-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-3);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .quick-pin-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--gold-bright);
+    }
+    .quick-pin-btn.pinned {
+      background: var(--gold-bg);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    /* ===== Footer ===== */
+    .footer-note {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-3);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    @media (min-width: 720px) {
+      .footer-note {
+        padding: 18px 20px 40px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .footer-refs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    /* ===== Detail Sheet / Drawer ===== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 6, 9, 0.76);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 760px) {
+      .sheet-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      background: #13151d;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    @media (min-width: 760px) {
+      .sheet {
+        max-height: 88vh;
+        border-radius: 18px;
+      }
+    }
+
+    .sheet-header {
+      padding: 14px 16px;
+      background: linear-gradient(180deg, rgba(228, 193, 122, 0.1), rgba(19, 21, 29, 0.98));
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .sheet-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+    .sheet-title-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sheet-gem-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .sheet-sub {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sheet-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-2);
+      font-size: 20px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sheet-close:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+    }
+
+    .sheet-action-bar {
+      padding: 10px 16px;
+      background: var(--bg-input);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .pin-primary-btn {
+      border: 1px solid var(--gold);
+      background: var(--gold-bg);
+      color: var(--gold-bright);
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .pin-primary-btn:hover {
+      background: rgba(228, 193, 122, 0.22);
+    }
+    .pin-primary-btn.pinned {
+      background: var(--gold);
+      color: #15120b;
+    }
+
+    .sheet-body {
+      padding: 15px 16px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+    }
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .section-text {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.62;
+    }
+
+    /* Tickets Shopping List */
+    .ticket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ticket-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ticket-left {
+      min-width: 0;
+      flex: 1;
+    }
+    .ticket-name-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ticket-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ticket-qty {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--gold-bg);
+      color: var(--gold-bright);
+    }
+    .ticket-price-meta {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--text-3);
+    }
+    .ticket-price-val {
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .ticket-price-missing {
+      color: var(--pending);
+      border-bottom: 1px dashed rgba(154, 163, 178, 0.5);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border-strong);
+      background: rgba(228, 193, 122, 0.08);
+      color: var(--gold-bright);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .copy-btn:hover {
+      background: rgba(228, 193, 122, 0.18);
+    }
+    .copy-btn.copied {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #8ee5b9;
+    }
+
+    .extra-copy-row {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-3);
+    }
+    .mini-copy-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-2);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mini-copy-chip:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+    .mini-copy-chip.copied {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: #8ee5b9;
+    }
+
+    .no-ticket-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-2);
+      margin-bottom: 8px;
+    }
+
+    /* Fight Steps */
+    .fight-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fight-list li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.58;
+    }
+    .step-num {
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      background: var(--gold-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-bright);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .loot-callout {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(228, 193, 122, 0.07);
+      border: 1px solid rgba(228, 193, 122, 0.24);
+      font-size: 12.5px;
+      color: #ebd7ad;
+    }
+
+    /* Sibling Gems on Same Route */
+    .sibling-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 7px;
+    }
+    @media (min-width: 500px) {
+      .sibling-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .sibling-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      width: 100%;
+      min-width: 0;
+      transition: all 0.14s ease;
+    }
+    .sibling-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+    .sibling-btn.current {
+      border-color: var(--gold);
+      background: var(--gold-bg);
+    }
+    .sibling-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .sibling-name {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sibling-meta {
+      font-size: 11.5px;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Source Links */
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .source-link {
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+    .source-link:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      text-decoration: none;
+    }
+
+    /* Non-Target Info Boxes */
+    .info-notice {
+      padding: 13px 14px;
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      line-height: 1.62;
+    }
+    .info-notice.atlas {
+      background: var(--atlas-bg);
+      border: 1px solid rgba(110, 181, 216, 0.34);
+      color: #c8e5f5;
+    }
+    .info-notice.pending {
+      background: var(--pending-bg);
+      border: 1px dashed rgba(154, 163, 178, 0.38);
+      color: #d6dce6;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      background: #202533;
+      color: var(--gold-bright);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+      white-space: nowrap;
+      max-width: calc(100vw - 28px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 400px) {
+      .topbar-inner {
+        padding: 9px 11px;
+      }
+      .main-wrap {
+        padding: 10px 11px 40px;
+      }
+      .gem-card {
+        padding: 9px 10px;
+        gap: 9px;
+      }
+      .gem-name {
+        font-size: 14px;
+      }
+      .price-val {
+        font-size: 14.5px;
+      }
+      .filter-pill {
+        padding: 5px 9px;
+        font-size: 12px;
+      }
+      .sheet-header {
+        padding: 12px 13px;
+      }
+      .sheet-action-bar {
+        padding: 9px 13px;
+      }
+      .sheet-body {
+        padding: 12px 13px 22px;
+      }
+    }
+  
+.gem-icon-crop{background-image:url('./gems.png');background-repeat:no-repeat;background-size:915px 1077px}
+html:not(.ready) .filter-bar,html:not(.ready) #catalogGrid,html:not(.ready) #pinnedSection,html:not(.ready) #sheetBackdrop,.ready #reader{display:none!important}
+#reader .hint{color:var(--text-2);margin:0 0 13px;font-size:14px}
+#reader details{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;margin:8px 0}
+#reader summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px}
+#reader summary::-webkit-details-marker{display:none}
+#reader summary small{display:block;color:var(--text-2);font-size:13px;font-weight:400;margin-top:4px}
+#reader summary strong{flex:1;font-size:16px}
+#reader summary b{color:var(--gold);white-space:nowrap;font-size:17px}
+#reader summary:after{content:"＋";color:var(--text-2)}
+#reader details[open] summary:after{content:"−"}
+#reader details[open]{border-color:var(--gold)}
+#reader .how{border-top:1px solid var(--border);padding:12px 18px;font-size:15px;line-height:1.7}
+#reader p{margin:0 0 8px}
+#reader h3{margin:6px 0 3px;font-size:15px;color:var(--gold)}
+@media(max-width:500px){#reader summary{padding:9px;gap:7px}#reader summary strong{font-size:14px}#reader summary b{font-size:15px}}
+
+html[data-theme=dark]{--bg:#080808;--bg-card:#151517;--bg-elevated:#1c1c20;--text:#f7f5fa;--text-2:#cbc8d1;--text-3:#a6a3af;--border:#ffffff21;--border-strong:#ffffff4a;--gold:#d0adff;--gold-bright:#f5edff;--gold-bg:#ad78ff1b;--accent:#be90ff;--ink:#17111f;--bar:#0a0a0af0;--warn-bg:#f2ba5210;--warn:#f3cb89;--exalt:#efa870;--atlas:#90cdf1;--pending:#adadb9;color-scheme:dark}
+html[data-theme=light]{--bg:#f4f4f7;--bg-card:#fff;--bg-elevated:#eeedf2;--bg-input:#f1f1f3;--text:#151419;--text-2:#42414f;--text-3:#645f72;--border:#1e12381c;--border-strong:#39145e45;--gold:#6c379d;--gold-bright:#20162b;--gold-bg:#915ccc14;--accent:#7132b4;--ink:#fff;--bar:#fcfcfcf5;--warn-bg:#faedd9;--warn:#793d02;--exalt:#934904;--atlas:#216083;--pending:#5e5d72;--ok:#266d50;--ok-bg:#225c4314;color-scheme:light}
+html,body{background:var(--bg);color:var(--text);font-family:Arial,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{color:inherit;font:inherit}
+.topbar{background:var(--bar);backdrop-filter:blur(18px);position:sticky}
+.brandline,.topbar-inner,.main-wrap,.footer-note{max-width:1160px}
+.brandline,.brandlinks,.brand,.cap,.itemHero,.tail,.tokens,.itembtn,.tokens button{display:flex;align-items:center}
+.brandline{margin:auto;padding:15px 20px;justify-content:space-between;border-bottom:1px solid var(--border);gap:10px}
+.brand{color:var(--text);font-size:19px;letter-spacing:-.6px;font-weight:800;gap:10px;text-decoration:none}
+.brand small{display:block;font-size:9px;letter-spacing:1.45px;color:var(--text-3);margin-top:1px}
+.brand .mark{font-size:24px;border-radius:12px;background:var(--bg-elevated);border:1px solid var(--border);width:41px;height:41px;display:grid;place-items:center}
+.brandlinks{gap:20px;color:var(--text-2);font-size:14px}
+.brandlinks a{color:inherit;text-decoration:none}#themeToggle{border-radius:100px;padding:8px 14px;border:1px solid var(--border-strong);background:var(--bg-card);cursor:pointer;font-size:14px}
+.site-title{font-size:25px;letter-spacing:-.4px;color:var(--text)}
+.topbar-inner{padding-top:18px;padding-bottom:16px}
+.meta-sub{font-size:13px;margin-top:6px}
+.filter-pill{color:var(--text-2);padding:8px 14px}.filter-pill.active,.pin-primary-btn{background:var(--text);color:var(--bg);border-color:var(--text)}
+.filter-pill.active .cnt{color:inherit;opacity:.75}
+.gem-card,.pinned-card{border-radius:14px;background:var(--bg-card);border-color:var(--border);min-height:98px}
+.gem-card:hover,.pinned-card:hover,.itembtn:hover,.tokens button:hover,.node:hover div{border-color:var(--accent);background-color:var(--gold-bg)}
+.gem-card.is-pinned,.pinned-section,.sibling-btn.current{background:var(--gold-bg);border-color:var(--border-strong)}
+.gem-card.status-atlas,.gem-card.status-pending{background:var(--bg-card)}
+.gem-name{color:var(--text);font-size:16px}.gem-where{font-size:12px;line-height:1.45}.gem-rank{background:var(--bg-card);color:var(--text-3)}
+.gem-price,.gem-price.divine{color:var(--gold)}.pinned-step1,.pinned-step1 strong,.sheet,.sheet-header,.toast,.sheet-action-bar{background:var(--bg-card);color:var(--text)}
+.sheet{max-width:810px;max-height:94dvh}.sheet-header{flex-shrink:0}.sheet-body{display:block;scroll-behavior:auto;scroll-padding-top:12px;overscroll-behavior:contain}
+.sheet-body>section,.sheet-body>.fact,.sheet-body>.watch{margin-bottom:17px}
+.sheet-body,.sheet-action-bar,.sheet-header{padding-left:22px;padding-right:22px}
+.sheet-action-bar{gap:9px;flex-wrap:wrap}
+.sheet-action-bar .btn-sm{white-space:nowrap}.sheet-action-bar .pin-primary-btn{margin-left:auto}
+.sheet-action-bar[hidden]{display:none}
+.sheet-close,.sheet-action-bar .btn-sm,.tail button,.pinned-gem-chip,.pinned-step1,.copy-btn,.sibling-btn{background:var(--bg-elevated);color:var(--text)}
+.pin-primary-btn.pinned,.pin-primary-btn:hover,.filter-pill:hover:not(.active){background:var(--gold-bg);color:var(--gold);border-color:var(--gold)}
+.info-notice.atlas,.info-notice.pending,.section-text,.loot-callout,.pinned-step1 strong,.sibling-name,.sibling-meta{color:var(--text-2)}
+.sheet-body h3,.sheet-body h4,.sheet-body p{margin:0}
+.cap{justify-content:space-between;gap:8px;margin:0 0 9px}
+.cap h3,.itemHero h3{font-size:16px;color:var(--text);font-weight:750}
+.cap small,.subnote,.itemHero small{font-size:12px;line-height:1.5;color:var(--text-3)}
+.track,.objs,.battlebox,.detailsList li,.fact:not(details){display:grid;gap:9px}
+.track{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--bg-elevated);border-radius:14px;border:1px solid var(--border);padding:12px 3px}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;background:transparent;border:0;padding:0 3px;cursor:pointer;gap:4px;min-width:0}
+.node>div{background:var(--bg-card);border:1px solid var(--border-strong);width:46px;height:46px;border-radius:13px;display:grid;place-items:center}
+.node:not(:last-child):after{content:'→';position:absolute;right:0;transform:none;top:10px;font-size:20px;color:var(--text-3)}
+.node small{font:600 11px Arial;color:var(--gold);letter-spacing:1px;margin-top:2px}
+.node b{font-size:14px;line-height:1.4;word-break:normal;text-wrap:balance}
+.phaseIcon,.no-art{font-size:23px;color:var(--gold)}
+.no-art{display:grid;place-items:center;width:29px}.tokens .no-art{width:16px;font-size:15px}
+.watch{padding:10px 14px;border:1px solid #db9f494a;border-radius:11px;color:var(--warn);background:var(--warn-bg);font-size:14px;line-height:1.6}
+.objs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.itembtn,.tokens button{border:1px solid var(--border);background:var(--bg-elevated);font-size:14px;cursor:pointer}
+.itembtn{gap:9px;min-height:65px;text-align:left;border-radius:12px;line-height:1.45;padding:8px 10px}
+.itembtn i{font:normal 20px Arial;margin-left:auto;color:var(--text-3)}
+.itembtn small{display:block;font-size:12px;color:var(--text-2);margin-top:3px}
+.object-art{display:block;object-fit:contain;flex-shrink:0;border-radius:7px;background:radial-gradient(#35323f,#18181c)}
+.sheet-body p.subnote{margin-top:8px}
+.battlebox{grid-template-columns:1fr 1fr;align-items:center;gap:16px}
+.battlebox:not(:has(.diagram)){grid-template-columns:auto}
+.battlebox p,.detailsList p,.fact{line-height:1.7;color:var(--text-2);font-size:14px}
+.battlebox p+p{margin-top:6px}
+.diagram{width:100%;display:block;border-radius:10px}
+.detailsList{margin:0;padding:0}
+.detailsList li{grid-template-columns:28px 1fr;padding:12px 0;border-top:1px solid var(--border)}
+.counter{background:var(--gold-bg);border-radius:9px;width:26px;height:26px;line-height:26px;text-align:center;color:var(--gold);font-size:14px;font-weight:700}
+.detailsList h4{line-height:1.55;margin:1px 0 5px;font-size:15px}
+.tokens{gap:6px;flex-wrap:wrap}.tokens button{font-size:13px;padding:5px 8px;gap:6px;border-radius:8px;margin-top:7px}
+.itemHero,.tail{gap:16px;flex-wrap:wrap}.itemHero h3{font-size:21px;margin:2px 0 6px}
+.fact:not(details){grid-template-columns:91px 1fr;border-top:1px solid var(--border);padding-top:12px}.fact>b{color:var(--text)}
+.fact summary{cursor:pointer}.sheet-body .source-links{margin-top:12px}
+.embed .sheet-backdrop{padding:0;background:var(--bg);align-items:start}
+.embed .sheet{max-height:100dvh;border:0;border-radius:0}
+html:not(.ready) #themeToggle{display:none}
+@media(max-width:840px){
+ .topbar-inner{flex-direction:column;align-items:stretch;gap:10px}.filter-bar{justify-content:flex-start}.sheet-body,.sheet-action-bar,.sheet-header{padding-left:14px;padding-right:14px}.sheet-action-bar>span{display:none}
+}
+@media(max-width:650px){
+ .topbar{position:relative}.brandline{padding:10px 14px}.brand{font-size:16px;gap:8px}.brand .mark{width:35px;height:35px;border-radius:10px;font-size:21px}.brand small{font-size:8px;letter-spacing:1px}.brandlinks{gap:10px;font-size:12px}#themeToggle{font-size:12px;padding:7px 10px}
+ .topbar-inner{padding:14px}.site-title{font-size:22px}.filter-pill{font-size:12px;padding:7px 9px}.filter-bar{gap:5px}.meta-sub{font-size:12px}
+ .gem-card{min-height:88px}.gem-name{font-size:15px}.sheet-gem-name{font-size:18px}
+ .sheet{max-height:95dvh}.objs{grid-template-columns:repeat(2,minmax(0,1fr))}.itembtn{gap:7px;padding:8px;font-size:13px}.itembtn i{display:none}.itembtn .object-art{width:30px;height:30px}
+ .node b{font-size:12px}.node:not(:last-child):after{font-size:14px;top:11px}
+ .node>div{width:38px;height:38px}.node .object-art{width:30px;height:30px}
+ .battlebox{grid-template-columns:auto;gap:10px}.fact:not(details){grid-template-columns:1fr;gap:4px}.watch{font-size:13px}.sheet-action-bar{padding-top:7px;padding-bottom:7px}.sheet-action-bar button{font-size:12px}.track{padding:10px 2px}
+}
+@media(max-width:365px){.home{display:none}.filter-pill{padding:6px}.gem-name{font-size:14px}.node b{font-size:11px}}
+
+.sheet-close{margin-left:auto}.where-boss{color:var(--text-2)}.tag-multi{color:var(--text-3);background:var(--bg-elevated)}
+.gem-where{flex-wrap:wrap;white-space:normal;text-align:left}.gem-name{white-space:normal;text-align:left}
+#sheetBody .battle .cap small{flex-shrink:0}.node:not(:last-child):after{display:none}.node+.node:before{content:'→';position:absolute;left:0;transform:translateX(-50%);top:9px;color:var(--text-3);font-size:20px}
+.gem-main-btn{min-height:55px}.quick-pin-btn{font-size:12px}
+@media(max-width:650px){.node+.node:before{font-size:14px;top:11px}.cap{flex-wrap:wrap}#sheetBody .battle .cap small{font-size:11px}.gem-where{row-gap:2px}.tag-multi{font-size:10px}}
+</style>
+</head>
+<body>
+  <header class="topbar"><div class="brandline"><a class="brand" href="https://torchlightskill.com/"><span class="mark">✦</span><span>刷宝游戏<span>工具箱</span><small>LOOT GAME TOOLS</small></span></a><div class="brandlinks"><a href="https://torchlightskill.com/" class="home">返回主站</a><button id="themeToggle" type="button" aria-label="切换主题"></button></div></div>
+    <div class="topbar-inner">
+      <div class="title-group">
+        <div class="title-row">
+          <h1 class="site-title">血脉辅助宝石刷法</h1>
+        </div>
+        <div class="meta-sub">12 月 17 日国服参考价 · 非实时 · D 神圣石 / E 崇高石</div>
+      </div>
+
+      <nav class="filter-bar" aria-label="宝石筛选">
+        <button type="button" class="filter-pill active" data-filter="all">全部<span class="cnt num">47</span></button>
+        <button type="button" class="filter-pill" data-filter="定向">可定向<span class="cnt num">30</span></button>
+        <button type="button" class="filter-pill" data-filter="异界通掉">通掉<span class="cnt num">6</span></button>
+        <button type="button" class="filter-pill" data-filter="来源待核">待核<span class="cnt num">11</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Pinned Routes Section (hidden when empty) -->
+    <section id="pinnedSection" class="pinned-section" hidden aria-label="置顶路线">
+      <div class="pinned-head">
+        <div class="pinned-title">
+          <span id="pinnedHeading">置顶路线</span>
+          <span id="storageWarn" class="storage-warn" hidden>当前环境无法本地保存，仅本次打开有效</span>
+        </div>
+        <button type="button" id="clearPinnedBtn" class="clear-pinned-btn">清空置顶</button>
+      </div>
+      <div id="pinnedGrid" class="pinned-grid"></div>
+    </section>
+
+    <section id="reader"><p class="hint">点击宝石展开刷法。打开浏览器可用道具卡、筛选与置顶。</p><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -136px"></span></span><strong>阿兹里的圣礼<small>红女王阿兹里</small></strong><b>73D</b></summary><div class="how"><h3>攒满六颗水晶</h3><p>找到有瓦尔灯塔的地图，逐个启动灯塔并清怪。没有灯塔可加神庙石板。每 6 颗水晶给神庙控制台供能一次。</p><h3>打皇家建筑师</h3><p>在区域等级 75 或更高的阿兹里神庙，铺路到筑师殿堂，击败夏波卡多。操作他的控制台放置皇家谒见厅。</p><h3>打通谒见厅</h3><p>继续建庙，先铺路进入皇家谒见厅并完成房间，再连到阿兹里的殿堂。路能走到女王门口也要先解锁。</p><h3>穿镜门追击</h3><p>躲开重叠的大红符文和血矛落点。女王残血穿镜门就跟过去，巨蛇阶段从成排雷符中间的空道通过。</p><h3>回入口开宝库</h3><p>击败阿兹里后捡纹章，回殿堂入口的检查点开宝库。等开箱动画结束，重点看主宝库的宝石掉落。</p><p>6 颗水晶只够一次供能，建庙可能要多轮。阿兹里的圣礼、阿兹里的焦躁、泽佛伊的恶名都要看主宝库，别只开旁边的小箱子。</p><h3>神庙石板</h3><p>在市集按物品名搜索。自己刷图捡到时也可以留用。 在私人地图装置中和引路石一起使用，开图前确认会添加瓦尔灯塔。</p><h3>充能水晶</h3><p>进入有瓦尔灯塔的地图，激活灯塔并完成遭遇。 集满 6 颗后回瓦尔遗迹使用控制台。需要继续建庙就再攒一轮。</p><h3>阿兹里的纹章</h3><p>在阿兹里的殿堂跟随女王穿过镜门，击败最终阶段后拾取。 留在本次副本，回殿堂入口检查点开宝库。等动画播完再捡。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -388px"></span></span><strong>炽天使之心<small>神圣仲裁官</small></strong><b>32D</b></summary><div class="how"><h3>解锁起源之塔</h3><p>首次先在燃石巨塔击败灰烬仲裁官，按任务调查后乘升降机下到起源之塔。已解锁可直接备票。</p><h3>买或合成核心</h3><p>复刷可直接买 1 颗起源核心。也可以拿火花、摇篮各 1 个，在塔内多里亚尼附近的反应装置合成。</p><h3>上塔顶开战</h3><p>带核心到塔顶放入装置。神圣仲裁官俯冲时横移避开落点，矛扎地后别停在电区。</p><h3>先拿神力</h3><p>首领回血进入第二阶段。满地雷圈就站空隙。打不动分身时，先捡场上的神力再回头打。</p><h3>核对地面掉落</h3><p>击败神圣仲裁官后，找炽天使之心、她的宣言、原型十七或仲裁官之握。四颗都只算可能掉落。</p><p>塔顶用 1 颗核心。成品价和两件材料总价二选一，别买重。首次仍要先解锁起源之塔。</p><h3>起源核心</h3><p>用起源火花和起源摇篮各 1 个在塔内反应装置合成。 带去塔顶，放进开战装置。已买成品就跳过两座殿堂。</p><h3>起源火花</h3><p>在长老殿堂击败火花哨兵菲克斯，检查场中机关并取回火花。复刷殿堂需 T15 或更高引路石。 与 1 个起源摇篮一起放入起源之塔的反应装置。</p><h3>起源摇篮</h3><p>在主母殿堂击败摇篮哨兵菲亚并取回摇篮。复刷殿堂需 T15 或更高引路石。 与 1 个起源火花合成起源核心，单件无法开启塔顶战斗。</p><h3>T15 引路石</h3><p>在异界地图中拾取，或在重铸台把 3 颗 14 阶引路石合成 1 颗。 点击要前往的地图节点，放入第 15 阶或更高的引路石。沿途另备过路石。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -955px"></span></span><strong>希拉斯的饥渴<small>来源待核</small></strong><b>24.7D</b></summary><div class="how">来源待核，暂时不建议为它花钱买票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -325px"></span></span><strong>她的宣言<small>神圣仲裁官</small></strong><b>17D</b></summary><div class="how"><h3>解锁起源之塔</h3><p>首次先在燃石巨塔击败灰烬仲裁官，按任务调查后乘升降机下到起源之塔。已解锁可直接备票。</p><h3>买或合成核心</h3><p>复刷可直接买 1 颗起源核心。也可以拿火花、摇篮各 1 个，在塔内多里亚尼附近的反应装置合成。</p><h3>上塔顶开战</h3><p>带核心到塔顶放入装置。神圣仲裁官俯冲时横移避开落点，矛扎地后别停在电区。</p><h3>先拿神力</h3><p>首领回血进入第二阶段。满地雷圈就站空隙。打不动分身时，先捡场上的神力再回头打。</p><h3>核对地面掉落</h3><p>击败神圣仲裁官后，找炽天使之心、她的宣言、原型十七或仲裁官之握。四颗都只算可能掉落。</p><p>塔顶用 1 颗核心。成品价和两件材料总价二选一，别买重。首次仍要先解锁起源之塔。</p><h3>起源核心</h3><p>用起源火花和起源摇篮各 1 个在塔内反应装置合成。 带去塔顶，放进开战装置。已买成品就跳过两座殿堂。</p><h3>起源火花</h3><p>在长老殿堂击败火花哨兵菲克斯，检查场中机关并取回火花。复刷殿堂需 T15 或更高引路石。 与 1 个起源摇篮一起放入起源之塔的反应装置。</p><h3>起源摇篮</h3><p>在主母殿堂击败摇篮哨兵菲亚并取回摇篮。复刷殿堂需 T15 或更高引路石。 与 1 个起源火花合成起源核心，单件无法开启塔顶战斗。</p><h3>T15 引路石</h3><p>在异界地图中拾取，或在重铸台把 3 颗 14 阶引路石合成 1 颗。 点击要前往的地图节点，放入第 15 阶或更高的引路石。沿途另备过路石。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -640px"></span></span><strong>沃拉娜的围城<small>梅德维德</small></strong><b>12D</b></summary><div class="how"><h3>先激活传说</h3><p>首次跟任务解锁海域。定向复刷先备日志和传说各 1 份，在背包中右键「梅德维德之传说」，确认已激活。</p><h3>再用日志</h3><p>打开异界图鉴，找已完成地图旁的船形日志簿先祖秘藏节点，用下一本日志揭示海域。</p><h3>找到首领岛</h3><p>沿已连通的地图向蔓生丛林推进。点中目标地图，放入 T11 或更高的引路石开图。</p><h3>躲投石和连砸</h3><p>看到投石就横移。连续砸地后先别回到原位，等延迟的第二次冲击过去再贴近。</p><h3>击败后捡宝石</h3><p>脚下出现引爆符文就远离尸体堆。击败梅德维德后查看地上有没有沃拉娜的围城。</p><p>刷「沃拉娜的围城」要打蔓生丛林的梅德维德。买传说时按首领名搜，别按宝石名买。</p><h3>先祖秘藏日志</h3><p>在普通地图的先祖秘藏遭遇中引爆标记，击败符文怪物、打开挖出的宝箱，有机会获得日志。 先激活对应传说，再在异界图鉴的船形节点使用日志。</p><h3>梅德维德之传说</h3><p>可在异界的先祖秘藏遭遇中获得传说，也可以直接买指定那份。 在背包右键激活，随后用日志揭示海域。已经打开的海域无法补用。</p><h3>T11 引路石</h3><p>在异界地图中拾取，或在重铸台把 3 颗 10 阶引路石合成 1 颗。 点击要前往的地图节点，放入第 11 阶或更高的引路石。沿途另备过路石。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -892px"></span></span><strong>塞维拉的虔诚<small>塞维拉</small></strong><b>4.08D</b></summary><div class="how"><h3>拿齐三枚印记</h3><p>首通沿征服者任务打完三座城堡，再击败全部 3 名城堡督军。拿齐第一、第二、第三印记各 1 枚。</p><h3>攻入圣所</h3><p>首通按任务要求击败塞维拉的部队，进入 80 级血兽圣所。复刷前先确认圣所已解锁。</p><h3>放入守护者口</h3><p>走到圣所顶端，完成任务对话。与血誓守护者互动，把三枚印记按提示放入口中。</p><h3>换道躲蝙蝠</h3><p>侧滚躲蝙蝠突进，连击后还有重砸。血水淹场时待在十字干地，蝙蝠扫过一条就换另一条。</p><h3>击杀查掉落</h3><p>场地恢复圆形后再集中输出。击败塞维拉后查看塞维拉的虔诚和塞维拉的恶意。</p><p>首通先完成任务解锁。复刷时看清编号，三枚相同的印记凑不成一套。</p><h3>塞维拉第一印记</h3><p>首通跟随征服者任务，在击败三名城堡督军后核对背包。复刷版固定掉落来源尚未核实。 带到血兽圣所顶端，按提示放进血誓守护者口中。同名印记不能补另两枚。</p><h3>塞维拉第二印记</h3><p>首通跟随征服者任务，在击败三名城堡督军后核对背包。复刷版固定掉落来源尚未核实。 带到血兽圣所顶端，按提示放进血誓守护者口中。同名印记不能补另两枚。</p><h3>塞维拉第三印记</h3><p>首通跟随征服者任务，在击败三名城堡督军后核对背包。复刷版固定掉落来源尚未核实。 带到血兽圣所顶端，按提示放进血誓守护者口中。同名印记不能补另两枚。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -388px"></span></span><strong>乌崔德仪式<small>乌崔德</small></strong><b>3.47D</b></summary><div class="how"><h3>先激活传说</h3><p>复刷备日志和传说各 1 份。在背包右键激活乌崔德之传说，确认生效后再动日志。</p><h3>用日志开海</h3><p>打开异界图鉴。在「日志簿先祖秘藏」节点使用日志，查看海域，找到静谧神庙。</p><h3>连到神庙</h3><p>沿相连节点推进，读清怪物免疫词缀，别选免疫自己主力伤害的路线。神庙用 T14 或以上开图。</p><h3>横躲光束</h3><p>乌崔德放幻影光束时横移，冰球落地就离开爆点。镜面依次爆炸时，踩回刚爆过的区域再输出。</p><h3>击杀后捡宝</h3><p>在首领倒下处查找乌崔德仪式、乌崔德的星图。若没有掉落，复刷要重新准备日志和传说。</p><p>传说只保证海域里出现目标。沿途仍需自己开图，首领也可能一颗目标宝石都不掉。</p><h3>乌崔德之传说</h3><p>在通货兑换搜完整名称换 1 份，按界面报价准备通货和手续费。 在背包右键激活，然后使用下一本日志。海域已开才激活，赶不上本次。</p><h3>先祖秘藏日志</h3><p>打普通先祖秘藏里的符文怪、开箱子，或去堕落骑士之墓挑战斯泰恩。 在异界图鉴选「日志簿先祖秘藏」节点，放入日志。想指定乌崔德，先激活传说。</p><h3>T14 引路石</h3><p>从异界地图掉落中找，也可在重铸台把 3 颗 13 阶引路石合成 1 颗 14 阶。 在地图装置选中已连通的目标节点，放入引路石并开启。每张地图单独消耗。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -640px"></span></span><strong>梅德维德的砍伐<small>沃拉娜</small></strong><b>2.65D</b></summary><div class="how"><h3>先激活传说</h3><p>首次跟任务解锁海域。定向复刷先备日志和传说各 1 份，在背包中右键「沃拉娜之传说」，确认已激活。</p><h3>再用日志</h3><p>打开异界图鉴，找已完成地图旁的船形日志簿先祖秘藏节点，用下一本日志揭示海域。</p><h3>找到首领岛</h3><p>沿已连通的地图向恸哭悬崖推进。点中目标地图，放入 T11 或更高的引路石开图。</p><h3>避开连斩</h3><p>看到冲刺起手立刻横移，连砍和转圈时绕开正面。留一次翻滚给下一次追击。</p><h3>击败后捡宝石</h3><p>绕开冰球和冰浪，提前备好解除冻结的手段。击败沃拉娜后找梅德维德的砍伐。</p><p>刷「梅德维德的砍伐」要打恸哭悬崖的沃拉娜。买传说时按首领名搜，别按宝石名买。</p><h3>先祖秘藏日志</h3><p>在普通地图的先祖秘藏遭遇中引爆标记，击败符文怪物、打开挖出的宝箱，有机会获得日志。 先激活对应传说，再在异界图鉴的船形节点使用日志。</p><h3>沃拉娜之传说</h3><p>可在异界的先祖秘藏遭遇中获得传说，也可以直接买指定那份。 在背包右键激活，随后用日志揭示海域。已经打开的海域无法补用。</p><h3>T11 引路石</h3><p>在异界地图中拾取，或在重铸台把 3 颗 10 阶引路石合成 1 颗。 点击要前往的地图节点，放入第 11 阶或更高的引路石。沿途另备过路石。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -514px"></span></span><strong>裂隙领主的分歧<small>裂隙据点双王</small></strong><b>2D</b></summary><div class="how"><h3>准备裂隙石</h3><p>首通跟艾利丝的任务领石头。复刷可买成品，或用 300 片合出赠礼，再去起源之树培育。</p><h3>揭示要塞</h3><p>在异界图鉴选裂隙要塞，投入裂隙石。看到一片裂隙地图后，沿连接线往中央打。</p><h3>打开中央图</h3><p>确认节点叫「裂隙据点」，用 T14 或更高引路石开图。进场前补好冰抗、电抗和解冻手段。</p><h3>看盾避电</h3><p>托沃举盾下冰雨时进盾下，结束前撤出躲砸地。艾许冲过的路会延迟爆炸，横移，别追着跑。</p><h3>查双王掉落</h3><p>打完检查裂隙领主的分歧、裂隙领主的融合体、艾许的骁勇和托沃的雪崩。刷这几颗到这里就好。</p><p>300 片合出的是赠礼，还得培育。直接买裂隙石就跳过合成，别把两份钱一起算。</p><h3>裂隙石</h3><p>去守护者修道院找艾利丝，按首次任务完成 5 次裂隙。复刷在起源之树培育成品。 选中图鉴中的裂隙要塞，按界面提示投入。基础揭示用 1 颗，额外词缀可能加价。</p><h3>裂隙碎片</h3><p>刷普通异界图的不稳定裂隙，打怪时摸手掌，结束后捡碎片。裂隙据点内不掉碎片。 合出赠礼后带去守护者修道院。已买成品裂隙石可跳过。</p><h3>启示孕育赠礼</h3><p>收集 300 个裂隙碎片合成。 在守护者修道院的起源之树找到裂隙石孕育槽，放入赠礼，用虫巢之血培育。</p><h3>虫巢之血</h3><p>击杀裂隙怪物积累，回守护者修道院查余额。 按孕育槽显示的数量供给启示孕育赠礼，不够就继续打裂隙。</p><h3>T14 引路石</h3><p>从异界地图掉落中找，也可在重铸台把 3 颗 13 阶引路石合成 1 颗 14 阶。 在地图装置选中已连通的目标节点，放入引路石并开启。每张地图单独消耗。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -73px"></span></span><strong>仲裁官的点燃<small>灰烬仲裁官</small></strong><b>1.01D</b></summary><div class="how"><h3>凑齐三种碎片</h3><p>首次按要塞任务收集。复刷可直接买远古、褪色、风蚀各 1 片。自刷就用 T15 或更高的引路石打三座城塞。</p><h3>打开封闭通道</h3><p>去燃石巨塔，经过方尖碑继续向前，找到封闭通道。将三种碎片放入对应凹槽，进入首领场地。</p><h3>按顺序进圈</h3><p>空中火种逐个落地时，按落地顺序进对应圆圈，等这次爆炸结束再换下一个。只针对火种这招。</p><h3>躲过横扫</h3><p>横跨场地的淡紫色线条出现，先看哪条窄带没被覆盖，再滚进去。等攻击结束再站定输出。</p><h3>检查宝石</h3><p>击败灰烬仲裁官，查看地面是否有仲裁官的点燃。到此已完成这一轮，无需再上起源之塔。</p><p>三个位置要各放一种，买三片同名碎片开不了门。直接买齐碎片可省掉复刷城塞的开图成本。</p><h3>远古危机碎片</h3><p>在异界图鉴的艾兹麦城市找钢铁城塞，用 T15 或更高引路石进入，击败首领取碎片。 带齐三种不同碎片，在燃石巨塔封闭通道的对应凹槽中放入。</p><h3>褪色危机碎片</h3><p>在异界图鉴的法里顿城市找古铜城塞，用 T15 或更高引路石进入，击败首领取碎片。 带齐三种不同碎片，在燃石巨塔封闭通道的对应凹槽中放入。</p><h3>风蚀危机碎片</h3><p>在异界图鉴的瓦尔城市找磐石城塞，用 T15 或更高引路石进入，击败首领取碎片。 带齐三种不同碎片，在燃石巨塔封闭通道的对应凹槽中放入。</p><h3>T15 引路石</h3><p>在异界地图中拾取，或在重铸台把 3 颗 14 阶引路石合成 1 颗。 点击要前往的地图节点，放入第 15 阶或更高的引路石。沿途另备过路石。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -514px"></span></span><strong>裂隙领主的融合体<small>裂隙据点双王</small></strong><b>1D</b></summary><div class="how"><h3>准备裂隙石</h3><p>首通跟艾利丝的任务领石头。复刷可买成品，或用 300 片合出赠礼，再去起源之树培育。</p><h3>揭示要塞</h3><p>在异界图鉴选裂隙要塞，投入裂隙石。看到一片裂隙地图后，沿连接线往中央打。</p><h3>打开中央图</h3><p>确认节点叫「裂隙据点」，用 T14 或更高引路石开图。进场前补好冰抗、电抗和解冻手段。</p><h3>看盾避电</h3><p>托沃举盾下冰雨时进盾下，结束前撤出躲砸地。艾许冲过的路会延迟爆炸，横移，别追着跑。</p><h3>查双王掉落</h3><p>打完检查裂隙领主的分歧、裂隙领主的融合体、艾许的骁勇和托沃的雪崩。刷这几颗到这里就好。</p><p>300 片合出的是赠礼，还得培育。直接买裂隙石就跳过合成，别把两份钱一起算。</p><h3>裂隙石</h3><p>去守护者修道院找艾利丝，按首次任务完成 5 次裂隙。复刷在起源之树培育成品。 选中图鉴中的裂隙要塞，按界面提示投入。基础揭示用 1 颗，额外词缀可能加价。</p><h3>裂隙碎片</h3><p>刷普通异界图的不稳定裂隙，打怪时摸手掌，结束后捡碎片。裂隙据点内不掉碎片。 合出赠礼后带去守护者修道院。已买成品裂隙石可跳过。</p><h3>启示孕育赠礼</h3><p>收集 300 个裂隙碎片合成。 在守护者修道院的起源之树找到裂隙石孕育槽，放入赠礼，用虫巢之血培育。</p><h3>虫巢之血</h3><p>击杀裂隙怪物积累，回守护者修道院查余额。 按孕育槽显示的数量供给启示孕育赠礼，不够就继续打裂隙。</p><h3>T14 引路石</h3><p>从异界地图掉落中找，也可在重铸台把 3 颗 13 阶引路石合成 1 颗 14 阶。 在地图装置选中已连通的目标节点，放入引路石并开启。每张地图单独消耗。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -766px"></span></span><strong>欧罗什的信念<small>畸变者</small></strong><b>1D</b></summary><div class="how"><h3>拿到破件</h3><p>首次跟「宏大先祖秘藏」去无名之岛打欧罗什。复刷买 1 个破损三耀之火，有修好的一份就跳到第三步。</p><h3>修复钥匙</h3><p>把破损三耀之火放到维金锻砧，选修复。取回物品，看名字是否变成「重铸三耀之火」。</p><h3>到陨坑开门</h3><p>在君锋镇废墟找马克鲁前往陨星。清掉维金陨坑的怪，在挡路的机关放入修好的钥匙。</p><h3>躲开追踪光束</h3><p>畸变者抬腿连踩就退到腿外，最后一砸结束再靠近。光束追人时横着跑，避开蛛网和陨石。</p><h3>检查掉落</h3><p>击败畸变者后再看地面，找欧罗什的信念或欧罗什的傲慢。单次可能两颗都没有。</p><p>欧罗什给的是钥匙原料。想拿这两颗同名宝石，还要打下一位首领畸变者。</p><h3>破损三耀之火</h3><p>在无名之岛击败欧罗什后拾取。首通按先祖秘藏任务指引去找他。 去维金锻砧修复，破损状态不能直接开门。</p><h3>重铸三耀之火</h3><p>在维金锻砧修复破损三耀之火。 前往君锋镇废墟找马克鲁，抵达维金陨坑后把它放入机关。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -514px"></span></span><strong>艾许的骁勇<small>裂隙据点双王</small></strong><b>0.94D</b></summary><div class="how"><h3>准备裂隙石</h3><p>首通跟艾利丝的任务领石头。复刷可买成品，或用 300 片合出赠礼，再去起源之树培育。</p><h3>揭示要塞</h3><p>在异界图鉴选裂隙要塞，投入裂隙石。看到一片裂隙地图后，沿连接线往中央打。</p><h3>打开中央图</h3><p>确认节点叫「裂隙据点」，用 T14 或更高引路石开图。进场前补好冰抗、电抗和解冻手段。</p><h3>看盾避电</h3><p>托沃举盾下冰雨时进盾下，结束前撤出躲砸地。艾许冲过的路会延迟爆炸，横移，别追着跑。</p><h3>查双王掉落</h3><p>打完检查裂隙领主的分歧、裂隙领主的融合体、艾许的骁勇和托沃的雪崩。刷这几颗到这里就好。</p><p>300 片合出的是赠礼，还得培育。直接买裂隙石就跳过合成，别把两份钱一起算。</p><h3>裂隙石</h3><p>去守护者修道院找艾利丝，按首次任务完成 5 次裂隙。复刷在起源之树培育成品。 选中图鉴中的裂隙要塞，按界面提示投入。基础揭示用 1 颗，额外词缀可能加价。</p><h3>裂隙碎片</h3><p>刷普通异界图的不稳定裂隙，打怪时摸手掌，结束后捡碎片。裂隙据点内不掉碎片。 合出赠礼后带去守护者修道院。已买成品裂隙石可跳过。</p><h3>启示孕育赠礼</h3><p>收集 300 个裂隙碎片合成。 在守护者修道院的起源之树找到裂隙石孕育槽，放入赠礼，用虫巢之血培育。</p><h3>虫巢之血</h3><p>击杀裂隙怪物积累，回守护者修道院查余额。 按孕育槽显示的数量供给启示孕育赠礼，不够就继续打裂隙。</p><h3>T14 引路石</h3><p>从异界地图掉落中找，也可在重铸台把 3 颗 13 阶引路石合成 1 颗 14 阶。 在地图装置选中已连通的目标节点，放入引路石并开启。每张地图单独消耗。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -703px"></span></span><strong>托沃的雪崩<small>裂隙据点双王</small></strong><b>0.74D</b></summary><div class="how"><h3>准备裂隙石</h3><p>首通跟艾利丝的任务领石头。复刷可买成品，或用 300 片合出赠礼，再去起源之树培育。</p><h3>揭示要塞</h3><p>在异界图鉴选裂隙要塞，投入裂隙石。看到一片裂隙地图后，沿连接线往中央打。</p><h3>打开中央图</h3><p>确认节点叫「裂隙据点」，用 T14 或更高引路石开图。进场前补好冰抗、电抗和解冻手段。</p><h3>看盾避电</h3><p>托沃举盾下冰雨时进盾下，结束前撤出躲砸地。艾许冲过的路会延迟爆炸，横移，别追着跑。</p><h3>查双王掉落</h3><p>打完检查裂隙领主的分歧、裂隙领主的融合体、艾许的骁勇和托沃的雪崩。刷这几颗到这里就好。</p><p>300 片合出的是赠礼，还得培育。直接买裂隙石就跳过合成，别把两份钱一起算。</p><h3>裂隙石</h3><p>去守护者修道院找艾利丝，按首次任务完成 5 次裂隙。复刷在起源之树培育成品。 选中图鉴中的裂隙要塞，按界面提示投入。基础揭示用 1 颗，额外词缀可能加价。</p><h3>裂隙碎片</h3><p>刷普通异界图的不稳定裂隙，打怪时摸手掌，结束后捡碎片。裂隙据点内不掉碎片。 合出赠礼后带去守护者修道院。已买成品裂隙石可跳过。</p><h3>启示孕育赠礼</h3><p>收集 300 个裂隙碎片合成。 在守护者修道院的起源之树找到裂隙石孕育槽，放入赠礼，用虫巢之血培育。</p><h3>虫巢之血</h3><p>击杀裂隙怪物积累，回守护者修道院查余额。 按孕育槽显示的数量供给启示孕育赠礼，不够就继续打裂隙。</p><h3>T14 引路石</h3><p>从异界地图掉落中找，也可在重铸台把 3 颗 13 阶引路石合成 1 颗 14 阶。 在地图装置选中已连通的目标节点，放入引路石并开启。每张地图单独消耗。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -451px"></span></span><strong>唐玛祖的香炉<small>黑鸦欺诈者</small></strong><b>0.73D</b></summary><div class="how"><h3>解锁镜子</h3><p>首次跟随终局迷雾任务，完成迷雾遭遇，进入大镜子后击败成对的地图首领。已解锁萎败细柳可直接备票。</p><h3>获得渡鸦倒影</h3><p>复刷直接买 1 个渡鸦倒影。想自刷就完成梦魇拟像的全部波次，结束后与镜子互动领取。</p><h3>在镜前交票</h3><p>带渡鸦倒影去萎败细柳，放进那里的镜子，穿过新开的入口找黑鸦欺诈者。</p><h3>横移躲光束</h3><p>首领追身蓄电就拉开。大分身开始转向时横移躲开正面，两侧镜子会接连发射，留一次翻滚。</p><h3>绕冰墙捡宝石</h3><p>冰墙升起时绕到空地，避免被封在墙角。击败首领后找唐玛祖的香炉或欺诈者碎片。</p><p>渡鸦倒影才是镜子要收的门票。渡鸦之触碎片和目标宝石欺诈者碎片都不能开门。</p><h3>渡鸦倒影</h3><p>完成梦魇拟像并与镜子互动。首通先按迷雾任务解锁地点。 放入萎败细柳的镜子，开启通向黑鸦欺诈者的入口。</p><h3>梦魇拟像</h3><p>推进异界迷雾，在迷雾程度达到 100% 的区域寻找拟像。也可用拟像物品在满足条件的区域开启。 在异界图鉴中核对迷雾程度，完成所有波次后别漏掉镜子。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -955px"></span></span><strong>巨狼克星<small>来源待核</small></strong><b>0.67D</b></summary><div class="how">来源待核，暂时不建议为它花钱买票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -766px"></span></span><strong>梅吉诺德的傲慢<small>来源待核</small></strong><b>0.66D</b></summary><div class="how">来源待核，暂时不建议为它花钱买票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -136px"></span></span><strong>阿兹里的焦躁<small>红女王阿兹里</small></strong><b>0.64D</b></summary><div class="how"><h3>攒满六颗水晶</h3><p>找到有瓦尔灯塔的地图，逐个启动灯塔并清怪。没有灯塔可加神庙石板。每 6 颗水晶给神庙控制台供能一次。</p><h3>打皇家建筑师</h3><p>在区域等级 75 或更高的阿兹里神庙，铺路到筑师殿堂，击败夏波卡多。操作他的控制台放置皇家谒见厅。</p><h3>打通谒见厅</h3><p>继续建庙，先铺路进入皇家谒见厅并完成房间，再连到阿兹里的殿堂。路能走到女王门口也要先解锁。</p><h3>穿镜门追击</h3><p>躲开重叠的大红符文和血矛落点。女王残血穿镜门就跟过去，巨蛇阶段从成排雷符中间的空道通过。</p><h3>回入口开宝库</h3><p>击败阿兹里后捡纹章，回殿堂入口的检查点开宝库。等开箱动画结束，重点看主宝库的宝石掉落。</p><p>6 颗水晶只够一次供能，建庙可能要多轮。阿兹里的圣礼、阿兹里的焦躁、泽佛伊的恶名都要看主宝库，别只开旁边的小箱子。</p><h3>神庙石板</h3><p>在市集按物品名搜索。自己刷图捡到时也可以留用。 在私人地图装置中和引路石一起使用，开图前确认会添加瓦尔灯塔。</p><h3>充能水晶</h3><p>进入有瓦尔灯塔的地图，激活灯塔并完成遭遇。 集满 6 颗后回瓦尔遗迹使用控制台。需要继续建庙就再攒一轮。</p><h3>阿兹里的纹章</h3><p>在阿兹里的殿堂跟随女王穿过镜门，击败最终阶段后拾取。 留在本次副本，回殿堂入口检查点开宝库。等动画播完再捡。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -703px"></span></span><strong>莫丽根的洞察<small>伯达克</small></strong><b>0.64D</b></summary><div class="how"><h3>分清首通复刷</h3><p>已解锁且买票复刷，带暗影呼唤 5 份直接去第三步。首次要先用谒王之约在异界图鉴揭示虚无之症。</p><h3>做无名仪式</h3><p>在虚无之症击败迷雾之王，把君王之颅交给赛尔塔斯的艾欧菲。选 5 张图，清完每图最后一座祭坛取材料。</p><h3>拼好雕像</h3><p>回赛尔塔斯。首次装齐任务给的 5 件雕像部件，复刷改装 5 份暗影呼唤，启动仪式进入黑暗区域。</p><h3>跟着光路走</h3><p>留在亮处，横移躲吐息。黑暗条耗尽时，沿三姐妹点亮的小路前进，避开黑暗和飞来的弹体。</p><h3>击败伯达克</h3><p>首领现身后绕开荆棘，看到抬手砸地先走开。击败后看地面有没有莫丽根的洞察。</p><p>首次任务的 5 个雕像部件与复刷的 5 份暗影呼唤分开收集。只打迷雾之王还没到宝石掉落处。</p><h3>暗影呼唤</h3><p>重复无名仪式地图，完成各图最后的祭坛后收集。首次任务给的是专用雕像部件。 在赛尔塔斯集齐装上 5 份，再启动无名仪式。</p><h3>谒王之约</h3><p>完成异界的祭祀，把剩余贡品献给王，累积进度领到谒王之约。 在异界图鉴上使用，找到虚无之症，击败迷雾之王。</p><h3>君王之颅</h3><p>在虚无之症击败迷雾之王后拾取。 带给赛尔塔斯的艾欧菲，按指引操作未完成的雕像，选取仪式地图。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -199px"></span></span><strong>泽佛伊的恶名<small>红女王阿兹里</small></strong><b>0.6D</b></summary><div class="how"><h3>攒满六颗水晶</h3><p>找到有瓦尔灯塔的地图，逐个启动灯塔并清怪。没有灯塔可加神庙石板。每 6 颗水晶给神庙控制台供能一次。</p><h3>打皇家建筑师</h3><p>在区域等级 75 或更高的阿兹里神庙，铺路到筑师殿堂，击败夏波卡多。操作他的控制台放置皇家谒见厅。</p><h3>打通谒见厅</h3><p>继续建庙，先铺路进入皇家谒见厅并完成房间，再连到阿兹里的殿堂。路能走到女王门口也要先解锁。</p><h3>穿镜门追击</h3><p>躲开重叠的大红符文和血矛落点。女王残血穿镜门就跟过去，巨蛇阶段从成排雷符中间的空道通过。</p><h3>回入口开宝库</h3><p>击败阿兹里后捡纹章，回殿堂入口的检查点开宝库。等开箱动画结束，重点看主宝库的宝石掉落。</p><p>6 颗水晶只够一次供能，建庙可能要多轮。阿兹里的圣礼、阿兹里的焦躁、泽佛伊的恶名都要看主宝库，别只开旁边的小箱子。</p><h3>神庙石板</h3><p>在市集按物品名搜索。自己刷图捡到时也可以留用。 在私人地图装置中和引路石一起使用，开图前确认会添加瓦尔灯塔。</p><h3>充能水晶</h3><p>进入有瓦尔灯塔的地图，激活灯塔并完成遭遇。 集满 6 颗后回瓦尔遗迹使用控制台。需要继续建庙就再攒一轮。</p><h3>阿兹里的纹章</h3><p>在阿兹里的殿堂跟随女王穿过镜门，击败最终阶段后拾取。 留在本次副本，回殿堂入口检查点开宝库。等动画播完再捡。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -829px"></span></span><strong>兰拉之飓风<small>来源待核</small></strong><b>0.54D</b></summary><div class="how">来源待核，暂时不建议为它花钱买票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -703px"></span></span><strong>斯泰恩的凶残<small>斯泰恩</small></strong><b>50E</b></summary><div class="how"><h3>先点天赋</h3><p>打开异界图鉴的先祖秘藏天赋，沿线点到「直面过往」。有它才可能找到堕落骑士之墓。</p><h3>开普通秘藏</h3><p>选带先祖秘藏的普通异界地图。找不到合适的图，可在地图装置加一块先祖秘藏石板。</p><h3>找地下入口</h3><p>到秘藏营地区域看地下入口名称。进「堕落骑士之墓」才是目标；没有就继续刷下一次普通秘藏。</p><h3>侧躲飞剑</h3><p>斯泰恩召出飞剑时往侧面跑，不要顺着剑飞的方向退。锤击和剑劈后等第二波冲击过了再贴身。</p><h3>捡宝与日志</h3><p>击杀后看地上的斯泰恩的凶残、斯泰恩的山岳。若掉先祖秘藏日志也带上，可用于海岛路线。</p><p>堕落骑士之墓随机出现。普通先祖秘藏才是找墓地点，先祖秘藏日志用来开海。</p><h3>直面过往</h3><p>在异界图鉴的先祖秘藏分支搜索直面过往，查看前置点与所需点数。 分配到该节点后再开图找墓。它只解锁出现机会。</p><h3>先祖秘藏石板</h3><p>刷图留意石板掉落，仓库里用完整名称检索，也可在市集找。 开图前放进私人地图装置的石板栏。确认新增玩法出现在地图说明，再开图。</p><h3>先祖秘藏日志</h3><p>普通先祖秘藏的符文怪、箱子及斯泰恩均可掉落。 留给图鉴的日志簿先祖秘藏节点，开海后找乌崔德等首领。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -199px"></span></span><strong>扎洛卡的反叛<small>扎洛卡</small></strong><b>38E</b></summary><div class="how"><h3>核对硬币</h3><p>找 1 枚巨灵币。看清币上的区域等级至少 75、试炼次数为 4，两个条件都符合再买。</p><h3>放币与遗物</h3><p>传送到丝克玛试炼，在遗物之殿放入硬币。可搭配带荣誉抗性的普通遗物，确认后开始。</p><h3>连过四层</h3><p>留意剩余荣誉，少碰陷阱。能选房时避开减速惩罚，第四层尽头找到扎洛卡。</p><h3>限时捡沙漏</h3><p>躲开定身陷阱和减速大球。时钟出现就到中央启动，指针转满一圈前收齐场上 6 个沙漏。</p><h3>随光束转身</h3><p>中央放锥形光束时顺着旋转方向移动，不要横穿。击杀后在首领处检查扎洛卡的反叛。</p><p>不用另买第四层首领钥匙。荣誉清零或沙漏超时都可能让整轮试炼失败。</p><h3>巨灵币</h3><p>刷高等级区域留意随机掉落，按物品说明核对区域等级和试炼次数。 放入丝克玛试炼的遗物之殿，逐层通关。中途右键硬币可看进度。</p><h3>壶瓮遗物</h3><p>在丝克玛试炼中找遗物掉落，查看尺寸及词缀，挑能拼进已有格子的。 开试炼前装进遗物栏。某些传奇遗物另带消耗和挑战条件，新手先用普通遗物。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -766px"></span></span><strong>欧罗什的傲慢<small>畸变者</small></strong><b>37E</b></summary><div class="how"><h3>拿到破件</h3><p>首次跟「宏大先祖秘藏」去无名之岛打欧罗什。复刷买 1 个破损三耀之火，有修好的一份就跳到第三步。</p><h3>修复钥匙</h3><p>把破损三耀之火放到维金锻砧，选修复。取回物品，看名字是否变成「重铸三耀之火」。</p><h3>到陨坑开门</h3><p>在君锋镇废墟找马克鲁前往陨星。清掉维金陨坑的怪，在挡路的机关放入修好的钥匙。</p><h3>躲开追踪光束</h3><p>畸变者抬腿连踩就退到腿外，最后一砸结束再靠近。光束追人时横着跑，避开蛛网和陨石。</p><h3>检查掉落</h3><p>击败畸变者后再看地面，找欧罗什的信念或欧罗什的傲慢。单次可能两颗都没有。</p><p>欧罗什给的是钥匙原料。想拿这两颗同名宝石，还要打下一位首领畸变者。</p><h3>破损三耀之火</h3><p>在无名之岛击败欧罗什后拾取。首通按先祖秘藏任务指引去找他。 去维金锻砧修复，破损状态不能直接开门。</p><h3>重铸三耀之火</h3><p>在维金锻砧修复破损三耀之火。 前往君锋镇废墟找马克鲁，抵达维金陨坑后把它放入机关。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -892px"></span></span><strong>塞维拉的恶意<small>塞维拉</small></strong><b>30.1E</b></summary><div class="how"><h3>拿齐三枚印记</h3><p>首通沿征服者任务打完三座城堡，再击败全部 3 名城堡督军。拿齐第一、第二、第三印记各 1 枚。</p><h3>攻入圣所</h3><p>首通按任务要求击败塞维拉的部队，进入 80 级血兽圣所。复刷前先确认圣所已解锁。</p><h3>放入守护者口</h3><p>走到圣所顶端，完成任务对话。与血誓守护者互动，把三枚印记按提示放入口中。</p><h3>换道躲蝙蝠</h3><p>侧滚躲蝙蝠突进，连击后还有重砸。血水淹场时待在十字干地，蝙蝠扫过一条就换另一条。</p><h3>击杀查掉落</h3><p>场地恢复圆形后再集中输出。击败塞维拉后查看塞维拉的虔诚和塞维拉的恶意。</p><p>首通先完成任务解锁。复刷时看清编号，三枚相同的印记凑不成一套。</p><h3>塞维拉第一印记</h3><p>首通跟随征服者任务，在击败三名城堡督军后核对背包。复刷版固定掉落来源尚未核实。 带到血兽圣所顶端，按提示放进血誓守护者口中。同名印记不能补另两枚。</p><h3>塞维拉第二印记</h3><p>首通跟随征服者任务，在击败三名城堡督军后核对背包。复刷版固定掉落来源尚未核实。 带到血兽圣所顶端，按提示放进血誓守护者口中。同名印记不能补另两枚。</p><h3>塞维拉第三印记</h3><p>首通跟随征服者任务，在击败三名城堡督军后核对背包。复刷版固定掉落来源尚未核实。 带到血兽圣所顶端，按提示放进血誓守护者口中。同名印记不能补另两枚。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -892px"></span></span><strong>黑舌训示<small>来源待核</small></strong><b>24.3E</b></summary><div class="how">来源待核，暂时不建议为它花钱买票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -577px"></span></span><strong>乌崔德的星图<small>乌崔德</small></strong><b>23E</b></summary><div class="how"><h3>先激活传说</h3><p>复刷备日志和传说各 1 份。在背包右键激活乌崔德之传说，确认生效后再动日志。</p><h3>用日志开海</h3><p>打开异界图鉴。在「日志簿先祖秘藏」节点使用日志，查看海域，找到静谧神庙。</p><h3>连到神庙</h3><p>沿相连节点推进，读清怪物免疫词缀，别选免疫自己主力伤害的路线。神庙用 T14 或以上开图。</p><h3>横躲光束</h3><p>乌崔德放幻影光束时横移，冰球落地就离开爆点。镜面依次爆炸时，踩回刚爆过的区域再输出。</p><h3>击杀后捡宝</h3><p>在首领倒下处查找乌崔德仪式、乌崔德的星图。若没有掉落，复刷要重新准备日志和传说。</p><p>传说只保证海域里出现目标。沿途仍需自己开图，首领也可能一颗目标宝石都不掉。</p><h3>乌崔德之传说</h3><p>在通货兑换搜完整名称换 1 份，按界面报价准备通货和手续费。 在背包右键激活，然后使用下一本日志。海域已开才激活，赶不上本次。</p><h3>先祖秘藏日志</h3><p>打普通先祖秘藏里的符文怪、开箱子，或去堕落骑士之墓挑战斯泰恩。 在异界图鉴选「日志簿先祖秘藏」节点，放入日志。想指定乌崔德，先激活传说。</p><h3>T14 引路石</h3><p>从异界地图掉落中找，也可在重铸台把 3 颗 13 阶引路石合成 1 颗 14 阶。 在地图装置选中已连通的目标节点，放入引路石并开启。每张地图单独消耗。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -955px"></span></span><strong>索瑞的怨怒<small>来源待核</small></strong><b>22.1E</b></summary><div class="how">来源待核，暂时不建议为它花钱买票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -388px"></span></span><strong>原型十七<small>神圣仲裁官</small></strong><b>16E</b></summary><div class="how"><h3>解锁起源之塔</h3><p>首次先在燃石巨塔击败灰烬仲裁官，按任务调查后乘升降机下到起源之塔。已解锁可直接备票。</p><h3>买或合成核心</h3><p>复刷可直接买 1 颗起源核心。也可以拿火花、摇篮各 1 个，在塔内多里亚尼附近的反应装置合成。</p><h3>上塔顶开战</h3><p>带核心到塔顶放入装置。神圣仲裁官俯冲时横移避开落点，矛扎地后别停在电区。</p><h3>先拿神力</h3><p>首领回血进入第二阶段。满地雷圈就站空隙。打不动分身时，先捡场上的神力再回头打。</p><h3>核对地面掉落</h3><p>击败神圣仲裁官后，找炽天使之心、她的宣言、原型十七或仲裁官之握。四颗都只算可能掉落。</p><p>塔顶用 1 颗核心。成品价和两件材料总价二选一，别买重。首次仍要先解锁起源之塔。</p><h3>起源核心</h3><p>用起源火花和起源摇篮各 1 个在塔内反应装置合成。 带去塔顶，放进开战装置。已买成品就跳过两座殿堂。</p><h3>起源火花</h3><p>在长老殿堂击败火花哨兵菲克斯，检查场中机关并取回火花。复刷殿堂需 T15 或更高引路石。 与 1 个起源摇篮一起放入起源之塔的反应装置。</p><h3>起源摇篮</h3><p>在主母殿堂击败摇篮哨兵菲亚并取回摇篮。复刷殿堂需 T15 或更高引路石。 与 1 个起源火花合成起源核心，单件无法开启塔顶战斗。</p><h3>T15 引路石</h3><p>在异界地图中拾取，或在重铸台把 3 颗 14 阶引路石合成 1 颗。 点击要前往的地图节点，放入第 15 阶或更高的引路石。沿途另备过路石。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -451px"></span></span><strong>仲裁官之握<small>神圣仲裁官</small></strong><b>13.7E</b></summary><div class="how"><h3>解锁起源之塔</h3><p>首次先在燃石巨塔击败灰烬仲裁官，按任务调查后乘升降机下到起源之塔。已解锁可直接备票。</p><h3>买或合成核心</h3><p>复刷可直接买 1 颗起源核心。也可以拿火花、摇篮各 1 个，在塔内多里亚尼附近的反应装置合成。</p><h3>上塔顶开战</h3><p>带核心到塔顶放入装置。神圣仲裁官俯冲时横移避开落点，矛扎地后别停在电区。</p><h3>先拿神力</h3><p>首领回血进入第二阶段。满地雷圈就站空隙。打不动分身时，先捡场上的神力再回头打。</p><h3>核对地面掉落</h3><p>击败神圣仲裁官后，找炽天使之心、她的宣言、原型十七或仲裁官之握。四颗都只算可能掉落。</p><p>塔顶用 1 颗核心。成品价和两件材料总价二选一，别买重。首次仍要先解锁起源之塔。</p><h3>起源核心</h3><p>用起源火花和起源摇篮各 1 个在塔内反应装置合成。 带去塔顶，放进开战装置。已买成品就跳过两座殿堂。</p><h3>起源火花</h3><p>在长老殿堂击败火花哨兵菲克斯，检查场中机关并取回火花。复刷殿堂需 T15 或更高引路石。 与 1 个起源摇篮一起放入起源之塔的反应装置。</p><h3>起源摇篮</h3><p>在主母殿堂击败摇篮哨兵菲亚并取回摇篮。复刷殿堂需 T15 或更高引路石。 与 1 个起源火花合成起源核心，单件无法开启塔顶战斗。</p><h3>T15 引路石</h3><p>在异界地图中拾取，或在重铸台把 3 颗 14 阶引路石合成 1 颗。 点击要前往的地图节点，放入第 15 阶或更高的引路石。沿途另备过路石。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -199px"></span></span><strong>奥辛之誓<small>异界通掉</small></strong><b>12E</b></summary><div class="how">常规异界随机掉落，不需要为它买门票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -262px"></span></span><strong>莫甘娜的暴风<small>异界通掉</small></strong><b>12E</b></summary><div class="how">常规异界随机掉落，不需要为它买门票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -640px"></span></span><strong>斯泰恩的山岳<small>斯泰恩</small></strong><b>11.5E</b></summary><div class="how"><h3>先点天赋</h3><p>打开异界图鉴的先祖秘藏天赋，沿线点到「直面过往」。有它才可能找到堕落骑士之墓。</p><h3>开普通秘藏</h3><p>选带先祖秘藏的普通异界地图。找不到合适的图，可在地图装置加一块先祖秘藏石板。</p><h3>找地下入口</h3><p>到秘藏营地区域看地下入口名称。进「堕落骑士之墓」才是目标；没有就继续刷下一次普通秘藏。</p><h3>侧躲飞剑</h3><p>斯泰恩召出飞剑时往侧面跑，不要顺着剑飞的方向退。锤击和剑劈后等第二波冲击过了再贴身。</p><h3>捡宝与日志</h3><p>击杀后看地上的斯泰恩的凶残、斯泰恩的山岳。若掉先祖秘藏日志也带上，可用于海岛路线。</p><p>堕落骑士之墓随机出现。普通先祖秘藏才是找墓地点，先祖秘藏日志用来开海。</p><h3>直面过往</h3><p>在异界图鉴的先祖秘藏分支搜索直面过往，查看前置点与所需点数。 分配到该节点后再开图找墓。它只解锁出现机会。</p><h3>先祖秘藏石板</h3><p>刷图留意石板掉落，仓库里用完整名称检索，也可在市集找。 开图前放进私人地图装置的石板栏。确认新增玩法出现在地图说明，再开图。</p><h3>先祖秘藏日志</h3><p>普通先祖秘藏的符文怪、箱子及斯泰恩均可掉落。 留给图鉴的日志簿先祖秘藏节点，开海后找乌崔德等首领。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -829px"></span></span><strong>努葛玛呼之火<small>来源待核</small></strong><b>10.2E</b></summary><div class="how">来源待核，暂时不建议为它花钱买票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -451px"></span></span><strong>欺诈者碎片<small>黑鸦欺诈者</small></strong><b>8E</b></summary><div class="how"><h3>解锁镜子</h3><p>首次跟随终局迷雾任务，完成迷雾遭遇，进入大镜子后击败成对的地图首领。已解锁萎败细柳可直接备票。</p><h3>获得渡鸦倒影</h3><p>复刷直接买 1 个渡鸦倒影。想自刷就完成梦魇拟像的全部波次，结束后与镜子互动领取。</p><h3>在镜前交票</h3><p>带渡鸦倒影去萎败细柳，放进那里的镜子，穿过新开的入口找黑鸦欺诈者。</p><h3>横移躲光束</h3><p>首领追身蓄电就拉开。大分身开始转向时横移躲开正面，两侧镜子会接连发射，留一次翻滚。</p><h3>绕冰墙捡宝石</h3><p>冰墙升起时绕到空地，避免被封在墙角。击败首领后找唐玛祖的香炉或欺诈者碎片。</p><p>渡鸦倒影才是镜子要收的门票。渡鸦之触碎片和目标宝石欺诈者碎片都不能开门。</p><h3>渡鸦倒影</h3><p>完成梦魇拟像并与镜子互动。首通先按迷雾任务解锁地点。 放入萎败细柳的镜子，开启通向黑鸦欺诈者的入口。</p><h3>梦魇拟像</h3><p>推进异界迷雾，在迷雾程度达到 100% 的区域寻找拟像。也可用拟像物品在满足条件的区域开启。 在异界图鉴中核对迷雾程度，完成所有波次后别漏掉镜子。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -73px"></span></span><strong>阿拉卡力的欲望<small>异界通掉</small></strong><b>7E</b></summary><div class="how">常规异界随机掉落，不需要为它买门票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -262px"></span></span><strong>翠绿之引<small>来源待核</small></strong><b>3.64E</b></summary><div class="how">来源待核，暂时不建议为它花钱买票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-625px -73px"></span></span><strong>夏巴夸亚的撕裂<small>封印宝库双王</small></strong><b>3E</b></summary><div class="how"><h3>在高山找宝库</h3><p>打开异界图鉴，在高山地貌找被血色风暴遮住的「埃斯塔祖提的宝库」，看清与它相连的地图。</p><h3>进邻图找容器</h3><p>逐张跑与宝库直接相连的地图，找到并激活埃斯塔祖提的容器。图鉴上的宝库会揭开。</p><h3>进封印宝库</h3><p>回到图鉴，确认节点已变成「封印宝库」。放进 T6 或更高引路石，开启双王地图。</p><h3>绕开双王夹击</h3><p>尽量同时看见两人。伊察拉出分身时躲斩击，玛兹特里引导光束时横向离开射线，别退到墙角。</p><h3>双王倒地捡宝</h3><p>击败伊察拉和玛兹特里后，检查两处掉落，找夏巴夸亚的撕裂。没出就再找新的宝库节点。</p><p>目标是异界高山地图，不要进阿兹里神庙的宝库房。看到相邻地图找容器的提示，就按该提示解锁。</p><h3>埃斯塔祖提的容器</h3><p>在与埃斯塔祖提的宝库直接相连的随机一张地图里找。没看到就换另一张相连地图。 靠近后互动，回异界图鉴确认血色风暴消散、封印宝库显形。</p><h3>T6 引路石</h3><p>从异界地图掉落中找，也可在重铸台把 3 颗 5 阶引路石合成 1 颗 6 阶。 在地图装置选中已连通的目标节点，放入引路石并开启。每张地图单独消耗。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -325px"></span></span><strong>伊奥尼尔的雷霆<small>异界通掉</small></strong><b>3E</b></summary><div class="how">常规异界随机掉落，不需要为它买门票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -136px"></span></span><strong>瓜铁雷兹的消融<small>敬畏宝库</small></strong><b>1E</b></summary><div class="how"><h3>攒满六颗水晶</h3><p>进有瓦尔灯塔的地图，激活灯塔并击杀附近怪物。重复到控制台显示已有 6 个充能水晶。</p><h3>接通建筑师</h3><p>用水晶给神庙控制台供能。规划道路连到筑师殿堂，若这轮没连上就继续攒水晶建庙。</p><h3>选对奖励房</h3><p>击败皇家建筑师夏波卡多，查看奖励房。找「敬畏宝库」，核对房间类型写着「传承宝石宝库」。</p><h3>接通后开箱</h3><p>把宝库连到可走的道路，能进就直接去。房间里找到「史迹秘箱」并打开，不用先打红女王。</p><h3>核对宝石名</h3><p>捡起箱中随机的血脉辅助宝石。开出其他宝石也属正常，下次继续找这个房间。</p><p>这条路线只能找对宝箱，不能指定开出瓜铁雷兹的消融。别把开箱次数当成目标宝石数量。</p><h3>神庙石板</h3><p>刷图留意石板掉落，仓库里用完整名称检索，也可在市集找。 开图前放进私人地图装置的石板栏。确认新增玩法出现在地图说明，再开图。</p><h3>瓦尔灯塔</h3><p>在异界地图寻找瓦尔灯塔，也可用神庙石板增加该遭遇。 激活后按提示清理附近怪物，查看充能水晶计数。</p><h3>充能水晶</h3><p>激活瓦尔灯塔完成遭遇，累积到 6 个。 在神庙控制台消耗，继续放置道路和房间。一次供能不保证能接到目标房。</p><h3>敬畏宝库</h3><p>击败皇家建筑师后在奖励房中寻找。没刷出就继续建庙。 沿道路连接到可达区域，进房打开史迹秘箱。</p><h3>史迹秘箱</h3><p>进入阿兹里神庙里已接通的敬畏宝库。 在房间内点击宝箱，核对掉落名称。宝库可进入后会瓦解，尽快开箱。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -262px"></span></span><strong>西雷尔的教化<small>异界通掉</small></strong><b>1E</b></summary><div class="how">常规异界随机掉落，不需要为它买门票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -325px"></span></span><strong>赫尔布林的隐瞒<small>异界通掉</small></strong><b>1E</b></summary><div class="how">常规异界随机掉落，不需要为它买门票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -577px"></span></span><strong>弗伦的余波<small>弗伦</small></strong><b>1E</b></summary><div class="how"><h3>找紫色手掌</h3><p>选有裂隙的普通地图，也可加裂隙石板。想提高遇见弗伦的几率，可以点裂隙天赋「狂乱侵袭」。</p><h3>打满进度</h3><p>触碰地上的紫色手掌开启不稳定裂隙。在扩张范围内快速击杀，维持裂隙直到进度达到 100%。</p><h3>清完稀有怪</h3><p>稳定后回到中央，清完全部稀有怪波次，再看弗伦是否现身。遭遇结算还没来，就去下一张。</p><h3>躲铃再躲拳</h3><p>弗伦旋转手铃时先拉开，避开敲铃后的冲击波。多只大手升起就横移，最后一拳落下再回身输出。</p><h3>检查掉落</h3><p>击杀弗伦后等遭遇结算，检查脚边的弗伦的余波、弗伦的必然和裂隙碎片。</p><p>几率提高 100% 仍有可能遇不到。刷弗伦只需要普通图的不稳定裂隙，不必花裂隙石开要塞。</p><h3>裂隙石板</h3><p>刷图留意石板掉落，仓库里用完整名称检索，也可在市集找。 开图前放进私人地图装置的石板栏。确认新增玩法出现在地图说明，再开图。</p><h3>狂乱侵袭</h3><p>在异界图鉴的裂隙天赋分支中搜索并分配。 优先开有不稳定裂隙的地图，刷出稳定阶段并清完稀有怪。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -577px"></span></span><strong>弗伦的必然<small>弗伦</small></strong><b>1E</b></summary><div class="how"><h3>找紫色手掌</h3><p>选有裂隙的普通地图，也可加裂隙石板。想提高遇见弗伦的几率，可以点裂隙天赋「狂乱侵袭」。</p><h3>打满进度</h3><p>触碰地上的紫色手掌开启不稳定裂隙。在扩张范围内快速击杀，维持裂隙直到进度达到 100%。</p><h3>清完稀有怪</h3><p>稳定后回到中央，清完全部稀有怪波次，再看弗伦是否现身。遭遇结算还没来，就去下一张。</p><h3>躲铃再躲拳</h3><p>弗伦旋转手铃时先拉开，避开敲铃后的冲击波。多只大手升起就横移，最后一拳落下再回身输出。</p><h3>检查掉落</h3><p>击杀弗伦后等遭遇结算，检查脚边的弗伦的余波、弗伦的必然和裂隙碎片。</p><p>几率提高 100% 仍有可能遇不到。刷弗伦只需要普通图的不稳定裂隙，不必花裂隙石开要塞。</p><h3>裂隙石板</h3><p>刷图留意石板掉落，仓库里用完整名称检索，也可在市集找。 开图前放进私人地图装置的石板栏。确认新增玩法出现在地图说明，再开图。</p><h3>狂乱侵袭</h3><p>在异界图鉴的裂隙天赋分支中搜索并分配。 优先开有不稳定裂隙的地图，刷出稳定阶段并清完稀有怪。</p></div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -829px"></span></span><strong>西里之引<small>来源待核</small></strong><b>未标价</b></summary><div class="how">来源待核，暂时不建议为它花钱买票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-31px -1018px"></span></span><strong>罪孽的悲叹<small>来源待核</small></strong><b>未标价</b></summary><div class="how">来源待核，暂时不建议为它花钱买票。</div></details><details><summary><span class="gem-icon-wrap"><span class="gem-icon-crop" style="background-position:-328px -1018px"></span></span><strong>无罪的野心<small>来源待核</small></strong><b>未标价</b></summary><div class="how">来源待核，暂时不建议为它花钱买票。</div></details></section><section id="catalogGrid" class="catalog-grid" aria-label="血脉辅助宝石价格目录"></section>
+  </main>
+
+  <footer class="footer-note">
+    <div id="footerPriceNote"></div>
+    <div id="footerRefs" class="footer-refs"></div>
+  </footer>
+
+  <!-- Detail Sheet Modal -->
+  <div id="sheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetGemName">
+    <div class="sheet" id="sheetDialog">
+      <div class="sheet-header" id="sheetHeader"></div>
+      <div class="sheet-action-bar" id="sheetActionBar" hidden></div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const DATA = {"title":"血脉辅助宝石刷法","priceDate":"2026-12-17","sortRateE":340.0,"priceNote":"2026 年 12 月 17 日国服参考价，非实时。排序按 1 神圣石（D）= 340 崇高石（E）。门票不含过路和建图成本。","gems":[{"name":"阿兹里的圣礼","id":5,"price":"73D","sortE":24820.0,"icon":{"x":328,"y":136,"size":51},"routeId":"atziri","status":"定向","source":"红女王阿兹里","zone":"神庙主宝库"},{"name":"炽天使之心","id":17,"price":"32D","sortE":10880.0,"icon":{"x":328,"y":388,"size":51},"routeId":"divinity","status":"定向","source":"神圣仲裁官","zone":"起源之塔"},{"name":"希拉斯的饥渴","id":45,"price":"24.7D","sortE":8398.0,"icon":{"x":625,"y":955,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"她的宣言","id":15,"price":"17D","sortE":5780.0,"icon":{"x":625,"y":325,"size":51},"routeId":"divinity","status":"定向","source":"神圣仲裁官","zone":"起源之塔"},{"name":"沃拉娜的围城","id":29,"price":"12D","sortE":4080.0,"icon":{"x":328,"y":640,"size":51},"routeId":"medved","status":"定向","source":"梅德维德","zone":"蔓生丛林"},{"name":"塞维拉的虔诚","id":42,"price":"4.08D","sortE":1387.2,"icon":{"x":625,"y":892,"size":51},"routeId":"sevira","status":"定向","source":"塞维拉","zone":"血兽圣所"},{"name":"乌崔德仪式","id":18,"price":"3.47D","sortE":1179.8,"icon":{"x":625,"y":388,"size":51},"routeId":"uhtred","status":"定向","source":"乌崔德","zone":"静谧神庙"},{"name":"梅德维德的砍伐","id":28,"price":"2.65D","sortE":901.0,"icon":{"x":31,"y":640,"size":51},"routeId":"vorana","status":"定向","source":"沃拉娜","zone":"恸哭悬崖"},{"name":"裂隙领主的分歧","id":23,"price":"2D","sortE":680.0,"icon":{"x":328,"y":514,"size":51},"routeId":"breach-duo","status":"定向","source":"裂隙据点双王","zone":"裂隙据点"},{"name":"仲裁官的点燃","id":1,"price":"1.01D","sortE":343.4,"icon":{"x":31,"y":73,"size":51},"routeId":"ash","status":"定向","source":"灰烬仲裁官","zone":"燃石巨塔"},{"name":"裂隙领主的融合体","id":24,"price":"1D","sortE":340.0,"icon":{"x":625,"y":514,"size":51},"routeId":"breach-duo","status":"定向","source":"裂隙据点双王","zone":"裂隙据点"},{"name":"欧罗什的信念","id":35,"price":"1D","sortE":340.0,"icon":{"x":328,"y":766,"size":51},"routeId":"aberration","status":"定向","source":"畸变者","zone":"维金陨坑"},{"name":"艾许的骁勇","id":22,"price":"0.94D","sortE":319.6,"icon":{"x":31,"y":514,"size":51},"routeId":"breach-duo","status":"定向","source":"裂隙据点双王","zone":"裂隙据点"},{"name":"托沃的雪崩","id":33,"price":"0.74D","sortE":251.6,"icon":{"x":625,"y":703,"size":51},"routeId":"breach-duo","status":"定向","source":"裂隙据点双王","zone":"裂隙据点"},{"name":"唐玛祖的香炉","id":21,"price":"0.73D","sortE":248.2,"icon":{"x":625,"y":451,"size":51},"routeId":"raven","status":"定向","source":"黑鸦欺诈者","zone":"萎败细柳"},{"name":"巨狼克星","id":43,"price":"0.67D","sortE":227.8,"icon":{"x":31,"y":955,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"梅吉诺德的傲慢","id":36,"price":"0.66D","sortE":224.4,"icon":{"x":625,"y":766,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"阿兹里的焦躁","id":6,"price":"0.64D","sortE":217.6,"icon":{"x":625,"y":136,"size":51},"routeId":"atziri","status":"定向","source":"红女王阿兹里","zone":"神庙主宝库"},{"name":"莫丽根的洞察","id":32,"price":"0.64D","sortE":217.6,"icon":{"x":328,"y":703,"size":51},"routeId":"bodach","status":"定向","source":"伯达克","zone":"赛尔塔斯"},{"name":"泽佛伊的恶名","id":7,"price":"0.6D","sortE":204.0,"icon":{"x":31,"y":199,"size":51},"routeId":"atziri","status":"定向","source":"红女王阿兹里","zone":"神庙主宝库"},{"name":"兰拉之飓风","id":39,"price":"0.54D","sortE":183.6,"icon":{"x":625,"y":829,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"斯泰恩的凶残","id":31,"price":"50E","sortE":50.0,"icon":{"x":31,"y":703,"size":51},"routeId":"styrn","status":"定向","source":"斯泰恩","zone":"堕落骑士之墓"},{"name":"扎洛卡的反叛","id":8,"price":"38E","sortE":38.0,"icon":{"x":328,"y":199,"size":51},"routeId":"zarokh","status":"定向","source":"扎洛卡","zone":"丝克玛试炼"},{"name":"欧罗什的傲慢","id":34,"price":"37E","sortE":37.0,"icon":{"x":31,"y":766,"size":51},"routeId":"aberration","status":"定向","source":"畸变者","zone":"维金陨坑"},{"name":"塞维拉的恶意","id":40,"price":"30.1E","sortE":30.1,"icon":{"x":31,"y":892,"size":51},"routeId":"sevira","status":"定向","source":"塞维拉","zone":"血兽圣所"},{"name":"黑舌训示","id":41,"price":"24.3E","sortE":24.3,"icon":{"x":328,"y":892,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"乌崔德的星图","id":27,"price":"23E","sortE":23.0,"icon":{"x":625,"y":577,"size":51},"routeId":"uhtred","status":"定向","source":"乌崔德","zone":"静谧神庙"},{"name":"索瑞的怨怒","id":44,"price":"22.1E","sortE":22.1,"icon":{"x":328,"y":955,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"原型十七","id":16,"price":"16E","sortE":16.0,"icon":{"x":31,"y":388,"size":51},"routeId":"divinity","status":"定向","source":"神圣仲裁官","zone":"起源之塔"},{"name":"仲裁官之握","id":20,"price":"13.7E","sortE":13.7,"icon":{"x":328,"y":451,"size":51},"routeId":"divinity","status":"定向","source":"神圣仲裁官","zone":"起源之塔"},{"name":"奥辛之誓","id":9,"price":"12E","sortE":12.0,"icon":{"x":625,"y":199,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"莫甘娜的暴风","id":12,"price":"12E","sortE":12.0,"icon":{"x":625,"y":262,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"斯泰恩的山岳","id":30,"price":"11.5E","sortE":11.5,"icon":{"x":625,"y":640,"size":51},"routeId":"styrn","status":"定向","source":"斯泰恩","zone":"堕落骑士之墓"},{"name":"努葛玛呼之火","id":37,"price":"10.2E","sortE":10.2,"icon":{"x":31,"y":829,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"欺诈者碎片","id":19,"price":"8E","sortE":8.0,"icon":{"x":31,"y":451,"size":51},"routeId":"raven","status":"定向","source":"黑鸦欺诈者","zone":"萎败细柳"},{"name":"阿拉卡力的欲望","id":2,"price":"7E","sortE":7.0,"icon":{"x":328,"y":73,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"翠绿之引","id":10,"price":"3.64E","sortE":3.64,"icon":{"x":31,"y":262,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"夏巴夸亚的撕裂","id":3,"price":"3E","sortE":3.0,"icon":{"x":625,"y":73,"size":51},"routeId":"sealed-vault","status":"定向","source":"封印宝库双王","zone":"封印宝库"},{"name":"伊奥尼尔的雷霆","id":13,"price":"3E","sortE":3.0,"icon":{"x":31,"y":325,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"瓜铁雷兹的消融","id":4,"price":"1E","sortE":1.0,"icon":{"x":31,"y":136,"size":51},"routeId":"vault-of-awe","status":"定向","source":"敬畏宝库","zone":"神庙宝石房"},{"name":"西雷尔的教化","id":11,"price":"1E","sortE":1.0,"icon":{"x":328,"y":262,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"赫尔布林的隐瞒","id":14,"price":"1E","sortE":1.0,"icon":{"x":328,"y":325,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"弗伦的余波","id":25,"price":"1E","sortE":1.0,"icon":{"x":31,"y":577,"size":51},"routeId":"vruun","status":"定向","source":"弗伦","zone":"不稳定裂隙"},{"name":"弗伦的必然","id":26,"price":"1E","sortE":1.0,"icon":{"x":328,"y":577,"size":51},"routeId":"vruun","status":"定向","source":"弗伦","zone":"不稳定裂隙"},{"name":"西里之引","id":38,"price":null,"sortE":null,"icon":{"x":328,"y":829,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"罪孽的悲叹","id":46,"price":null,"sortE":null,"icon":{"x":31,"y":1018,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"无罪的野心","id":47,"price":null,"sortE":null,"icon":{"x":328,"y":1018,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null}],"routes":{"aberration":{"target":"畸变者","zone":"维金陨坑","tickets":[{"name":"破损三耀之火","qty":1,"reference":"4E","breakdown":null}],"entry":"首次跟「宏大先祖秘藏」去无名之岛打欧罗什。复刷买 1 个破损三耀之火，有修好的一份就跳到第三步。"},"divinity":{"target":"神圣仲裁官","zone":"起源之塔","tickets":[{"name":"起源核心","qty":1,"reference":"2.4D","breakdown":null}],"entry":"首次先在燃石巨塔击败灰烬仲裁官，按任务调查后乘升降机下到起源之塔。已解锁可直接备票。"},"bodach":{"target":"伯达克","zone":"赛尔塔斯","tickets":[{"name":"暗影呼唤","qty":5,"reference":"170E","breakdown":"30E × 3 + 40E × 2"}],"entry":"已解锁且买票复刷，带暗影呼唤 5 份直接去第三步。首次要先用谒王之约在异界图鉴揭示虚无之症。"},"ash":{"target":"灰烬仲裁官","zone":"燃石巨塔","tickets":[{"name":"远古危机碎片","qty":1,"reference":"678E","breakdown":null},{"name":"褪色危机碎片","qty":1,"reference":"2.3D","breakdown":null},{"name":"风蚀危机碎片","qty":1,"reference":"310E","breakdown":null}],"entry":"首次按要塞任务收集。复刷可直接买远古、褪色、风蚀各 1 片。自刷就用 T15 或更高的引路石打三座城塞。"},"atziri":{"target":"红女王阿兹里","zone":"神庙主宝库","tickets":[],"entry":"找到有瓦尔灯塔的地图，逐个启动灯塔并清怪。没有灯塔可加神庙石板。每 6 颗水晶给神庙控制台供能一次。"},"raven":{"target":"黑鸦欺诈者","zone":"萎败细柳","tickets":[{"name":"渡鸦倒影","qty":1,"reference":null,"breakdown":null}],"entry":"首次跟随终局迷雾任务，完成迷雾遭遇，进入大镜子后击败成对的地图首领。已解锁萎败细柳可直接备票。"},"medved":{"target":"梅德维德","zone":"蔓生丛林","tickets":[{"name":"先祖秘藏日志","qty":1,"reference":"0.15D","breakdown":null},{"name":"梅德维德之传说","qty":1,"reference":"24E","breakdown":null}],"entry":"首次跟任务解锁海域。定向复刷先备日志和传说各 1 份，在背包中右键「梅德维德之传说」，确认已激活。"},"vorana":{"target":"沃拉娜","zone":"恸哭悬崖","tickets":[{"name":"先祖秘藏日志","qty":1,"reference":"0.15D","breakdown":null},{"name":"沃拉娜之传说","qty":1,"reference":"49E","breakdown":null}],"entry":"首次跟任务解锁海域。定向复刷先备日志和传说各 1 份，在背包中右键「沃拉娜之传说」，确认已激活。"},"uhtred":{"target":"乌崔德","zone":"静谧神庙","tickets":[{"name":"先祖秘藏日志","qty":1,"reference":"0.15D","breakdown":null},{"name":"乌崔德之传说","qty":1,"reference":"0.5D","breakdown":null}],"entry":"复刷备日志和传说各 1 份。在背包右键激活乌崔德之传说，确认生效后再动日志。"},"breach-duo":{"target":"裂隙据点双王","zone":"裂隙据点","tickets":[{"name":"裂隙石","qty":1,"reference":null,"breakdown":null}],"entry":"首通跟艾利丝的任务领石头。复刷可买成品，或用 300 片合出赠礼，再去起源之树培育。"},"styrn":{"target":"斯泰恩","zone":"堕落骑士之墓","tickets":[],"entry":"打开异界图鉴的先祖秘藏天赋，沿线点到「直面过往」。有它才可能找到堕落骑士之墓。"},"vruun":{"target":"弗伦","zone":"不稳定裂隙","tickets":[],"entry":"选有裂隙的普通地图，也可加裂隙石板。想提高遇见弗伦的几率，可以点裂隙天赋「狂乱侵袭」。"},"sevira":{"target":"塞维拉","zone":"血兽圣所","tickets":[{"name":"塞维拉第一印记","qty":1,"reference":null,"breakdown":null},{"name":"塞维拉第二印记","qty":1,"reference":null,"breakdown":null},{"name":"塞维拉第三印记","qty":1,"reference":null,"breakdown":null}],"entry":"首通沿征服者任务打完三座城堡，再击败全部 3 名城堡督军。拿齐第一、第二、第三印记各 1 枚。"},"zarokh":{"target":"扎洛卡","zone":"丝克玛试炼","tickets":[],"entry":"找 1 枚巨灵币。看清币上的区域等级至少 75、试炼次数为 4，两个条件都符合再买。"},"sealed-vault":{"target":"封印宝库双王","zone":"封印宝库","tickets":[],"entry":"打开异界图鉴，在高山地貌找被血色风暴遮住的「埃斯塔祖提的宝库」，看清与它相连的地图。"},"vault-of-awe":{"target":"敬畏宝库","zone":"神庙宝石房","tickets":[],"entry":"进有瓦尔灯塔的地图，激活灯塔并击杀附近怪物。重复到控制台显示已有 6 个充能水晶。"}},"references":["https://poe2db.tw/cn/Lineage_Supports","https://exiletown.com/endgame/lineage","https://poecurrency.top/api.html"]};
+/* ===== Lookup Maps ===== */
+      const GEM_BY_ID = new Map();
+      const GEM_BY_NAME = new Map();
+      const ROUTE_GEM_LIST = new Map();
+
+      DATA.gems.forEach((g, idx) => {
+        g.rank = idx + 1;
+        GEM_BY_ID.set(g.id, g);
+        GEM_BY_NAME.set(g.name, g);
+        if (g.routeId) {
+          if (!ROUTE_GEM_LIST.has(g.routeId)) ROUTE_GEM_LIST.set(g.routeId, []);
+          ROUTE_GEM_LIST.get(g.routeId).push(g);
+        }
+      });
+
+      /* ===== Storage Helper (Never fakes persistence) ===== */
+      const STORAGE_KEY = "poe2_lineage_pinned_gem_ids_v2";
+      let storagePersistent = true;
+
+      function loadPinnedIds() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          const seen = new Set();
+          const valid = [];
+          for (const id of parsed) {
+            const g = GEM_BY_ID.get(id);
+            if (g && g.status === "定向" && g.routeId && DATA.routes[g.routeId] && !seen.has(id)) {
+              seen.add(id);
+              valid.push(id);
+            }
+          }
+          return valid;
+        } catch (_) {
+          storagePersistent = false;
+          return [];
+        }
+      }
+
+      function savePinnedIds(ids) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+          storagePersistent = true;
+        } catch (_) {
+          storagePersistent = false;
+        }
+      }
+
+      /* ===== App State ===== */
+      const state = {
+        filter: "all",
+        pinnedIds: loadPinnedIds(),
+        openGemId: null,
+        savedScrollY: 0
+      };
+
+      /* ===== DOM Refs ===== */
+      const pinnedSectionEl = document.getElementById("pinnedSection");
+      const pinnedHeadingEl = document.getElementById("pinnedHeading");
+      const storageWarnEl = document.getElementById("storageWarn");
+      const pinnedGridEl = document.getElementById("pinnedGrid");
+      const clearPinnedBtn = document.getElementById("clearPinnedBtn");
+      const catalogGridEl = document.getElementById("catalogGrid");
+      const sheetBackdropEl = document.getElementById("sheetBackdrop");
+      const sheetHeaderEl = document.getElementById("sheetHeader");
+      const sheetActionBarEl = document.getElementById("sheetActionBar");
+      const sheetBodyEl = document.getElementById("sheetBody");
+      const toastEl = document.getElementById("toast");
+      const footerPriceNoteEl = document.getElementById("footerPriceNote");
+      const footerRefsEl = document.getElementById("footerRefs");
+
+      /* ===== Helpers ===== */
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+        }[c]));
+      }
+
+      function renderGemIcon(gem, sizeClass) {
+        const cls = sizeClass ? `gem-icon-wrap ${sizeClass}` : "gem-icon-wrap";
+        return `
+          <span class="${cls}" aria-hidden="true">
+            <span class="gem-icon-crop" style="background-position:-${gem.icon.x}px -${gem.icon.y}px">
+            </span>
+          </span>
+        `;
+      }
+
+      function renderPrice(price) {
+        if (price === null || price === undefined || price === "") {
+          return `<span class="price-null">未标价</span>`;
+        }
+        const cls = String(price).endsWith("D") ? "price-val price-d num" : "price-val price-e num";
+        return `<span class="${cls}">${escapeHtml(price)}</span>`;
+      }
+
+      function extractQuotedTerms(text, excludeSet) {
+        const terms = [];
+        const seen = new Set(excludeSet || []);
+        const re = /「([^」]+)」/g;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          const term = m[1].trim();
+          if (term && !seen.has(term)) {
+            seen.add(term);
+            terms.push(term);
+          }
+        }
+        return terms;
+      }
+
+      function firstSentence(text) {
+        const idx = text.indexOf("。");
+        return idx > 0 ? text.slice(0, idx + 1) : text;
+      }
+
+      function getPostKillLootHint(routeId, route) {
+        if (routeId === "atziri") {
+          return "击败后去哪里拿：拾取「阿兹里的纹章」，返回开启阿兹里的宝库，在主宝库核对掉落。";
+        }
+        if (routeId === "vault-of-awe") {
+          return "开启后去哪里拿：进房直接开「史迹秘箱」拿随机血脉宝石（房间会瓦解，接通后尽快开箱）。";
+        }
+        return `击败后去哪里拿：在「${route.zone}」击败${route.target}后直接原地拾取结算掉落。`;
+      }
+
+      function formatSourceLabel(url) {
+        try {
+          const u = new URL(url);
+          const host = u.hostname.replace(/^www\./, "");
+          const seg = decodeURIComponent(u.pathname.split("/").filter(Boolean).pop() || host);
+          const cleanSeg = seg.replace(/_/g, " ");
+          return `${host} · ${cleanSeg.length > 26 ? cleanSeg.slice(0, 26) + "…" : cleanSeg}`;
+        } catch (_) {
+          return url;
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+      }
+
+      function copyText(text, btnEl) {
+        const finish = (ok) => {
+          if (ok) {
+            showToast(`已复制：${text}`);
+            if (btnEl) {
+              const orig = btnEl.dataset.origText || btnEl.textContent;
+              btnEl.dataset.origText = orig;
+              btnEl.textContent = "已复制";
+              btnEl.classList.add("copied");
+              setTimeout(() => {
+                btnEl.textContent = orig;
+                btnEl.classList.remove("copied");
+              }, 1400);
+            }
+          } else {
+            showToast("复制失败，请长按手动选择名称");
+          }
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(() => finish(true)).catch(() => {
+            finish(fallbackCopy(text));
+          });
+        } else {
+          finish(fallbackCopy(text));
+        }
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      /* ===== Pinning Logic (Merged by routeId) ===== */
+      function isGemPinned(gemId) {
+        return state.pinnedIds.includes(gemId);
+      }
+
+      function togglePinGem(gemId) {
+        const gem = GEM_BY_ID.get(gemId);
+        if (!gem || gem.status !== "定向" || !gem.routeId || !DATA.routes[gem.routeId]) return;
+
+        const idx = state.pinnedIds.indexOf(gemId);
+        if (idx >= 0) {
+          state.pinnedIds.splice(idx, 1);
+          savePinnedIds(state.pinnedIds);
+          showToast(`已取消置顶：${gem.name}`);
+        } else {
+          state.pinnedIds.push(gemId);
+          savePinnedIds(state.pinnedIds);
+          const route = DATA.routes[gem.routeId];
+          const sameRoutePinned = state.pinnedIds.filter((id) => GEM_BY_ID.get(id)?.routeId === gem.routeId);
+          if (sameRoutePinned.length > 1) {
+            showToast(`已合并到置顶路线：${route.target}（同路 ${sameRoutePinned.length} 颗）`);
+          } else {
+            showToast(`已置顶路线：${route.target} · ${route.zone}`);
+          }
+        }
+        renderPinnedSection();
+        renderCatalog();
+        if (state.openGemId !== null) {
+          renderDetailSheet(state.openGemId);
+        }
+      }
+
+      function unpinRoute(routeId) {
+        state.pinnedIds = state.pinnedIds.filter((id) => GEM_BY_ID.get(id)?.routeId !== routeId);
+        savePinnedIds(state.pinnedIds);
+        const route = DATA.routes[routeId];
+        showToast(`已取消置顶路线：${route ? route.target : ""}`);
+        renderPinnedSection();
+        renderCatalog();
+        if (state.openGemId !== null) {
+          renderDetailSheet(state.openGemId);
+        }
+      }
+
+      function clearAllPinned() {
+        state.pinnedIds = [];
+        savePinnedIds(state.pinnedIds);
+        showToast("已清空全部置顶路线");
+        renderPinnedSection();
+        renderCatalog();
+        if (state.openGemId !== null) {
+          renderDetailSheet(state.openGemId);
+        }
+      }
+
+      function getGroupedPinnedRoutes() {
+        const groups = new Map();
+        for (const id of state.pinnedIds) {
+          const gem = GEM_BY_ID.get(id);
+          if (!gem || !gem.routeId || !DATA.routes[gem.routeId]) continue;
+          if (!groups.has(gem.routeId)) {
+            groups.set(gem.routeId, {
+              routeId: gem.routeId,
+              route: DATA.routes[gem.routeId],
+              gems: []
+            });
+          }
+          groups.get(gem.routeId).gems.push(gem);
+        }
+        return Array.from(groups.values());
+      }
+
+      function buildStepOneSummary(route) {
+        if (route.tickets && route.tickets.length > 0) {
+          const ticketSummary = route.tickets.map((t) => {
+            const ref = t.reference ? `（参考 ${t.reference}）` : "（参考价缺）";
+            return `「${t.name}」×${t.qty}${ref}`;
+          }).join(" + ");
+          return `<strong>第一步 · 备票：</strong>${escapeHtml(ticketSummary)}。${escapeHtml(firstSentence(route.entry))}`;
+        }
+        return `<strong>第一步 · 入口：</strong>${escapeHtml(firstSentence(route.entry))}`;
+      }
+
+      /* ===== Render: Pinned Section ===== */
+      function renderPinnedSection() {
+        const groups = getGroupedPinnedRoutes();
+        if (groups.length === 0) {
+          pinnedSectionEl.hidden = true;
+          pinnedGridEl.innerHTML = "";
+          return;
+        }
+
+        pinnedSectionEl.hidden = false;
+        const totalTargets = state.pinnedIds.length;
+        pinnedHeadingEl.textContent = `置顶路线 · ${groups.length} 条路线（${totalTargets} 颗目标）`;
+        storageWarnEl.hidden = storagePersistent;
+
+        pinnedGridEl.innerHTML = groups.map((g) => {
+          const primaryGem = g.gems[0];
+          const gemChips = g.gems.map((gem) => `
+            <span class="pinned-gem-chip">
+              <button type="button" class="pinned-gem-open" data-open-gem="${gem.id}" title="查看 ${escapeHtml(gem.name)} 攻略">
+                ${renderGemIcon(gem, "sz-26")}
+                <span>${escapeHtml(gem.name)}</span>
+                <span class="pinned-gem-price num">${escapeHtml(gem.price || "未标价")}</span>
+              </button>
+              <button type="button" class="pinned-gem-rm" data-unpin-gem="${gem.id}" aria-label="移除目标 ${escapeHtml(gem.name)}" title="仅移除此目标">×</button>
+            </span>
+          `).join("");
+
+          return `
+            <article class="pinned-card" data-pinned-route="${escapeHtml(g.routeId)}">
+              <div class="pinned-card-top">
+                <div class="pinned-route-name">
+                  ${escapeHtml(g.route.target)}<span class="pinned-route-zone">· ${escapeHtml(g.route.zone)}</span>
+                </div>
+                <div class="pinned-card-actions">
+                  <button type="button" class="btn-sm" data-open-gem="${primaryGem.id}">看攻略</button>
+                  <button type="button" class="btn-sm-ghost" data-unpin-route="${escapeHtml(g.routeId)}">取消置顶</button>
+                </div>
+              </div>
+              <div class="pinned-targets">${gemChips}</div>
+              <div class="pinned-step1">${buildStepOneSummary(g.route)}</div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      /* ===== Render: Gem Catalog ===== */
+      function renderCatalog() {
+        const visibleGems = state.filter === "all"
+          ? DATA.gems
+          : DATA.gems.filter((g) => g.status === state.filter);
+
+        catalogGridEl.innerHTML = visibleGems.map((gem) => {
+          const pinned = isGemPinned(gem.id);
+          const isTarget = gem.status === "定向" && gem.routeId && DATA.routes[gem.routeId];
+          const routeGems = isTarget ? (ROUTE_GEM_LIST.get(gem.routeId) || []) : [];
+
+          let cardStatusCls = "";
+          let whereHtml = "";
+          if (isTarget) {
+            const multiTag = gem.routeId==='vault-of-awe' ? '<span class="tag tag-pending">随机开箱</span>' : routeGems.length > 1
+              ? `<span class="tag tag-multi">同路${routeGems.length}颗</span>`
+              : "";
+            whereHtml = `
+              <span class="where-boss">${escapeHtml(gem.source)}</span>
+              <span class="where-zone">· ${escapeHtml(gem.zone)}</span>
+              ${multiTag}
+            `;
+          } else if (gem.status === "异界通掉") {
+            cardStatusCls = "status-atlas";
+            whereHtml = `
+              <span class="tag tag-atlas">异界通掉</span>
+              <span class="where-zone">常规异界随机掉落</span>
+            `;
+          } else {
+            cardStatusCls = "status-pending";
+            whereHtml = `
+              <span class="tag tag-pending">来源待核</span>
+              <span class="where-zone">暂无可靠路线</span>
+            `;
+          }
+
+          const pinBtnHtml = isTarget
+            ? `<button type="button" class="quick-pin-btn ${pinned ? "pinned" : ""}" data-toggle-pin="${gem.id}" aria-pressed="${pinned}">
+                ${pinned ? "★ 已置顶" : "☆ 置顶"}
+              </button>`
+            : "";
+
+          return `
+            <article class="gem-card ${cardStatusCls} ${pinned ? "is-pinned" : ""}" data-gem-id="${gem.id}">
+              <span class="gem-rank num">#${gem.rank}</span>
+              <button type="button" class="gem-main-btn" data-open-gem="${gem.id}">
+                ${renderGemIcon(gem, "")}
+                <div class="gem-info">
+                  <div class="gem-name-line">
+                    <span class="gem-name">${escapeHtml(gem.name)}</span>
+                  </div>
+                  <div class="gem-where">${whereHtml}</div>
+                </div>
+              </button>
+              <div class="gem-right">
+                ${renderPrice(gem.price)}
+                ${pinBtnHtml}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      /* ===== Render: Detail Sheet ===== */
+      function openGemDetail(gemId, silent=false) {
+        if(!silent){navigate("gem",gemId);return;}
+        const gem = GEM_BY_ID.get(gemId);
+        if (!gem) return;
+
+        if (state.openGemId === null) {
+          state.savedScrollY = window.scrollY;
+          document.body.classList.add("modal-open");
+        }
+        state.openGemId = gemId;
+        renderDetailSheet(gemId);
+        sheetBackdropEl.classList.add("open");
+        sheetBodyEl.scrollTop = 0;
+      }
+
+      function closeDetailSheet(silent=false) {
+        if(!silent){navigate("","",true);return;}
+        state.openGemId = null;
+        sheetBackdropEl.classList.remove("open");
+        document.body.classList.remove("modal-open");
+        window.scrollTo(0, state.savedScrollY);
+      }
+
+      function renderDetailSheet(gemId) {
+        const gem = GEM_BY_ID.get(gemId);
+        if (!gem) return;
+
+        const isTarget = gem.status === "定向" && gem.routeId && DATA.routes[gem.routeId];
+        const route = isTarget ? DATA.routes[gem.routeId] : null;
+        const pinned = isGemPinned(gem.id);
+
+        // Header
+        let subHtml = "";
+        if (isTarget) {
+          subHtml = `
+            <span class="tag tag-target">${gem.routeId==="vault-of-awe"?"宝库随机开箱":"可定向路线"}</span>
+            <span><strong>${escapeHtml(route.target)}</strong> · ${escapeHtml(route.zone)}</span>
+          `;
+        } else if (gem.status === "异界通掉") {
+          subHtml = `<span class="tag tag-atlas">异界通掉</span><span>无专属首领</span>`;
+        } else {
+          subHtml = `<span class="tag tag-pending">来源待核</span><span>暂无可靠路线</span>`;
+        }
+
+        sheetHeaderEl.innerHTML = `
+          ${renderGemIcon(gem, "sz-51")}
+          <div class="sheet-title-wrap">
+            <div class="sheet-title-line">
+              <h2 class="sheet-gem-name" id="sheetGemName">${escapeHtml(gem.name)}</h2>
+              ${renderPrice(gem.price)}
+            </div>
+            <div class="sheet-sub">${subHtml}</div>
+          </div>
+          <button type="button" class="sheet-close" id="sheetCloseBtn" aria-label="关闭攻略">×</button>
+        `;
+
+        // Action Bar (only for targetable routes!)
+        if (isTarget) {
+          const sameRoutePinned = state.pinnedIds.filter((id) => GEM_BY_ID.get(id)?.routeId === gem.routeId);
+          const mergeNote = sameRoutePinned.length > 1
+            ? `该路线已合并置顶 ${sameRoutePinned.length} 颗目标`
+            : pinned
+              ? "已置顶到目录上方，方便随时对照"
+              : "置顶后在目录上方直看入口与第一步";
+
+          sheetActionBarEl.hidden = false;
+          sheetActionBarEl.innerHTML = `
+            <span style="font-size:12px; color:var(--text-2);">${mergeNote}</span>
+            <button type="button" class="pin-primary-btn ${pinned ? "pinned" : ""}" data-toggle-pin="${gem.id}">
+              ${pinned ? "★ 已置顶 · 点击取消" : "☆ 置顶这条路线"}
+            </button>
+          `;
+        } else {
+          sheetActionBarEl.hidden = true;
+          sheetActionBarEl.innerHTML = "";
+        }
+
+        sheetActionBarEl.hidden=false;
+        sheetActionBarEl.insertAdjacentHTML("afterbegin",linkTools());
+        // Body
+        if (isTarget) {
+          renderTargetRouteBody(gem, route);
+        } else if (gem.status === "异界通掉") {
+          sheetBodyEl.innerHTML = `
+            <div class="info-notice atlas">
+              <strong>异界通掉 · 无专属首领</strong>
+              <p style="margin:6px 0 0;">「${escapeHtml(gem.name)}」在常规异界刷图过程中随机掉落，没有固定首领或专属门票。平时刷异界地图时留意掉落提示与过滤器即可，无需为此单独买票或置顶首领路线。</p>
+            </div>
+            <div class="section-block">
+              <div class="section-label">价格说明</div>
+              <p class="section-text">${gem.price ? `12 月 17 日国服参考价 ${escapeHtml(gem.price)}（非实时）。` : "未标价。"}本页仅展示目录中的 47 颗血脉辅助宝石。</p>
+            </div>
+          `;
+        } else {
+          const refLinks = (DATA.references || []).map((url) => `
+            <a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(formatSourceLabel(url))} ↗</a>
+          `).join("");
+          sheetBodyEl.innerHTML = `
+            <div class="info-notice pending">
+              <strong>来源待核 · 暂无可靠路线</strong>
+              <p style="margin:6px 0 0;">「${escapeHtml(gem.name)}」目前暂无经过核实的稳定刷法路线，本页不会推测首领，也不建议在来源核实前盲目购买任何门票。待确认可靠出处后再补充定向路线。</p>
+            </div>
+            <div class="section-block">
+              <div class="section-label">当前收录信息</div>
+              <p class="section-text">截图价格：${gem.price ? `<strong class="num">${escapeHtml(gem.price)}</strong>（12 月 17 日国服截图，非实时）` : "<strong>未标价</strong>（非零价，按未标价排在目录末尾）"}。暂不支持路线置顶。</p>
+            </div>
+            <div class="section-block">
+              <div class="section-label">外部资料查询</div>
+              <div class="source-links">${refLinks}</div>
+            </div>
+          `;
+        }
+      }
+
+      // Dynamic card runtime. Only public, versioned JSON is readable.
+      const E=escapeHtml, memo=new Map(), types=new Set(['gem','route','item']);
+      const clean=(t,i)=>types.has(t)&&/^[a-z0-9-]{1,72}$/.test(String(i));
+      const embedded=new URLSearchParams(location.search).get("embed")==="1";
+      document.documentElement.classList.toggle("embed",embedded);
+      const themeBtn=document.getElementById("themeToggle");
+      function applyTheme(dark) {
+        const theme=dark?'dark':'light';
+        document.documentElement.dataset.theme=theme;
+        themeBtn.innerHTML=dark?'☼　浅色':'☾　深色';
+        themeBtn.setAttribute('aria-label','切换到'+(dark?'浅色':'深色')+'模式');
+        try { localStorage.setItem('poe.theme',theme) }catch{}
+      }
+      applyTheme(document.documentElement.dataset.theme!=='light');
+      themeBtn.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme!=='dark'));
+      function getCard(t,i) {
+        if(!clean(t,i))return Promise.reject(Error('invalid card'));
+        const key=t+'/'+i;
+        if(!memo.has(key))memo.set(key,fetch('./cards/v1/'+key+'.json',{credentials:'omit'}).then(r=>{
+          if(!r.ok)throw Error('card not found');return r.json();
+        }).then(x=>{
+          if(x.type!==t||String(x.id)!==String(i)||x.schemaVersion!=='1.0')throw Error('invalid response');
+          return x;
+        }).catch(e=>{memo.delete(key);throw e}));
+        return memo.get(key)
+      }
+      let generation=0, focused=null, current='', lastItemKey='', lastOffset=0;
+      const linkTools=()=>'<button type="button" class="btn-sm" data-share-card>复制链接</button>';
+      function navigate(t,id,replace=false) {
+        if(t&&!clean(t,id))return;
+        const hash=t?'#/'+t+'/'+id:'';
+        const route=current;
+        const item=t==='item'&&/^(gem|route)\//.test(route);
+        const h=item?{from:route,top:sheetBodyEl.scrollTop}:null;
+        if(hash===location.hash&&!replace)return;
+        history[replace?'replaceState':'pushState'](h,'',location.pathname+location.search+hash);
+        routeHash()
+      }
+      window.Poe2Cards=Object.freeze({version:'1.0',open:(t,i)=>navigate(t,i),get:async(t,i)=>JSON.parse(JSON.stringify(await getCard(t,i))),index:()=>fetch('./cards/v1/index.json',{credentials:'omit'}).then(r=>r.json())});
+      const external=(s,txt)=>/^https:\/\/[A-Za-z0-9.-]+\//.test(s)?'<a href="'+E(s)+'" target="_blank" rel="noopener noreferrer" class="source-link">'+E(txt)+' ↗</a>':'';
+      const art=(o,sz=38)=>o.icon?'<img class="object-art" width="'+sz+'" height="'+sz+'" alt="" src="'+E(o.icon)+'">':'<span class="no-art" aria-hidden="true">◇</span>';
+      function goBack(){
+        if(current.startsWith('item/')){
+          if(history.state?.from){lastOffset=history.state.top||0;history.back();return}
+          if(lastItemKey){navigate('route',lastItemKey,true);return}
+        }
+        navigate('','',true)
+      }
+      function msgError() {
+        sheetBodyEl.innerHTML='<section class="section-block"><h3>暂时没能读取这张卡片</h3><p>检查网络后重试，也可以先返回宝石目录。</p><button class="btn-sm" data-retry-card>重新加载</button> <button class="btn-sm" data-catalog>返回目录</button></section>';
+      }
+      function routeHash() {
+        const key=location.hash.slice(2),parts=key.split('/'),[t,i]=parts;
+        const tok=++generation;
+        current=key;
+        const isOpen=sheetBackdropEl.classList.contains('open');
+        if(parts.length!==2||!clean(t,i)||t==='gem'&&!GEM_BY_ID.has(Number(i))||t==='route'&&!Object.hasOwn(DATA.routes,i)){
+          if(isOpen){closeDetailSheet(true);focused?.focus({preventScroll:true});focused=null}
+          document.title=DATA.title+' · 流放之路 2 国服';
+          return
+        }
+        if(!isOpen){
+          focused=document.activeElement;state.savedScrollY=window.scrollY;
+          document.body.classList.add('modal-open');
+        }
+        if(t!=='item') {
+          const g=t==='gem'?GEM_BY_ID.get(Number(i)):ROUTE_GEM_LIST.get(i)[0];
+          document.title=g.name+' · '+DATA.title;
+          openGemDetail(g.id,true);
+        } else {
+          lastItemKey='';state.openGemId=null;
+          sheetBackdropEl.classList.add('open');
+          sheetHeaderEl.innerHTML='<h2 class="sheet-gem-name" id="sheetGemName">道具图鉴</h2><button id="sheetCloseBtn" class="sheet-close" type="button" aria-label="关闭">×</button>';
+          sheetActionBarEl.hidden=false;
+          sheetActionBarEl.innerHTML='<button class="btn-sm" type="button" data-return>← 返回路线</button>'+linkTools();
+          sheetBodyEl.innerHTML='<p role="status">正在加载道具…</p>';
+          sheetBodyEl.scrollTop=0;
+          getCard(t,i).then(o=>{
+            if(tok!==generation)return;
+            lastItemKey=o.routeId;
+            document.title=o.name+' · 道具图鉴';
+            document.getElementById('sheetGemName').textContent=o.name;
+            sheetBodyEl.innerHTML=renderItem(o);
+          }).catch(()=>{if(tok===generation)msgError()});
+        }
+        document.getElementById('sheetCloseBtn')?.focus({preventScroll:true})
+      }
+      window.addEventListener('popstate',routeHash);
+      window.addEventListener('hashchange',()=>{if(location.hash.slice(2)!==current)routeHash()});
+      document.addEventListener('keydown',e=>{
+        if(!sheetBackdropEl.classList.contains('open'))return;
+        if(e.key==='Escape'&&current.startsWith('item/')){e.stopImmediatePropagation();goBack()}
+        if(e.key==='Tab'){
+          const a=[...sheetBackdropEl.querySelectorAll("a,button,summary")].filter(n=>n.getClientRects().length);
+          const first=a[0],last=a[a.length-1];
+          if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+          else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+        }
+      },true);
+      sheetBackdropEl.addEventListener('click',e=>{
+        const b=e.target.closest('button');
+        if(!b)return;
+        if(b.dataset.cardItem){navigate('item',b.dataset.cardItem);return}
+        if(b.hasAttribute('data-return'))goBack();
+        if(b.hasAttribute('data-catalog'))navigate('','',true);
+        if(b.hasAttribute('data-share-card'))copyText(new URL(location.pathname+location.hash,location.origin).href,b);
+        if(b.hasAttribute('data-retry-card'))routeHash()
+        if(b.hasAttribute('data-jump')){
+          const k=sheetBodyEl.querySelector('#part'+b.dataset.jump);
+          if(k)k.scrollIntoView({behavior:'smooth',block:'start'})
+        }
+      });
+      function ticket(o){
+        const price=o.qty?(' × '+o.qty+(o.reference?' · '+o.reference:' · 暂无报价')):'';
+        return '<button type="button" class="itembtn" data-card-item="'+E(o.id)+'">'+art(o)+'<span><b>'+E(o.name)+'</b><small>'+E(o.kind+price)+'</small></span><i>›</i></button>'
+      }
+      function renderItem(o){
+        const p=o.qty?('<div class="subnote">用量 × '+E(o.qty)+' · '+(o.reference?'参考 '+E(o.reference):'报价缺失')+' · 12 月 17 日，非实时'+(o.breakdown?'（'+E(o.breakdown)+'）':'')+'</div>'):'';
+        return '<section class="itemHero">'+art(o,78)+'<div><small>'+E(o.kind)+'</small><h3>'+E(o.name)+'</h3>'+p+'<button class="copy-btn" data-copy="'+E(o.name)+'">复制名称</button></div></section>'+
+        [['这是什么',o.what],['从哪获得',o.obtain],['能不能买',o.trade],['怎么使用',o.use]].map(([t,v])=>'<section class="fact"><b>'+t+'</b><div>'+E(v)+'</div></section>').join('')+
+        '<div class="tail"><button class="btn-sm" data-return>← '+E(o.routeName)+'路线</button>'+external(o.source||o.itemPage,'核对来源')+(o.itemPage&&o.itemPage!==o.source?external(o.itemPage,'物品图鉴'):'')+'</div>'
+      }
+      function renderTargetRouteBody(gem,route){
+        const token=++generation;
+        sheetBodyEl.innerHTML='<p role="status">正在载入路线…</p>';
+        getCard('route',gem.routeId).then(r=>{
+          if(generation!==token)return;
+          const a=E;
+          const siblings=(ROUTE_GEM_LIST.get(gem.routeId)||[]).map(g=>'<button class="sibling-btn '+(g.id===gem.id?'current':'')+'" type="button" data-switch-gem="'+g.id+'">'+renderGemIcon(g,'sz-34')+'<div class="sibling-info"><div class="sibling-name">'+a(g.name)+'</div><div class="sibling-meta">'+a(g.price||'未标价')+'</div></div></button>').join('');
+          const refs=r.sources.map((u,i)=>external(u,new URL(u).hostname.replace(/^www\./,'')+' '+(i+1))).join(' ');
+          sheetBodyEl.innerHTML=renderRoute(r)+'<section class="section-block"><h3 class="section-label">本路线收录的宝石 · 随机掉落</h3><div class="sibling-grid">'+siblings+'</div></section><details class="fact"><summary>资料与出处</summary><div class="source-links">'+refs+'</div></details>';
+          if(lastOffset){sheetBodyEl.scrollTop=lastOffset;lastOffset=0}
+        }).catch(()=>{if(generation===token)msgError()})
+      }
+
+      function renderRoute(r){
+        const steps=r.steps.map((s,n)=>{
+          const a=s.icon?art(s,36):'<span class="phaseIcon">'+['◆','⌖','◇','⚔','✦'][n]+'</span>';
+          return '<button class="node" data-jump="'+n+'"><div>'+a+'</div><small>0'+(n+1)+'</small><b>'+E(s.title)+'</b></button>'
+        }).join('');
+        const text=r.steps.map((s,n)=>{
+          const tokens=(s.items||[]).map(k=>r.items.find(i=>i.name===k)).filter(Boolean);
+          return '<li id="part'+n+'"><div class="counter">'+(n+1)+'</div><div><h4>'+E(s.title)+'</h4><p>'+E(s.body)+'</p>'+(tokens.length?'<div class="tokens">'+tokens.map(o=>'<button data-card-item="'+E(o.id)+'">'+art(o,21)+E(o.name)+' ›</button>').join('')+'</div>':'')+'</div></li>'
+        }).join('');
+        return '<section class="flow"><div class="cap"><h3>刷法路线</h3><small>点步骤看细节</small></div><div class="track">'+steps+'</div></section>'+
+          '<div class="watch">'+E(r.warning)+'</div>'+
+          '<section><div class="cap"><h3>门票与道具</h3><small>点开看怎么获得和使用</small></div><div class="objs">'+r.items.map(ticket).join('')+'</div><p class="subnote">按自己的进度准备，可选和自刷材料不用全买。'+(r.items.some(o=>o.reference)?'票价为 12 月 17 日参考价。':'')+'</p></section>'+
+          '<section class="battle"><div class="cap"><h3>'+E(r.caption||'关键动作')+'</h3><small>示意图 · 非实景</small></div><div class="battlebox">'+(r.diagram?'<img class="diagram" loading="eager" src="'+E(r.diagram)+'" alt="'+E(r.caption)+'">':'')+'<div>'+r.fight.map(p=>'<p>'+E(p)+'</p>').join('')+'</div></div></section>'+
+          '<section><div class="cap"><h3>从准备到掉落</h3></div><ol class="detailsList">'+text+'</ol></section>';
+      }
+
+function renderFooter() {
+        footerPriceNoteEl.textContent = DATA.priceNote;
+        footerRefsEl.innerHTML = (DATA.references || []).map((url) => {
+          const label = url.includes("poe2db") ? "poe2db 血脉宝石"
+            : url.includes("exiletown") ? "ExileTown 掉落索引"
+            : "国服行情字段参考";
+          return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+        }).join("");
+      }
+
+      /* ===== Event Delegation ===== */
+      document.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.filter = pill.dataset.filter;
+          document.querySelectorAll(".filter-pill").forEach((p) => {
+            p.classList.toggle("active", p === pill);
+          });
+          renderCatalog();
+        });
+      });
+
+      clearPinnedBtn.addEventListener("click", clearAllPinned);
+
+      pinnedSectionEl.addEventListener("click", (e) => {
+        const unpinGemBtn = e.target.closest("[data-unpin-gem]");
+        if (unpinGemBtn) {
+          e.stopPropagation();
+          togglePinGem(parseInt(unpinGemBtn.dataset.unpinGem, 10));
+          return;
+        }
+        const unpinRouteBtn = e.target.closest("[data-unpin-route]");
+        if (unpinRouteBtn) {
+          e.stopPropagation();
+          unpinRoute(unpinRouteBtn.dataset.unpinRoute);
+          return;
+        }
+        const openBtn = e.target.closest("[data-open-gem]");
+        if (openBtn) {
+          openGemDetail(parseInt(openBtn.dataset.openGem, 10));
+        }
+      });
+
+      catalogGridEl.addEventListener("click", (e) => {
+        const pinBtn = e.target.closest("[data-toggle-pin]");
+        if (pinBtn) {
+          e.stopPropagation();
+          togglePinGem(parseInt(pinBtn.dataset.togglePin, 10));
+          return;
+        }
+        const openBtn = e.target.closest("[data-open-gem]");
+        if (openBtn) {
+          openGemDetail(parseInt(openBtn.dataset.openGem, 10));
+        }
+      });
+
+      sheetBackdropEl.addEventListener("click", (e) => {
+        if (e.target === sheetBackdropEl) {
+          closeDetailSheet();
+          return;
+        }
+        if (e.target.closest("#sheetCloseBtn")) {
+          closeDetailSheet();
+          return;
+        }
+        const pinBtn = e.target.closest("[data-toggle-pin]");
+        if (pinBtn) {
+          togglePinGem(parseInt(pinBtn.dataset.togglePin, 10));
+          return;
+        }
+        const copyBtn = e.target.closest("[data-copy]");
+        if (copyBtn) {
+          copyText(copyBtn.dataset.copy, copyBtn);
+          return;
+        }
+        const switchBtn = e.target.closest("[data-switch-gem]");
+        if (switchBtn) {
+          const nextId = parseInt(switchBtn.dataset.switchGem, 10);
+          if (nextId !== state.openGemId) {
+            navigate("gem",nextId,true);
+            sheetBodyEl.scrollTop = 0;
+          }
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && sheetBackdropEl.classList.contains("open")) {
+          closeDetailSheet();
+        }
+      });
+
+      /* ===== Initial Render ===== */
+      renderFooter();
+      renderPinnedSection();
+      renderCatalog();
+      document.documentElement.classList.add("ready");
+      routeHash();
+    })();
+  </script>
+</body>
+</html>

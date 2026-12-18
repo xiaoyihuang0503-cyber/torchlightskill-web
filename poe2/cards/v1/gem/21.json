@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","priceDate":"2026-12-17","priceMode":"snapshot","name":"唐玛祖的香炉","id":21,"price":"0.73D","sortE":248.2,"icon":{"x":625,"y":451,"size":51},"routeId":"raven","status":"定向","source":"黑鸦欺诈者","zone":"萎败细柳","route":"./cards/v1/route/raven.json","iconSheet":"./gems.png","type":"gem","href":"./#/gem/21","embed":"./?embed=1#/gem/21","json":"./cards/v1/gem/21.json"}
