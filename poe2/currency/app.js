@@ -159,7 +159,7 @@
   'use strict';
 
   const EXPECTED_SEASON = '瓦尔克拉斯征服者';
-  const DATA_URL = './data.json?v=54d2108e2f';
+  const DATA_URL = './data.json?v=8cd465bf30';
   const PULSE_URL = '../market/pulse.json';
   const THEME_KEY = 'poe.theme';
   const PIN_PREFIX = 'poe2.currency.pins.v1:';
@@ -866,6 +866,52 @@
 
   /* ===== Expedition: compare real inscription order, no implied roll odds ===== */
   const runeDialog = document.getElementById('shapeLookup');
+  const usageDialog=document.getElementById('usageLookup');
+  usageDialog.querySelector('.close-btn').onclick=()=>usageDialog.close();
+  usageDialog.addEventListener('click',ev=>{
+    if(ev.target!==usageDialog)return;
+    const r=usageDialog.getBoundingClientRect();
+    if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)usageDialog.close();
+  });
+  function attachUsageButton(box){
+    const head=box.querySelector('.poe-shelf-head');
+    if(!head)return;
+    const counts=new Map();
+    state.items.forEach(row=>{
+      const names=new Set(row.materials.map(m=>m.name));
+      names.delete(row.name);
+      names.forEach(k=>counts.set(k,(counts.get(k)||0)+1));
+    });
+    const stock=state.items.filter(row=>counts.has(row.name)).sort((a,b)=>counts.get(b.name)-counts.get(a.name));
+    if(!stock.length)return;
+    const open=el('button','usage-trigger','门票与材料查用途 →');
+    open.type='button';open.setAttribute('aria-haspopup','dialog');
+    open.addEventListener('click',()=>{
+      const grid=usageDialog.querySelector('.usage-grid');
+      clearNode(grid);
+      stock.forEach(row=>{
+        const go=el('button','usage-option'),pic=el('span','use-pic');
+        go.type='button';go.dataset.material=row.id;renderIconInto(pic,row);
+        const count=counts.get(row.name);
+        go.setAttribute('aria-label',row.name+'，'+count+' 条相关路线');
+        go.append(pic,el('strong','',row.name),el('span','num',count));
+        go.addEventListener('click',()=>{
+          usageDialog.close();
+          navigateToItem(row.id);
+          const panel=els.drawerBody.querySelector('.use-panel');
+          if(panel){
+            panel.tabIndex=-1;
+            panel.focus({preventScroll:true});
+            panel.scrollIntoView({block:'start',behavior:'instant'});
+          }
+        });
+        grid.appendChild(go);
+      });
+      usageDialog.showModal();grid.scrollTop=0;
+    });
+    head.querySelector('.poe-shelf-hint')?.remove();
+    head.appendChild(open);
+  }
   const runeLevel = document.getElementById('shapeLevel');
   const runeCount = document.getElementById('shapeCount');
   const runePosition = document.getElementById('shapePos');
@@ -1206,7 +1252,7 @@
 
   /* ===== Data Loading ===== */
   async function loadData(isManualRefresh) {
-    if (!isManualRefresh && (runDialog.open || runeDialog.open || batch.open)) return;
+    if (!isManualRefresh && (runDialog.open || runeDialog.open || usageDialog.open || batch.open)) return;
     const seq = ++loadSeq;
     state.loading = true;
     state.error = null;
@@ -1265,7 +1311,7 @@
       state.items = items;
       if (typeof window.renderShelf === 'function') {
         const box=document.getElementById('quickShelf');
-        try {box.replaceChildren();window.renderShelf(box,items,id=>navigateToItem(id));}catch(e){box.hidden=true;}
+        try {box.replaceChildren();window.renderShelf(box,items,id=>navigateToItem(id));attachUsageButton(box);}catch(e){box.hidden=true;}
       }
       state.itemByName = new Map(items.map(it => [it.name, it]));
       state.itemById = new Map(
@@ -1907,7 +1953,7 @@
     // Body
     clearNode(els.drawerBody);
     const from = history.state && state.itemById.get(history.state.from);
-    if (from && from.materials.some(m => m.name === item.name)) {
+    if (from && (from.materials.some(m => m.name === item.name) || item.materials.some(m => m.name === from.name))) {
       const back = el('button','row-btn part-back','← 返回' + from.name);
       back.type = 'button';
       back.addEventListener('click', () => history.back());
@@ -1928,6 +1974,13 @@
     runBtn.type='button';
     runBtn.addEventListener('click',()=>showBook(item.id));
     drawerTools.append(viewPrice,runBtn);
+    const uses=buildUses(item,from);
+    if(uses){
+      const jump=el('button','tool-btn uses-jump','查用途 '+uses.dataset.total+' ↓');
+      jump.type='button';
+      jump.addEventListener('click',()=>uses.scrollIntoView({block:'start'}));
+      drawerTools.appendChild(jump);
+    }
     els.drawerBody.appendChild(drawerTools);
 
     // 2. Steps Flow
@@ -1938,6 +1991,7 @@
 
     // 3. Clickable Materials / Tickets
     els.drawerBody.appendChild(buildDrawerMaterialsSection(item));
+    if (uses) els.drawerBody.appendChild(uses);
 
     // 4. Risk & Repeat
     if (item.risk || item.repeat) {
@@ -2191,7 +2245,7 @@
   }
 
   function buildDrawerStepsSection(item) {
-    const sec = el('section', 'drawer-section');
+    const sec = el('section', 'drawer-section how-section');
     const head = el('div', 'sec-head');
     head.append(el('h3', '', '刷法步骤'), el('small', '', item.steps.length + ' 步 · 点击节点可定位'));
 
@@ -2236,6 +2290,100 @@
     return sec;
   }
 
+  // Reverse the same links as the materials panel. A listed use can be an
+  // alternative route; it must never be counted as a guaranteed output.
+  function buildUses(item,from) {
+    const related=state.items.filter(x=>x.id!==item.id && x.materials.some(m=>m.name===item.name));
+    if (!related.length) return null;
+    const groups=new Map();
+    related.forEach(dest=>{
+      const kind=dest.name.endsWith('的命运')?'命运':dest.category;
+      if(!groups.has(kind))groups.set(kind,[]);
+      const p=resolvePricing(dest,state.nowMs,true);
+      groups.get(kind).push({dest,price:p.effectiveSellD,own:p.sellSource==='local'});
+    });
+    const box=el('section','drawer-section use-panel');
+    box.dataset.total=String(related.length);
+    const head=el('div','sec-head');
+    head.append(el('h3','','拿到后能刷什么'),el('small','',related.length+' 条相关路线'));
+    const advice=el('p','use-notes');
+    const up=el('button','use-up',item.id==='inscribed-ultimatum'?'↑ 选票与续关':'↑ 查看获取步骤');
+    up.type='button';
+    up.addEventListener('click',()=>{
+      const sec=els.drawerBody.querySelector('.how-section');
+      if(sec){
+        sec.tabIndex=-1;
+        sec.focus({preventScroll:true});
+        sec.scrollIntoView({block:'start'});
+      }
+    });
+    const bar=el('div','use-subhead');
+    bar.append(up,el('span','','按单件价排列'));
+    box.append(head,bar);
+    const tabs=el('div','use-tabs'),list=el('div','use-list');
+    const pref=item.id+':use:',more=pref+'more';
+    const options=Array.from(groups.keys());
+    let active=options.find(v=>state.openMaterials.has(pref+v)) || options[0];
+    const buttons=new Map();
+    if (options.length>1){
+      tabs.setAttribute('role','group');tabs.setAttribute('aria-label','用途分类');
+      options.forEach(v=>{
+        const tab=el('button','row-btn',v+' '+groups.get(v).length);
+        tab.type='button';buttons.set(v,tab);
+        tab.addEventListener('click',()=>{
+          if(active===v)return;
+          options.forEach(key=>state.openMaterials.delete(pref+key));
+          state.openMaterials.delete(more);state.openMaterials.add(pref+v);active=v;
+          draw();
+        });
+        tabs.appendChild(tab);
+      });
+      box.appendChild(tabs);
+    }
+    box.append(advice,list);
+    function draw(){
+      clearNode(list);
+      advice.textContent=item.id==='inscribed-ultimatum'
+        ? (active==='命运'?'挑区域等级 75 以上的十关票。看票上的命运提示，决定第一段第十关打谁。':'灵核看掉落等级和结算奖励。目标要求 65 级时，区域等级 65 至 74 的七关票也能用，不必专买命运票。')
+        :'点目标看用法。部分路线也能用其他材料，单价不含消耗与掉率。';
+      buttons.forEach((b,v)=>b.setAttribute('aria-pressed',String(active===v)));
+      const all=groups.get(active);
+      all.sort((a,b)=>(b.price??-1)-(a.price??-1));
+      const expanded=state.openMaterials.has(more);
+      all.slice(0,expanded?all.length:4).forEach(({dest,price,own})=>{
+        const go=el('button','use-target');
+        go.type='button';go.dataset.target=dest.id;
+        const pic=el('span','use-pic'),desc=el('span','use-desc');
+        renderIconInto(pic,dest);
+        desc.append(el('strong','',dest.name),el('span','',dest.route));
+        const value=el('span','use-price num',(own?'手填 ':'')+fmtD(price));
+        if (price===null)value.classList.add('no-value');
+        const back=from && dest.id===from.id;
+        go.append(pic,desc,value,el('span','use-arrow',back?'↩':'→'));
+        go.addEventListener('click',()=>back?history.back():navigateToItem(dest.id,false,item.id));
+        list.appendChild(go);
+      });
+      if(all.length>4){
+        const expand=el('button','row-btn use-more',expanded?'收起列表':'查看其余 '+(all.length-4)+' 条');
+        expand.type='button';expand.setAttribute('aria-expanded',String(expanded));
+        expand.addEventListener('click',()=>{
+          const before=els.drawerBody.scrollTop;
+          if(expanded)state.openMaterials.delete(more);else state.openMaterials.add(more);
+          draw();
+          if(expanded){
+            box.scrollIntoView({block:'start'});
+            list.querySelector('.use-more').focus({preventScroll:true});
+          }else{
+            els.drawerBody.scrollTop=before;
+            list.querySelectorAll('.use-target')[4].focus({preventScroll:true});
+          }
+        });
+        list.appendChild(expand);
+      }
+    }
+    draw();return box;
+  }
+
   function buildDrawerMaterialsSection(item) {
     const sec = el('section', 'drawer-section');
     const head = el('div', 'sec-head');
@@ -2275,7 +2423,10 @@
       }
       if(match){
         const more=el('button','row-btn','查看刷法 →');
-        more.type='button';more.addEventListener('click',()=>navigateToItem(match.id, false, item.id));
+        more.type='button';more.addEventListener('click',()=>{
+          if(history.state?.from===match.id)history.back();
+          else navigateToItem(match.id, false, item.id);
+        });
         ops.appendChild(more);
         const v=resolvePricing(match,state.nowMs).effectiveSellD;
         if(v!==null) panel.appendChild(el('p','mat-how','单件参考 '+fmtD(v)+(mat.count>1?' · '+mat.count+' 件合计 '+fmtD(v*mat.count):'')));
@@ -2472,7 +2623,7 @@
   });
 
   document.addEventListener('keydown', function (ev) {
-    if (runeDialog.open || runDialog.open || document.getElementById('batch').open) return;
+    if (usageDialog.open || runeDialog.open || runDialog.open || document.getElementById('batch').open) return;
     if (ev.key === 'Escape') {
       if (!els.priceModalBackdrop.hidden) {
         ev.preventDefault();
@@ -2543,7 +2694,7 @@
     }
     saveLocalPrices();text.value='';feedback.textContent='';batch.close();renderAll();showToast('已按 '+pending.size+' 条自填单价重新排序');
   };
-  setInterval(()=>{if(!document.hidden && !state.loading && els.drawerBackdrop.hidden && els.priceModalBackdrop.hidden && !batch.open && !runeDialog.open)loadData(false)},300000);
+  setInterval(()=>{if(!document.hidden && !state.loading && els.drawerBackdrop.hidden && els.priceModalBackdrop.hidden && !batch.open && !runeDialog.open && !usageDialog.open)loadData(false)},300000);
   /* ===== Boot ===== */
   applyTheme(document.documentElement.dataset.theme !== 'light');
   loadData(false);
