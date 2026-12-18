@@ -2,6 +2,7 @@
   'use strict';
 
   const API_URL = './board.json';
+  let verifiedBoard = null;
   const AUTO_REFRESH_MS = 5 * 60 * 1000;
   const FETCH_TIMEOUT_MS = 15000;
   const THEME_STORAGE_KEY = 'poe.theme';
@@ -374,6 +375,7 @@
       }
       const base = await window.readPublicEdition(await resp.json(),controller?.signal);
       if (seq !== requestSeq) return;
+      verifiedBoard = base.season ? base : null;
       const data = window.PoePrices.apply(base);
       if (!data.community.length && data.archives.length && !data.season) state.archive=true;
       if (seq !== requestSeq) return;
@@ -387,6 +389,7 @@
     } catch (err) {
       if (seq !== requestSeq) return;
       state.loading = false;
+      verifiedBoard = null;
       state.error = describeFetchError(err, httpStatus);
       if (state.board) {
         const b=state.board;
@@ -1221,7 +1224,11 @@
     renderActiveView();
   }
 
-  window.PoePrices.install(()=>loadBoard({manual:true}));
+  window.PoePrices.install(()=>{
+    if (!verifiedBoard || state.error || !state.board?.season) return;
+    state.board = normalizeBoard(window.PoePrices.apply(verifiedBoard));
+    renderAll();
+  });
   /* ===== Init ===== */
   setView(state.view, { syncUrl: false });
   loadBoard({ manual: false });
