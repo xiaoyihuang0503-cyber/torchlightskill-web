@@ -556,9 +556,274 @@
     };
   }
 
+
+  /* ===== Personal run book. Never mix these cash results with price estimates. ===== */
+  const RUN_ROOT = 'poe2.currency.runs.v1:';
+  const RUN_CLOCK = 'poe2.currency.timer.v1:';
+  const runDialog = document.getElementById('runLog');
+  const runForm = document.getElementById('runForm');
+  const timeBtn = document.getElementById('runTimer');
+  const runClock = document.getElementById('runClock');
+  const runSave = document.getElementById('runSave');
+  const resumeBtn = document.getElementById('resumeRun');
+  const runFeedback = document.getElementById('runFeedback');
+  const runHint = document.getElementById('runsHint');
+  const runPriceButton = document.getElementById('sortPrice');
+  const runHourButton = document.getElementById('sortRuns');
+  const allRuns = new Map();
+  const runDrafts = new Map();
+  let bookSeason = '';
+  let bookWritable = true;
+  let byRuns = false;
+  let runItem = null;
+  let currentClock = null;
+  let clockHandle = null;
+  const runKey = id=>RUN_ROOT+bookSeason+':'+id;
+  function goodBatch(v){
+    return !!v && Number.isSafeInteger(v.rounds) && v.rounds>0 && v.rounds<=100000 &&
+      Number.isFinite(v.minutes) && v.minutes>=0.001 && v.minutes<=1e6 &&
+      isValidAmount(v.sold) && isValidAmount(v.spent) && typeof v.first==='boolean' &&
+      Number.isSafeInteger(v.at) && v.at>0;
+  }
+  function restoreRunBook() {
+    const scope=storageScope();
+    if (bookSeason===scope)return;
+    if(runDialog.open)runDialog.close();
+    bookSeason=scope;
+    currentClock=null;
+    allRuns.clear();runDrafts.clear();bookWritable=true;
+    try {
+      for(let i=0;i<localStorage.length;i++){
+        const k = localStorage.key(i);
+        if (!k || !k.startsWith(runKey('')))continue;
+        const id=k.substring(runKey('').length);
+        if(!state.itemById.has(id))continue;
+        try{
+          const rows=JSON.parse(localStorage.getItem(k));
+          if(Array.isArray(rows))allRuns.set(id,rows.filter(goodBatch));
+        }catch(_){ /* Ignore an invalid record only for this item. */ }
+      }
+    } catch(_){ bookWritable=false; }
+    try{
+      const clock=JSON.parse(sessionStorage.getItem(RUN_CLOCK+bookSeason));
+      if(clock && state.itemById.has(clock.id) && Number.isSafeInteger(clock.start) &&
+          clock.start>0 && clock.start<=Date.now())currentClock=clock;
+    } catch(_){}
+    drawTimer();
+  }
+  function writeRows(id,rows) {
+    allRuns.set(id,rows);
+    try{
+      if(rows.length)localStorage.setItem(runKey(id),JSON.stringify(rows));
+      else localStorage.removeItem(runKey(id));
+    }catch(_){ bookWritable=false; }
+  }
+  window.addEventListener('storage',event=>{
+    if(!bookSeason || !event.key || !event.key.startsWith(runKey('')))return;
+    const id=event.key.substring(runKey('').length);
+    if(!state.itemById.has(id))return;
+    try{
+      const list=JSON.parse(event.newValue || '[]');
+      if(!Array.isArray(list))return;
+      allRuns.set(id,list.filter(goodBatch));
+      if (runDialog.open && runItem===id)showRunStats();
+      renderAll(true);
+    }catch(_){}
+  });
+  function runSummary(id) {
+    const rows=(allRuns.get(id)||[]).filter(r=>!r.first);
+    if(!rows.length)return null;
+    let rounds=0,minutes=0,net=0;
+    for(const r of rows) {
+      rounds+=r.rounds;minutes+=r.minutes;
+      net+=r.sold-r.spent;
+    }
+    net=Number(net.toFixed(8));
+    const hourly=Number((net*60/minutes).toFixed(8));
+    return {rounds,minutes,net,hourly,average:minutes/rounds};
+  }
+  function signedD(n) {
+    const v=Number(n.toFixed(8));
+    return (v<0?'−':v>0?'+':'')+fmtNum(Math.abs(v),Math.abs(v)<.01?8:2)+' D';
+  }
+  function shortTime(t) {
+    if (t<1) return fmtNum(t*60,1)+' 秒';
+    return fmtNum(t,2)+' 分';
+  }
+  function runCell(stat,hasFirst) {
+    const cell=el('div','cell-price');
+    const val=el('div','price-figure num');
+    const meta=el('div','price-meta num');
+    if (stat) {
+      val.textContent=signedD(stat.hourly)+'/时';
+      val.classList.add(stat.hourly<0?'run-loss':'run-gain');
+      meta.textContent=stat.rounds+' 轮 · '+shortTime(stat.average)+'/轮';
+    }else{
+      val.classList.add('is-missing');
+      val.textContent=state.seasonValid?(hasFirst?'只有首通':'暂无记录'):'暂停排行';
+      meta.textContent=state.seasonValid?(hasFirst?'不计入时薪':'记录实际收支'):'仅供参考';
+    }
+    cell.append(val,meta);
+    return cell;
+  }
+  function setRunMode(next) {
+    byRuns=next;
+    runPriceButton.setAttribute('aria-pressed',String(!next));
+    runPriceButton.textContent=next?'单件价':'单件价 ↓';
+    runHourButton.setAttribute('aria-pressed',String(next));
+    runHourButton.textContent=next?'实刷时薪 ↓':'实刷时薪';
+    document.getElementById('priceHeading').textContent=next?'净时薪 (D/时)':'单件价 (D)';
+    document.getElementById('bulkOpen').hidden=next;
+    runHint.hidden=!next;
+    renderAll(true);
+  }
+  runPriceButton.addEventListener('click',()=>setRunMode(false));
+  runHourButton.addEventListener('click',()=>setRunMode(true));
+  function drawTimer() {
+    const item=currentClock && state.itemById.get(currentClock.id);
+    resumeBtn.hidden=!item;
+    if (clockHandle)clearInterval(clockHandle);
+    clockHandle=null;
+    const self=!!item && runItem===currentClock.id;
+    timeBtn.disabled=!!item&&!self;
+    timeBtn.textContent=self?'结束计时':'开始计时';
+    const tick=()=>{
+      if(!item) {runClock.textContent='从买票、找图时开始，打完回城后停止';return;}
+      const sec=Math.max(0,Math.floor((Date.now()-currentClock.start)/1000));
+      const clock=[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(x=>String(x).padStart(2,'0')).join(':');
+      resumeBtn.textContent='计时中　'+item.name+'　'+clock+'　返回记账 →';
+      runClock.textContent=self ? clock+' · 关掉面板仍会计时' : item.name+'正在计时';
+    };
+    tick();if(item)clockHandle=setInterval(tick,1000);
+  }
+  function writeClock(clock) {
+    currentClock=clock;
+    try{
+      if(clock)sessionStorage.setItem(RUN_CLOCK+bookSeason,JSON.stringify(clock));
+      else sessionStorage.removeItem(RUN_CLOCK+bookSeason);
+    }catch(_){}
+    drawTimer();previewBatch();
+  }
+  function readBatch() {
+    const form=runForm.elements;
+    const candidate={rounds:form.rounds.valueAsNumber,minutes:form.minutes.valueAsNumber,
+      spent:form.spent.valueAsNumber,sold:form.sold.valueAsNumber,first:form.first.checked,at:Date.now()};
+    return goodBatch(candidate)?candidate:null;
+  }
+  function previewBatch() {
+    const current=readBatch();
+    const out=document.getElementById('runPreview');
+    const self=currentClock && currentClock.id===runItem;
+    const enabled=state.seasonValid && !state.pulsePending;
+    runSave.disabled=!enabled || !current || !!self;
+    timeBtn.disabled=(!enabled && !self) || (!!currentClock && !self);
+    runForm.elements.minutes.readOnly=!!self;
+    out.classList.remove('run-loss','run-gain');
+    if(!enabled) out.textContent='赛季暂未确认或攻略已经过期，停止新增和排行。';
+    else if(self)out.textContent='结束计时后，自动填入本批总耗时。';
+    else if(!current)out.textContent='填这整批的收支和时间。没花钱或没卖出就填 0。';
+    else {
+      const net=current.sold-current.spent;
+      out.textContent='本批净收入 '+signedD(net)+'　'+(current.first?'含首通，不排行':signedD(net*60/current.minutes)+'/时');
+      out.classList.add(net<0?'run-loss':'run-gain');
+    }
+  }
+  timeBtn.addEventListener('click',()=>{
+    if(!runItem)return;
+    if (!currentClock) {
+      if(!state.seasonValid)return;
+      writeClock({id:runItem,start:Date.now()});
+    } else if (currentClock.id===runItem) {
+      const ms=Date.now()-currentClock.start;
+      runForm.elements.minutes.value= ms>=1000?String(Number((ms/60000).toFixed(6))):'';
+      writeClock(null);
+      runFeedback.textContent=ms<1000?'计时不足 1 秒，请手填。':'已填入计时，可手动修正。';
+    }
+  });
+  function showRunStats() {
+    const hist=document.getElementById('runHistory');
+    const total=document.getElementById('runAggregate');
+    const list=allRuns.get(runItem)||[];
+    const stat=runSummary(runItem);
+    total.replaceChildren();
+    if(stat){
+      total.append(el('b','num '+(stat.net<0?'run-loss':'run-gain'),signedD(stat.hourly)+'/时'),
+        el('span','',stat.rounds+' 轮 · 共 '+shortTime(stat.minutes)+' · 平均 '+shortTime(stat.average)+'/轮'),
+        el('span','', '累计净收入 '+signedD(stat.net)+'，首通批次不计入。'));
+    } else total.append(el('span','',list.length?'目前只有首通记录。复刷时请单独记一批。':'用实际卖出的收入减掉门票和耗材，再按总耗时折算。'));
+    hist.replaceChildren();
+    if(!list.length)return;
+    hist.appendChild(el('h3','', '已记 '+list.length+' 批'));
+    const details=el('div','run-batches');
+    list.forEach((r,i)=>{
+      const row=el('div','run-row');
+      const summary=el('div','');
+      const date=new Date(r.at);
+      summary.append(el('strong','', (r.first?'首通 · ':'')+date.toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'　'+r.rounds+' 轮 · '+shortTime(r.minutes)),
+        el('small','', '收入 '+fmtD(r.sold)+'　开销 '+fmtD(r.spent)+'　净 '+signedD(r.sold-r.spent)));
+      const btn=el('button','text-btn','移除');btn.type='button';
+      btn.addEventListener('click',()=>{
+        if (!btn.hasAttribute('data-confirm')) {
+          btn.dataset.confirm='yes';btn.textContent='确认移除';
+          btn.addEventListener('blur',()=>{delete btn.dataset.confirm;btn.textContent='移除';},{once:true});
+          return;
+        }
+        writeRows(runItem,list.filter((_,j)=>i!==j));showRunStats();
+        runFeedback.textContent=bookWritable?'已移除该批。':'只在本页移除了该批，浏览器存储受限。';
+        renderAll(true);
+      });
+      row.append(summary,btn);details.appendChild(row);
+    });
+    hist.appendChild(details);
+  }
+  function showBook(id) {
+    const item=state.itemById.get(id);
+    if(!item)return;
+    runItem=id;
+    runForm.reset();
+    const draft=runDrafts.get(id);
+    runForm.elements.first.checked=item.route.startsWith('首通') && !allRuns.get(id)?.length;
+    runForm.elements.rounds.value='1';
+    if(draft) {
+      for(const key of ['rounds','minutes','sold','spent'])runForm.elements[key].value=draft[key];
+      runForm.elements.first.checked=draft.first;
+    }
+    document.getElementById('runTitle').textContent=item.name;
+    document.getElementById('runLabel').textContent=storageScope()+' · 本机实刷记录';
+    runFeedback.textContent=bookWritable?'':'存储受限，刷新可能丢失记录。';
+    showRunStats();drawTimer();previewBatch();
+    runDialog.showModal();
+    runDialog.scrollTop=0;
+    document.getElementById('runClose').focus({preventScroll:true});
+  }
+  runDialog.addEventListener('close',()=>{
+    if(!runItem)return;
+    const f=runForm.elements;
+    runDrafts.set(runItem,{rounds:f.rounds.value,minutes:f.minutes.value,sold:f.sold.value,spent:f.spent.value,first:f.first.checked});
+    runItem=null;
+    drawTimer();
+  });
+  document.getElementById('runClose').addEventListener('click',()=>runDialog.close());
+  resumeBtn.addEventListener('click',()=>{if(currentClock)showBook(currentClock.id);});
+  runForm.addEventListener('input',()=>{runFeedback.textContent='';previewBatch();});
+  runForm.addEventListener('submit',e=>{
+    e.preventDefault();
+    const batch=readBatch();
+    if(!state.seasonValid || state.pulsePending || !runItem || !batch || currentClock?.id===runItem)return;
+    writeRows(runItem,[batch,...(allRuns.get(runItem)||[])]);
+    runForm.reset();runForm.elements.rounds.value='1';runForm.elements.first.checked=false;
+    previewBatch();showRunStats();
+    runFeedback.textContent=bookWritable?(batch.first?'已记首通，不参与排行。':'已保存，实刷时薪已更新。'):'只记在此页，存储受限。';
+    renderAll(true);
+  });
+
+  function rankingValue(row) {
+    if (byRuns) return row.stat ? row.stat.hourly : null;
+    return row.pricing.effectiveSellD;
+  }
   function compareEnriched(a, b) {
-    const pa = a.pricing.effectiveSellD;
-    const pb = b.pricing.effectiveSellD;
+    const pa = rankingValue(a);
+    const pb = rankingValue(b);
     if (pa !== null && pb !== null) {
       if (pb !== pa) return pb - pa;
       return a.idx - b.idx;
@@ -573,6 +838,7 @@
     const enriched = state.items.map(function (item) {
       return {
         item: item,
+        stat: state.seasonValid ? runSummary(item.id) : null,
         idx: item._idx,
         pricing: resolvePricing(item, nowMs)
       };
@@ -582,7 +848,7 @@
     let lastPrice = null;
     let currentRank = 0;
     enriched.forEach(function (entry, i) {
-      const p = entry.pricing.effectiveSellD;
+      const p = rankingValue(entry);
       if (p === null) {
         entry.rank = null;
       } else {
@@ -940,6 +1206,7 @@
 
   /* ===== Data Loading ===== */
   async function loadData(isManualRefresh) {
+    if (!isManualRefresh && (runDialog.open || runeDialog.open || batch.open)) return;
     const seq = ++loadSeq;
     state.loading = true;
     state.error = null;
@@ -981,6 +1248,7 @@
           renderLedger(ranked);
           if (state.openItemId) renderDrawerContent(state.openItemId, true);
           if (runeDialog.open) refreshShapes();
+          if (runDialog.open) previewBatch();
         });
       }
 
@@ -1016,6 +1284,7 @@
       }
 
       loadLocalState();
+      restoreRunBook();
       initShapes();
       state.loading = false;
       renderAll();
@@ -1209,8 +1478,8 @@
       );
       const priceSpan = el(
         'span',
-        'pin-chip-price num' + (p.effectiveSellD === null ? ' is-empty' : ''),
-        p.effectiveSellD !== null ? fmtD(p.effectiveSellD) : '未报价'
+        'pin-chip-price num' + (rankingValue(entry) === null ? ' is-empty' : ''),
+        byRuns ? (entry.stat ? signedD(entry.stat.hourly)+'/时' : '未记录') : (p.effectiveSellD !== null ? fmtD(p.effectiveSellD) : '未报价')
       );
       openBtn.appendChild(priceSpan);
 
@@ -1320,7 +1589,7 @@
       return e.pricing.effectiveSellD !== null;
     }).length;
     const localCount = visible.filter(e=>e.pricing.sellSource==='local').length;
-    els.clearLocalPricesBtn.hidden = !Object.keys(state.localPrices).length;
+    els.clearLocalPricesBtn.hidden = byRuns || !Object.keys(state.localPrices).length;
 
     els.ledgerSummary.textContent =
       '显示 ' +
@@ -1331,6 +1600,14 @@
       pricedCount +
       ' 件可比价' +
       (localCount > 0 && state.seasonValid ? '（含 ' + localCount + ' 件本机填价）' : '');
+    if (byRuns) {
+      const known=visible.filter(e=>e.stat).length;
+      els.ledgerSummary.textContent=known+' / '+visible.length+' 条路线有复刷记录';
+      runHint.textContent=state.seasonValid ?
+        (known ? '按本机累计净收入 ÷ 总耗时排序。首通不计，空跑要记。每条都显示样本轮数。' :
+          '点「记一笔」填写轮数、时间和实际收支。没有复刷记录的路线不排名。') :
+        '赛季状态待核或已结束。本机记录不参与当前排行。';
+    }
 
     if (!visible.length) {
       const box = el('div', 'ledger-state');
@@ -1417,20 +1694,21 @@
       }
 
       // Price
-      const priceCell = buildPriceDisplay(pricing);
+      const priceCell = byRuns ? runCell(entry.stat,!!allRuns.get(item.id)?.length) : buildPriceDisplay(pricing);
 
       // Ops
       const opsCell = el('div', 'cell-ops');
       const quoteBtn = el(
         'button',
-        'row-btn' + (pricing.hasLocalOverride ? ' has-local' : ''),
-        pricing.hasLocalOverride ? '改价' : '填价'
+        'row-btn' + ((byRuns ? !!entry.stat : pricing.hasLocalOverride) ? ' has-local' : ''),
+        byRuns ? '记一笔' : (pricing.hasLocalOverride ? '改价' : '填价')
       );
       quoteBtn.type = 'button';
-      quoteBtn.setAttribute('aria-label', '为 ' + item.name + ' 填写本机报价');
+      quoteBtn.setAttribute('aria-label', '为 ' + item.name + (byRuns ? ' 记一笔' : ' 填写本机报价'));
       quoteBtn.addEventListener('click', function (ev) {
         ev.stopPropagation();
-        openPriceModal(item.id, quoteBtn);
+        if(byRuns) showBook(item.id);
+        else openPriceModal(item.id, quoteBtn);
       });
 
       const pinBtn = el('button', 'row-btn' + (pinned ? ' is-pinned' : ''), pinned ? '★' : '☆');
@@ -1645,7 +1923,12 @@
     const viewPrice=el('button','tool-btn quote-jump',pricing.effectiveSellD===null?'填价算成本 ↓':'单件 '+fmtD(pricing.effectiveSellD)+' · 核算成本 ↓');
     const calc=buildDrawerPriceSection(item, pricing);
     viewPrice.addEventListener('click',()=>{calc.scrollIntoView({block:'start'});});
-    els.drawerBody.appendChild(viewPrice);
+    const drawerTools = el('div','drawer-local-actions');
+    const runBtn=el('button','tool-btn run-quick',currentClock?.id===item.id?'计时中 · 记账':'计时 / 记一笔');
+    runBtn.type='button';
+    runBtn.addEventListener('click',()=>showBook(item.id));
+    drawerTools.append(viewPrice,runBtn);
+    els.drawerBody.appendChild(drawerTools);
 
     // 2. Steps Flow
     const mainShape = item.runeshapes.length && item.route.includes('维金残片');
@@ -1817,8 +2100,9 @@
       c3.append(v3, el('span', 'metric-sub', item.method === '合成' ? '未扣额外开销' : '未计掉率和空跑'));
     } else {
       c3.appendChild(el('span', 'metric-label', '参考单轮耗时'));
-      const v3 = el('span', 'metric-val num is-muted', item.minutes !== null ? fmtNum(item.minutes, 1) + ' 分钟' : '暂无实测');
-      c3.append(v3, el('span', 'metric-sub', '无数据时不推算'));
+      const sample=state.seasonValid && runSummary(item.id);
+      const v3 = el('span', 'metric-val num is-muted', sample ? shortTime(sample.average) : item.minutes !== null ? fmtNum(item.minutes, 1) + ' 分钟' : '暂无实测');
+      c3.append(v3, el('span', 'metric-sub',sample?'本机 '+sample.rounds+' 轮均值':'无数据时不推算'));
     }
     readout.append(c1, c2, c3);
 
@@ -2188,7 +2472,7 @@
   });
 
   document.addEventListener('keydown', function (ev) {
-    if (runeDialog.open || document.getElementById('batch').open) return;
+    if (runeDialog.open || runDialog.open || document.getElementById('batch').open) return;
     if (ev.key === 'Escape') {
       if (!els.priceModalBackdrop.hidden) {
         ev.preventDefault();

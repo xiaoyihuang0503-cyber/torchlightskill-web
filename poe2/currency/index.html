@@ -16,7 +16,7 @@
     })();
   </script>
   <title>高价值通货图鉴 · 流放之路 2 国服</title>
-  <link rel="stylesheet" href="./style.css?v=f6b4734c23" />
+  <link rel="stylesheet" href="./style.css?v=93a31d2574" />
 </head>
 <body>
   <header class="topbar">
@@ -85,13 +85,18 @@
     <div class="ledger-meta-bar">
       <div class="ledger-summary" id="ledgerSummary">正在读取通货数据…</div>
       <div class="ledger-actions">
-        <span class="sort-note">单价降序 · 缺价不排名</span>
+        <div class="sort-mode" role="group" aria-label="选择排行依据">
+          <button type="button" id="sortPrice" aria-pressed="true">单件价 ↓</button>
+          <button type="button" id="sortRuns" aria-pressed="false">实刷时薪</button>
+        </div>
         <button type="button" class="text-btn rune-switch" id="shapeOpen" hidden>残片反查</button>
         <button type="button" class="text-btn" id="bulkOpen">批量填价</button>
         <button type="button" class="text-btn" id="clearLocalPricesBtn" hidden>清空本机填价</button>
       </div>
     </div>
 
+    <button type="button" id="resumeRun" hidden class="run-resume"></button>
+    <p class="run-explain" id="runsHint" hidden></p>
     <!-- 主账本列表 -->
     <section class="ledger-frame" aria-label="高价值通货列表">
       <div class="ledger-head" aria-hidden="true">
@@ -99,7 +104,7 @@
         <span class="col-item">通货 / 分类</span>
         <span class="col-route">入口与刷法概要</span>
         <span class="col-prep">门票 / 耗时</span>
-        <span class="col-price">单件价 (D)</span>
+        <span class="col-price" id="priceHeading">单件价 (D)</span>
         <span class="col-ops">操作</span>
       </div>
       <div id="ledgerBody" class="ledger-body" role="list"></div>
@@ -180,6 +185,33 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <dialog id="runLog" aria-labelledby="runTitle">
+    <div class="rune-head">
+      <div><small id="runLabel">本机实刷记录</small><h2 id="runTitle">这批刷了多少</h2></div>
+      <button type="button" id="runClose" class="close-btn" aria-label="关闭实刷记录">×</button>
+    </div>
+    <div class="run-aggregate" id="runAggregate"></div>
+    <form id="runForm" novalidate autocomplete="off">
+      <div class="run-inputs">
+        <label class="field"><span>本批轮数，含空跑</span><input name="rounds" type="number" inputmode="numeric" min="1" step="1" max="100000" required></label>
+        <label class="field"><span>总耗时，分钟</span><input name="minutes" type="number" inputmode="decimal" min="0.001" max="1000000" step="any" placeholder="可用下方计时" required></label>
+        <label class="field"><span>总开销，D</span><input name="spent" type="number" inputmode="decimal" min="0" max="1000000000" step="any" placeholder="门票和耗材合计" required></label>
+        <label class="field"><span>已卖收入，D</span><input name="sold" type="number" inputmode="decimal" min="0" max="1000000000" step="any" placeholder="没卖出填 0" required></label>
+      </div>
+      <div class="run-clockline">
+        <button type="button" class="row-btn" id="runTimer">开始计时</button>
+        <span id="runClock" class="num">计时包含找图和买票</span>
+      </div>
+      <label class="run-first"><input type="checkbox" name="first">这批含首通奖励，只留记录，不参与排行</label>
+      <div class="run-live" id="runPreview" role="status"></div>
+      <div class="run-history-note">每批只选一个主目标记账，卖出的副产物可一并计入。不要重复算同一场的收入。数字只存当前浏览器。</div>
+      <div class="run-submit">
+        <span id="runFeedback" role="status"></span>
+        <button type="submit" id="runSave" class="btn-primary">记下这批</button>
+      </div>
+    </form>
+    <section id="runHistory"></section>
+  </dialog>
   <dialog id="shapeLookup" aria-labelledby="shapeTitle">
     <div class="rune-head">
       <div><small>先祖秘藏 · 维金残片</small><h2 id="shapeTitle">对照残片找奖励</h2></div>
@@ -199,7 +231,7 @@
     <div class="rune-results" id="shapeResults"></div>
     <p class="rune-note">只查图鉴已收录的组合。铭文从左到右看，已有的一格也算槽位。引爆前先看游戏里的奖励预览。</p>
   </dialog>
-  <script src="./app.js?v=6276bab545" defer></script>
+  <script src="./app.js?v=8a08b46187" defer></script>
 <dialog id="batch" aria-labelledby="batchTitle">
       <h2 id="batchTitle">批量填价</h2>
       <p>每行输入物品全名、空格和单价，单位是神圣石 D。也可以从表格复制两列。只更新列出的物品，保留已有成本。</p>
