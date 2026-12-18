@@ -45,7 +45,13 @@
 .council-visual { background:radial-gradient(ellipse at 50% 100%,#6a553840,transparent 70%),#111; }
 .council-visual img { display:block; width:100%; height:100%; object-fit:contain; }
 .council-visual:after { display:none; }
-.council-card .badge { color:#e6d1a7; background:#d8b46f0c; border-color:#d8b46f32; }
+.council-card .badge, .poe2-card .badge { color:#e6d1a7; background:#d8b46f0c; border-color:#d8b46f32; }
+.poe2-visual { display:grid; place-items:center; background:radial-gradient(ellipse at center,#61452770,transparent 72%),#10100f; }
+.poe2-visual::after { display:none; }
+.poe2-visual img { width:min(78%,172px); height:100%; max-height:172px; object-fit:contain; filter:drop-shadow(0 6px 14px #000a); }
+@media(max-width:700px) {
+  .poe2-visual img { width:110px; height:110px; }
+}
 .home-author-section { margin-top:10px; }
 .home-author-card { padding:8px 18px; }
 .home-author-heading { margin-bottom:6px; }
