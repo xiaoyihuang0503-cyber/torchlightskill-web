@@ -159,7 +159,7 @@
   'use strict';
 
   const EXPECTED_SEASON = '瓦尔克拉斯征服者';
-  const DATA_URL = './data.json?v=f4d00900f3';
+  const DATA_URL = './data.json?v=21158a7368';
   const PULSE_URL = '../market/pulse.json';
   const THEME_KEY = 'poe.theme';
   const PIN_PREFIX = 'poe2.currency.pins.v1:';
@@ -1173,6 +1173,11 @@
       searchParts.push(m.name, m.how);
     });
     const runeshapes=normalizedShapes(raw.runeshapes);
+    const group=raw.trial;
+    const trial=group && group.ticket==='inscribed-ultimatum' && group.rooms===10 && group.maxSegments===3 &&
+      Array.isArray(group.rewards) && group.rewards.length===3 &&
+      ['victorious-fate','cowardly-fate','deadly-fate'].every(k=>group.rewards.includes(k)) &&
+      (id===group.ticket || group.rewards.includes(id)) ? group : null;
     const catalyst=raw.catalyst && ['珠宝','戒指或项链'].includes(raw.catalyst.target) &&
       typeof raw.catalyst.alternate==='string' && SAFE_ID_RE.test(raw.catalyst.alternate)
         ? {target:raw.catalyst.target,alternate:raw.catalyst.alternate} : null;
@@ -1190,6 +1195,7 @@
       intro: cleanStr(raw.intro) || '',
       steps: steps,
       runeshapes: runeshapes,
+      trial,
       catalyst: catalyst,
       materials: materials,
       risk: cleanStr(raw.risk) || '',
@@ -1945,7 +1951,7 @@
     const drafts = new Map();
     const scrollTop = els.drawerBody.scrollTop;
     if (preserveDraft) {
-      els.drawerBody.querySelectorAll('input[name]').forEach(input => {
+      els.drawerBody.querySelectorAll('input[name], select[name]').forEach(input => {
         drafts.set(input.name, {value: input.value, focused: document.activeElement === input});
       });
     }
@@ -1988,6 +1994,13 @@
     runBtn.type='button';
     runBtn.addEventListener('click',()=>showBook(item.id));
     drawerTools.append(viewPrice,runBtn);
+    const trial=buildTrial(item);
+    if(trial){
+      const jump=el('button','tool-btn trial-jump','算续关 ↓');
+      jump.type='button';
+      jump.addEventListener('click',()=>trial.scrollIntoView({block:'start'}));
+      drawerTools.append(jump);
+    }
     const uses=buildUses(item,from);
     if(uses){
       const jump=el('button','tool-btn uses-jump','查用途 '+uses.dataset.total+' ↓');
@@ -2005,6 +2018,7 @@
 
     // 3. Clickable Materials / Tickets
     els.drawerBody.appendChild(buildDrawerMaterialsSection(item));
+    if (trial) els.drawerBody.appendChild(trial);
     if (uses) els.drawerBody.appendChild(uses);
 
     // 4. Risk & Repeat
@@ -2028,7 +2042,7 @@
     }
     els.drawerBody.appendChild(calc);
     if (preserveDraft) {
-      calc.querySelectorAll('input[name]').forEach(input => {
+      els.drawerBody.querySelectorAll('input[name], select[name]').forEach(input => {
         const draft = drafts.get(input.name);
         if (!draft) return;
         input.value = draft.value;
@@ -2036,6 +2050,7 @@
       });
       const first = calc.querySelector('.cost-parts input');
       if (first && state.seasonValid) first.dispatchEvent(new Event('input'));
+      if(trial)trial.dispatchEvent(new Event('input'));
       els.drawerBody.scrollTop = scrollTop;
     }
   }
@@ -2114,6 +2129,117 @@
       showToast('已填入'+route+'的成本，保存后生效');
     });
     return {node,update};
+  }
+
+  // This is an all-clear comparison, separate from the user's actual run ledger.
+  // All rewards share the same ticket and their prices stay local to the current form.
+  function buildTrial(item) {
+    const t=item.trial;
+    if(!t || !state.seasonValid || !state.itemById.has(t.ticket))return null;
+    const rewards=t.rewards.map(id=>state.itemById.get(id));
+    if(rewards.some(row=>!row))return null;
+    const section=el('section','drawer-section trial-panel');
+    const header=el('div','sec-head');
+    header.append(el('h3','','打完十关，要不要续？'),el('small','','同一张十关战书'));
+    const lead=el('p','trial-lead','先看票面写的是哪种命运。每续完十关再拿一种，三段全通集齐三种，票钱只扣一次。');
+    const inputs=el('div','trial-ticket');
+    const first=el('select','');
+    first.name='trial-first';
+    first.setAttribute('aria-label','首段命运');
+    const names=el('label','field');
+    names.append(el('span','','首段命运'),first);
+    const select=el('option','','按票面选');select.value='';first.append(select);
+    for(const r of rewards){
+      const option=el('option','',r.name);option.value=r.id;
+      first.append(option);
+      if(r.id===item.id)first.value=r.id;
+    }
+    function numberField(name,label,money,fallback,holder) {
+      const lab=el('label','field');
+      const input=document.createElement('input');
+      input.type='number';input.inputMode='decimal';input.step='any';
+      input.name='trial-'+name;input.min=money?'0':'0.01';input.max=money?'1000000000':'1000000';
+      input.setAttribute('aria-label',label);
+      if(money)input.dataset.money='1';
+      input.placeholder=fallback===null?holder:String(fallback);
+      lab.append(el('span','',label),input);
+      return {lab,input,value(){
+        const x=input.value===''?fallback:input.valueAsNumber;
+        input.setAttribute('aria-invalid',String(!input.validity.valid));
+        return input.validity.valid && isValidAmount(x) && (money || x>0) ? x : null;
+      }};
+    }
+    const ticket=numberField('ticket','十关票实付 · D',true,null,'整张价');
+    inputs.append(names,ticket.lab);
+    const prices=el('div','trial-prices');
+    const quotes=rewards.map((r,i)=>{
+      const val=resolvePricing(r,Date.now(),true).effectiveSellD;
+      const q=numberField('price-'+i,r.name+'卖价 D',true,val,'缺单价');
+      const label=q.lab.firstChild;label.textContent=r.name.replace(/的命运$/,'');
+      const icon=el('i','trial-icon');
+      renderIconInto(icon,r);
+      label.prepend(icon);
+      prices.append(q.lab);
+      return q;
+    });
+    const priceLabel=el('div','parts-title trial-price-title');
+    const convert=el('button','row-btn','换算崇高石');
+    convert.type='button';convert.addEventListener('click',()=>openConverter('trial',item.id));
+    priceLabel.append(el('strong','','每片能卖多少 D'),convert);
+    const time=el('div','trial-ticket');
+    const a=numberField('minutes','首十关用时 · 分',false,null,'含买票和进场');
+    const b=numberField('extra','再打二十关 · 分',false,null,'只填追加时间');
+    time.append(a.lab,b.lab);
+    const results=el('div','trial-results');
+    results.setAttribute('aria-live','polite');
+    const choice=el('div','trial-conclusion');
+    const note=el('div','workbench-note','按通关并卖出碎片试算。单片有估价会以灰字带入，卖不掉可填 0。未计其他掉落、额外押注或失败。试算不写入时薪榜，实刷按整张票记一笔。');
+    section.append(header,lead,inputs,priceLabel,prices,time,results,choice,note);
+    function scenario(title,net,minutes) {
+      const box=el('div','trial-case');
+      const label=el('span','',title+' · 扣票后');
+      const value=el('strong','num',net===null?'待补价':signedD(net));
+      if(net!==null && net<0)value.classList.add('run-loss');
+      const rate=el('span','num',net===null?'—':minutes===null?'填时间可折算':signedD(net*60/minutes)+'/时');
+      box.append(label,value,rate);
+      results.append(box);
+    }
+    function compute(){
+      const idx=t.rewards.indexOf(first.value);
+      const cost=ticket.value(), values=quotes.map(q=>q.value());
+      const t10=a.value(), plus=b.value();
+      const t30=t10!==null && plus!==null?t10+plus:null;
+      const firstValue=idx>=0?values[idx]:null;
+      const solo=cost!==null && firstValue!==null?Number((firstValue-cost).toFixed(10)):null;
+      const all=cost!==null && !values.includes(null)?
+        Number((values.reduce((n,e)=>n+e,0)-cost).toFixed(10)):null;
+      quotes.forEach((q,k)=>q.lab.classList.toggle('is-first',idx===k));
+      clearNode(results);
+      scenario('十关收手',solo,t10);
+      scenario('三十关全通',all,t30);
+      let tip;
+      if(section.querySelector('[aria-invalid="true"]'))tip='金额不能小于 0，用时必须大于 0。请核对标出的输入。';
+      else if(idx<0)tip='按票面选择首段命运，才能比较十关和三十关。';
+      else if(cost===null)tip='先填十关战书买价。自刷的票只算现金支出可填 0。';
+      else if(all===null)tip='还缺'+rewards.filter((r,k)=>values[k]===null).map(r=>'「'+r.name+'」').join('、')+'的卖价。';
+      else if(all<0)tip='即使拿齐三片，卖出还差 '+fmtD(-all)+' 才够票钱。';
+      else if(all===0)tip='三片合计刚够票钱，还要考虑打完三十关的时间。';
+      else if(solo<=0)tip='只卖首片没有正收益。连过三十关后，三片合计扣票可余 '+fmtD(all)+'。';
+      else if(all===solo)tip='另两片按 0 计算，续关不会增加这笔收入。';
+      else if(t10===null)tip='输入首十关用时，就能算出再打二十关最多值得花多久。';
+      else {
+        const limit=t10*(all-solo)/solo;
+        const comparison=plus===null?'':Math.abs(plus-limit)<1e-9?'按所填用时，两种时薪相同。':
+          plus<limit?'按所填用时，三十关全通时薪更高。':'按所填用时，十关收手时薪更高。';
+        const display=limit<1/600?'不到 0.1 秒':limit<1?'约 '+shortTime(limit):'约 '+fmtNum(limit,2)+' 分钟';
+        tip=comparison+'两种时薪持平时，后两段合计用时'+display+'。';
+      }
+      choice.textContent=tip;
+    }
+    section.addEventListener('input',compute);
+    first.addEventListener('change',compute);
+    compute();
+    return section;
   }
 
   function buildCostParts(item, pricing, costField) {
@@ -2886,7 +3012,7 @@
     const dest=fx.options[Number(fx.field.value)];
     if(!dest)return null;
     let root=null;
-    if(fx.mode==='item' && state.openItemId===fx.item && !els.drawerBackdrop.hidden)root=els.drawerBody;
+    if((fx.mode==='item' || fx.mode==='trial') && state.openItemId===fx.item && !els.drawerBackdrop.hidden)root=els.drawerBody;
     if(fx.mode==='modal' && state.modalItemId===fx.item && !els.priceModalBackdrop.hidden)root=els.priceModalBackdrop;
     if(fx.mode==='run' && runDialog.open && runItem===fx.item)root=runForm;
     return root?.querySelector('input[name="'+dest.key+'"]')||null;
@@ -2923,6 +3049,12 @@
     fx.options=mode==='run'
       ? [{key:'spent',label:'本批总开销'},{key:'sold',label:'本批已卖收入'}]
       : [{key:'sellD',label:'单件卖价'},{key:'costD',label:'单轮成本'}];
+    if(mode==='trial'){
+      fx.options=Array.from(els.drawerBody.querySelectorAll('.trial-panel input[data-money]'),n=>({
+        key:n.name,label:n.getAttribute('aria-label')
+      })).filter(o=>/^trial-(?:ticket|price-[0-2])$/.test(o.key));
+      if(!fx.options.length)return;
+    }
     if(mode==='item'){
       els.drawerBody.querySelectorAll('.cost-parts input').forEach(input=>{
         if(/^(?:buy-\d+|alt-key|alt-maps)$/.test(input.name))fx.options.push({key:input.name,label:input.getAttribute('aria-label')||'材料单价'});

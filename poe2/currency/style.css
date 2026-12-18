@@ -1266,6 +1266,44 @@ a:hover {
 .alt-info { font-size:13px; color:var(--ink-2); line-height:1.5; overflow-wrap:anywhere; }
 .alt-ticket .parts-total, .cost-parts .parts-total { overflow-wrap:anywhere; }
 
+.drawer-local-actions .trial-jump { color:var(--gold-hi);border-color:var(--gold-line); }
+.trial-panel { padding:16px 0;scroll-margin-top:16px;min-width:0; }
+.trial-panel .sec-head { flex-wrap:wrap; }
+.trial-panel .sec-head h3 { font-size:17px;line-height:1.4; }
+.trial-lead { margin:0;color:var(--ink-2);font-size:13px;line-height:1.7; }
+.trial-ticket, .trial-prices, .trial-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.trial-prices {grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:4px;}
+.trial-panel .field {min-width:0;}
+.trial-panel .field span {font-size:12px;color:var(--ink-2);}
+.trial-panel .field input,.trial-panel .field select {
+  width:100%; min-width:0; background:var(--surface-input); font:inherit; color:var(--ink);
+  font-size:14px; font-variant-numeric:tabular-nums; height:38px; padding:4px 8px;
+  border-radius:var(--radius-sm); border:1px solid var(--line-strong);
+}
+.trial-panel .field select:focus,.trial-panel .field input:focus {border-color:var(--gold);}
+.trial-panel .field input::placeholder {font-size:12px;color:var(--ink-3);opacity:1;}
+.trial-panel .field input[aria-invalid="true"]{border-color:var(--danger);}
+.trial-price-title {border-top:1px solid var(--line-subtle);padding-top:11px;margin-top:5px;}
+.trial-prices .field span {display:flex;align-items:center;gap:5px;color:var(--ink);font-size:13px;font-weight:700;}
+.trial-prices .field.is-first span {color:var(--gold-hi);}
+.trial-prices .field.is-first input {border-color:var(--gold);}
+.trial-icon {width:30px;height:30px;display:inline-grid;place-items:center;background:#101014;border:1px solid var(--line);border-radius:3px;}
+.trial-icon img {max-width:100%;max-height:28px;}
+.trial-results { margin-top:4px;border-block:1px solid var(--line);padding:12px 0; }
+.trial-case {display:grid;gap:3px;overflow-wrap:anywhere;line-height:1.4;}
+.trial-case span {font-size:12px;color:var(--ink-2);}
+.trial-case strong {font-size:clamp(17px,4.8vw,22px);color:var(--gold-hi);font-weight:800;}
+.trial-case strong.run-loss {color:var(--danger);}
+.trial-case span.num {font-size:13px;color:var(--ink);}
+.trial-conclusion {font-size:14px;color:var(--ink);line-height:1.65;overflow-wrap:anywhere;}
+@media (max-width: 540px){
+  .trial-ticket,.trial-prices,.trial-results {gap:7px;}
+  .trial-panel .field input,.trial-panel .field select {font-size:16px;padding-inline:6px;}
+  .trial-icon {width:25px;height:25px;}
+  .trial-icon img {max-height:23px;}
+  .trial-panel .field span {font-size:11.5px;}
+}
+
 /* 本机实刷记录 */
 .sort-mode {display:inline-flex;gap:2px;border:1px solid var(--line);padding:2px;border-radius:6px;background:var(--surface-input)}
 .sort-mode button {padding:5px 9px;background:transparent;border:0;color:var(--ink-2);font-size:12px;line-height:1.25;border-radius:4px;font-weight:700}
