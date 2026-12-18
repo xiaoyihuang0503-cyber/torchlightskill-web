@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="流放之路 2 国服血脉辅助宝石图鉴。按参考价找宝石，查看所需门票、道具来源、入场流程和首领走位。">
+  <meta name="description" content="流放之路 2 国服血脉辅助宝石图鉴。按历史标价找宝石，查看所需门票、道具来源、入场流程和首领走位。">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/json" href="./cards/v1/index.json" title="PoE2 卡片索引">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('poe.theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script><title>血脉辅助宝石刷法 · 流放之路 2 国服</title>
   <style>
@@ -1139,7 +1139,7 @@
         padding: 12px 13px 22px;
       }
     }
-  
+
 .gem-icon-crop{background-image:url('./gems.png');background-repeat:no-repeat;background-size:915px 1077px}
 html:not(.ready) .filter-bar,html:not(.ready) #catalogGrid,html:not(.ready) #pinnedSection,html:not(.ready) #sheetBackdrop,.ready #reader{display:none!important}
 #reader .hint{color:var(--text-2);margin:0 0 13px;font-size:14px}
@@ -1307,16 +1307,24 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
   #effPanel input,#effPanel select{font-size:16px}
   #effPanel #effSort{font-size:13px}
 }
-</style>
+
+    .guide-entry{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+      font-size:14px;color:var(--text-2);margin:0 0 14px}
+    .guide-entry a{background:var(--gold-bg);color:var(--gold);border:1px solid var(--border);
+      border-radius:9px;padding:9px 14px;font-weight:600}
+    .guide-entry a:hover{border-color:var(--accent)}
+    .gem-history{color:var(--text-2);font-size:12px;padding:8px 16px 0}
+    </style>
+<script defer data-catalog="瓦尔克拉斯征服者" src="/poe2/market/edition.js"></script>
 </head>
 <body>
-  <header class="topbar"><div class="brandline"><a class="brand" href="https://torchlightskill.com/"><span class="mark">✦</span><span>刷宝游戏<span>工具箱</span><small>LOOT GAME TOOLS</small></span></a><div class="brandlinks"><a href="https://torchlightskill.com/" class="home">返回主站</a><button id="themeToggle" type="button" aria-label="切换主题"></button></div></div>
+  <header class="topbar"><div class="brandline"><a class="brand" href="/"><span class="mark">✦</span><span>刷宝游戏<span>工具箱</span><small>LOOT GAME TOOLS</small></span></a><div class="brandlinks"><a href="/" class="home">返回主站</a><button id="themeToggle" type="button" aria-label="切换主题"></button></div></div>
     <div class="topbar-inner">
       <div class="title-group">
         <div class="title-row">
           <h1 class="site-title">血脉辅助宝石刷法</h1>
         </div>
-        <div class="meta-sub">12 月 17 日国服参考价 · 非实时 · D 神圣石 / E 崇高石</div>
+        <div class="meta-sub">2026-12-17 历史参考 · D 神圣石 / E 崇高石各自降序</div>
       </div>
 
       <nav class="filter-bar" aria-label="宝石筛选">
@@ -1328,8 +1336,12 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
     </div>
   </header>
 
-  <main class="main-wrap"><div class="eff-switch" role="group" aria-label="浏览方式">
-  <button type="button" aria-pressed="true" id="effClose">宝石价格</button>
+  <main class="main-wrap">
+    <div class="guide-entry">
+      <span data-edition-label>瓦尔克拉斯征服者 · 宝石刷法</span>
+      <a href="/poe2/market/">本赛季刷法攻略</a>
+    </div><div class="eff-switch" role="group" aria-label="浏览方式">
+  <button type="button" aria-pressed="true" id="effClose">宝石历史标价</button>
   <button type="button" aria-pressed="false" id="effOpen">刷图效率</button>
 </div>
 <section id="effPanel" hidden aria-label="刷图效率">
@@ -1337,7 +1349,7 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
     <h2>每小时能刷多少？</h2>
     <select id="effSort" aria-label="效率排序">
       <option value="time">历史平均耗时 ↑</option>
-      <option value="value">宝石毛值 / 小时 ↓</option>
+
       <option value="net">我的净时薪 ↓</option>
     </select>
   </div>
@@ -1388,7 +1400,7 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
 
   <!-- Detail Sheet Modal -->
   <div id="sheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetGemName">
-    <div class="sheet" id="sheetDialog">
+    <div class="sheet" id="sheetDialog"><div class="gem-history">宝石标价仅供历史参考 · 2026-12-17</div>
       <div class="sheet-header" id="sheetHeader"></div>
       <div class="sheet-action-bar" id="sheetActionBar" hidden></div>
       <div class="sheet-body" id="sheetBody"></div>
@@ -1401,14 +1413,16 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
     (function () {
       "use strict";
 
-      const DATA = {"title":"血脉辅助宝石刷法","priceDate":"2026-12-17","sortRateE":340.0,"priceNote":"2026 年 12 月 17 日国服参考价，非实时。排序按 1 神圣石（D）= 340 崇高石（E）。门票不含过路和建图成本。","gems":[{"name":"阿兹里的圣礼","id":5,"price":"73D","sortE":24820.0,"icon":{"x":328,"y":136,"size":51},"routeId":"atziri","status":"定向","source":"红女王阿兹里","zone":"神庙主宝库"},{"name":"炽天使之心","id":17,"price":"32D","sortE":10880.0,"icon":{"x":328,"y":388,"size":51},"routeId":"divinity","status":"定向","source":"神圣仲裁官","zone":"起源之塔"},{"name":"希拉斯的饥渴","id":45,"price":"24.7D","sortE":8398.0,"icon":{"x":625,"y":955,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"她的宣言","id":15,"price":"17D","sortE":5780.0,"icon":{"x":625,"y":325,"size":51},"routeId":"divinity","status":"定向","source":"神圣仲裁官","zone":"起源之塔"},{"name":"沃拉娜的围城","id":29,"price":"12D","sortE":4080.0,"icon":{"x":328,"y":640,"size":51},"routeId":"medved","status":"定向","source":"梅德维德","zone":"蔓生丛林"},{"name":"塞维拉的虔诚","id":42,"price":"4.08D","sortE":1387.2,"icon":{"x":625,"y":892,"size":51},"routeId":"sevira","status":"定向","source":"塞维拉","zone":"血兽圣所"},{"name":"乌崔德仪式","id":18,"price":"3.47D","sortE":1179.8,"icon":{"x":625,"y":388,"size":51},"routeId":"uhtred","status":"定向","source":"乌崔德","zone":"静谧神庙"},{"name":"梅德维德的砍伐","id":28,"price":"2.65D","sortE":901.0,"icon":{"x":31,"y":640,"size":51},"routeId":"vorana","status":"定向","source":"沃拉娜","zone":"恸哭悬崖"},{"name":"裂隙领主的分歧","id":23,"price":"2D","sortE":680.0,"icon":{"x":328,"y":514,"size":51},"routeId":"breach-duo","status":"定向","source":"裂隙据点双王","zone":"裂隙据点"},{"name":"仲裁官的点燃","id":1,"price":"1.01D","sortE":343.4,"icon":{"x":31,"y":73,"size":51},"routeId":"ash","status":"定向","source":"灰烬仲裁官","zone":"燃石巨塔"},{"name":"裂隙领主的融合体","id":24,"price":"1D","sortE":340.0,"icon":{"x":625,"y":514,"size":51},"routeId":"breach-duo","status":"定向","source":"裂隙据点双王","zone":"裂隙据点"},{"name":"欧罗什的信念","id":35,"price":"1D","sortE":340.0,"icon":{"x":328,"y":766,"size":51},"routeId":"aberration","status":"定向","source":"畸变者","zone":"维金陨坑"},{"name":"艾许的骁勇","id":22,"price":"0.94D","sortE":319.6,"icon":{"x":31,"y":514,"size":51},"routeId":"breach-duo","status":"定向","source":"裂隙据点双王","zone":"裂隙据点"},{"name":"托沃的雪崩","id":33,"price":"0.74D","sortE":251.6,"icon":{"x":625,"y":703,"size":51},"routeId":"breach-duo","status":"定向","source":"裂隙据点双王","zone":"裂隙据点"},{"name":"唐玛祖的香炉","id":21,"price":"0.73D","sortE":248.2,"icon":{"x":625,"y":451,"size":51},"routeId":"raven","status":"定向","source":"黑鸦欺诈者","zone":"萎败细柳"},{"name":"巨狼克星","id":43,"price":"0.67D","sortE":227.8,"icon":{"x":31,"y":955,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"梅吉诺德的傲慢","id":36,"price":"0.66D","sortE":224.4,"icon":{"x":625,"y":766,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"阿兹里的焦躁","id":6,"price":"0.64D","sortE":217.6,"icon":{"x":625,"y":136,"size":51},"routeId":"atziri","status":"定向","source":"红女王阿兹里","zone":"神庙主宝库"},{"name":"莫丽根的洞察","id":32,"price":"0.64D","sortE":217.6,"icon":{"x":328,"y":703,"size":51},"routeId":"bodach","status":"定向","source":"伯达克","zone":"赛尔塔斯"},{"name":"泽佛伊的恶名","id":7,"price":"0.6D","sortE":204.0,"icon":{"x":31,"y":199,"size":51},"routeId":"atziri","status":"定向","source":"红女王阿兹里","zone":"神庙主宝库"},{"name":"兰拉之飓风","id":39,"price":"0.54D","sortE":183.6,"icon":{"x":625,"y":829,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"斯泰恩的凶残","id":31,"price":"50E","sortE":50.0,"icon":{"x":31,"y":703,"size":51},"routeId":"styrn","status":"定向","source":"斯泰恩","zone":"堕落骑士之墓"},{"name":"扎洛卡的反叛","id":8,"price":"38E","sortE":38.0,"icon":{"x":328,"y":199,"size":51},"routeId":"zarokh","status":"定向","source":"扎洛卡","zone":"丝克玛试炼"},{"name":"欧罗什的傲慢","id":34,"price":"37E","sortE":37.0,"icon":{"x":31,"y":766,"size":51},"routeId":"aberration","status":"定向","source":"畸变者","zone":"维金陨坑"},{"name":"塞维拉的恶意","id":40,"price":"30.1E","sortE":30.1,"icon":{"x":31,"y":892,"size":51},"routeId":"sevira","status":"定向","source":"塞维拉","zone":"血兽圣所"},{"name":"黑舌训示","id":41,"price":"24.3E","sortE":24.3,"icon":{"x":328,"y":892,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"乌崔德的星图","id":27,"price":"23E","sortE":23.0,"icon":{"x":625,"y":577,"size":51},"routeId":"uhtred","status":"定向","source":"乌崔德","zone":"静谧神庙"},{"name":"索瑞的怨怒","id":44,"price":"22.1E","sortE":22.1,"icon":{"x":328,"y":955,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"原型十七","id":16,"price":"16E","sortE":16.0,"icon":{"x":31,"y":388,"size":51},"routeId":"divinity","status":"定向","source":"神圣仲裁官","zone":"起源之塔"},{"name":"仲裁官之握","id":20,"price":"13.7E","sortE":13.7,"icon":{"x":328,"y":451,"size":51},"routeId":"divinity","status":"定向","source":"神圣仲裁官","zone":"起源之塔"},{"name":"奥辛之誓","id":9,"price":"12E","sortE":12.0,"icon":{"x":625,"y":199,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"莫甘娜的暴风","id":12,"price":"12E","sortE":12.0,"icon":{"x":625,"y":262,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"斯泰恩的山岳","id":30,"price":"11.5E","sortE":11.5,"icon":{"x":625,"y":640,"size":51},"routeId":"styrn","status":"定向","source":"斯泰恩","zone":"堕落骑士之墓"},{"name":"努葛玛呼之火","id":37,"price":"10.2E","sortE":10.2,"icon":{"x":31,"y":829,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"欺诈者碎片","id":19,"price":"8E","sortE":8.0,"icon":{"x":31,"y":451,"size":51},"routeId":"raven","status":"定向","source":"黑鸦欺诈者","zone":"萎败细柳"},{"name":"阿拉卡力的欲望","id":2,"price":"7E","sortE":7.0,"icon":{"x":328,"y":73,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"翠绿之引","id":10,"price":"3.64E","sortE":3.64,"icon":{"x":31,"y":262,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"夏巴夸亚的撕裂","id":3,"price":"3E","sortE":3.0,"icon":{"x":625,"y":73,"size":51},"routeId":"sealed-vault","status":"定向","source":"封印宝库双王","zone":"封印宝库"},{"name":"伊奥尼尔的雷霆","id":13,"price":"3E","sortE":3.0,"icon":{"x":31,"y":325,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"瓜铁雷兹的消融","id":4,"price":"1E","sortE":1.0,"icon":{"x":31,"y":136,"size":51},"routeId":"vault-of-awe","status":"定向","source":"敬畏宝库","zone":"神庙宝石房"},{"name":"西雷尔的教化","id":11,"price":"1E","sortE":1.0,"icon":{"x":328,"y":262,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"赫尔布林的隐瞒","id":14,"price":"1E","sortE":1.0,"icon":{"x":328,"y":325,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"弗伦的余波","id":25,"price":"1E","sortE":1.0,"icon":{"x":31,"y":577,"size":51},"routeId":"vruun","status":"定向","source":"弗伦","zone":"不稳定裂隙"},{"name":"弗伦的必然","id":26,"price":"1E","sortE":1.0,"icon":{"x":328,"y":577,"size":51},"routeId":"vruun","status":"定向","source":"弗伦","zone":"不稳定裂隙"},{"name":"西里之引","id":38,"price":null,"sortE":null,"icon":{"x":328,"y":829,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"罪孽的悲叹","id":46,"price":null,"sortE":null,"icon":{"x":31,"y":1018,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"无罪的野心","id":47,"price":null,"sortE":null,"icon":{"x":328,"y":1018,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null}],"routes":{"aberration":{"target":"畸变者","zone":"维金陨坑","tickets":[{"name":"破损三耀之火","qty":1,"reference":"4E","breakdown":null}],"entry":"首次按任务依次击败梅德维德、沃拉娜、乌崔德。用「欧罗什的日志」找到无名之岛，跟丹宁炸开陵墓，击败欧罗什。复刷从第 2 步开始。","access":[{"label":"首次任务","detail":"按任务顺序打完前三位先祖秘藏首领，再用欧罗什的日志去无名之岛。"},{"label":"复刷","detail":"已有重铸三耀之火就直接用。只有破损三耀之火时先修复，别把两种都买一遍。"}]},"divinity":{"target":"神圣仲裁官","zone":"起源之塔","tickets":[{"name":"起源核心","qty":1,"reference":"2.4D","breakdown":null}],"entry":"已打完「先驱者的遗产」就从第 2 步开始。首通先在燃石巨塔打败灰烬仲裁官，调查第四敕令，跟任务乘电梯、找多里亚尼，再进起源之塔。","access":[{"label":"首次任务","detail":"去要塞内的两座殿堂，打完首领点远古奇物，取任务火花和摇篮。"},{"label":"复刷自取","detail":"往要塞外开图，沿橙色光柱找新的长老殿堂、主母殿堂。用 T15 或更高引路石挑战。火花和摇篮各 1 个，回塔内先驱反应堆合成。"},{"label":"复刷买票","detail":"通货兑换搜「起源核心」，买 1 颗直接上塔顶开战。已有非任务材料也可只补缺的那件。"}]},"bodach":{"target":"伯达克","zone":"赛尔塔斯","tickets":[{"name":"暗影呼唤","qty":5,"reference":"170E","breakdown":"30E × 3 + 40E × 2"}],"entry":"按艾欧菲的指引完成驱灵祭坛，向国王敬献贡品。拿到谒王之约后回赛尔塔斯，在异界图鉴揭示虚无之症，击败迷雾之王。","access":[{"label":"首次任务","detail":"按任务收集 5 件不同的雕像部件，在赛尔塔斯组装。"},{"label":"复刷","detail":"备齐 5 份暗影呼唤。已经拿齐就直接去赛尔塔斯。"}]},"ash":{"target":"灰烬仲裁官","zone":"燃石巨塔","tickets":[{"name":"远古危机碎片","qty":1,"reference":"678E","breakdown":null},{"name":"褪色危机碎片","qty":1,"reference":"2.3D","breakdown":null},{"name":"风蚀危机碎片","qty":1,"reference":"310E","breakdown":null}],"entry":"第一次跟「先驱者的遗产」通过西方通道和东方通道。西方谜题大厅击败吉恩诺伯爵拿远古危机碎片，东方谜题大厅击败多里亚尼拿风蚀危机碎片。复刷改备远古、褪色、风蚀各 1 片，可买也可自刷。","access":[{"label":"首次任务","detail":"西方谜题大厅取远古碎片，东方谜题大厅取风蚀碎片，回燃石巨塔交任务。"},{"label":"复刷","detail":"远古、褪色、风蚀危机碎片各 1 片。分别刷钢铁、古铜、磐石城塞，或只买差的碎片。"}]},"atziri":{"target":"红女王阿兹里","zone":"神庙主宝库","tickets":[],"entry":"在异界起点东北找利拉瓦尔城，进图激活瓦尔灯塔、清掉守卫。也可用神庙石板给别的图加灯塔。攒齐 6 颗充能水晶，进瓦尔遗迹启动神庙控制台。","access":[{"label":"进庙前","detail":"先修路，让入口能同时通到皇家谒见厅和阿兹里的殿堂。"},{"label":"再刷一轮","detail":"重看神庙布局。缺谒见厅先重建，进庙后先去谒见厅解锁，再找女王。"}]},"raven":{"target":"黑鸦欺诈者","zone":"萎败细柳","tickets":[{"name":"渡鸦倒影","qty":1,"reference":null,"breakdown":null}],"entry":"已完成「奇异的倒影」可买 1 份渡鸦倒影，直接看第 3 步。首通去萎败细柳找长老马多克斯，按任务击败 5 个惊悸迷雾地图首领，用疯魔之瓶给任务项链涂油。","access":[{"label":"首次任务","detail":"跟「奇异的倒影」打任务梦魇拟像，结束后点镜子取任务版渡鸦倒影。"},{"label":"复刷","detail":"用 1 份非任务版渡鸦倒影开镜。可自行完成拟像获取，也能直接买倒影。"}]},"medved":{"target":"梅德维德","zone":"蔓生丛林","tickets":[{"name":"先祖秘藏日志","qty":1,"reference":"0.15D","breakdown":null},{"name":"梅德维德之传说","qty":1,"reference":"24E","breakdown":null}],"entry":"首次到君锋镇废墟找丹宁和马克鲁，用「马克鲁的日志」揭示群岛，先救桂温妮。复刷从下一步开始。","access":[{"label":"首次任务","detail":"用马克鲁的日志，先救桂温妮。刷沃拉娜的围城要打梅德维德。"},{"label":"复刷","detail":"开海域前先读传闻。已有梅德维德就用普通日志。想定向开图，可先激活梅德维德之传说再用日志。"}]},"vorana":{"target":"沃拉娜","zone":"恸哭悬崖","tickets":[{"name":"先祖秘藏日志","qty":1,"reference":"0.15D","breakdown":null},{"name":"沃拉娜之传说","qty":1,"reference":"49E","breakdown":null}],"entry":"首次打完梅德维德，回君锋镇废墟找桂温妮，拿「沃拉娜的日志」。与图金交谈后用这本日志揭示群岛。","access":[{"label":"首次任务","detail":"打完梅德维德找桂温妮拿沃拉娜的日志。刷梅德维德的砍伐要打沃拉娜。"},{"label":"复刷","detail":"开海域前先读传闻。已有沃拉娜就用普通日志。想定向开图，可先激活沃拉娜之传说再用日志。"}]},"uhtred":{"target":"乌崔德","zone":"静谧神庙","tickets":[{"name":"先祖秘藏日志","qty":1,"reference":"0.15D","breakdown":null},{"name":"乌崔德之传说","qty":1,"reference":"0.5D","breakdown":null}],"entry":"首次依次打完梅德维德、沃拉娜，回君锋镇废墟找罗格和图金，拿「乌崔德的日志」揭示群岛。","access":[{"label":"首次任务","detail":"依次打完梅德维德、沃拉娜，找罗格和图金拿乌崔德的日志。"},{"label":"复刷","detail":"开海域前先读传闻。已有乌崔德就用普通日志。想定向开图，可先激活乌崔德之传说再用日志。"}]},"breach-duo":{"target":"裂隙据点双王","zone":"裂隙据点","tickets":[{"name":"裂隙石","qty":1,"reference":null,"breakdown":null}],"entry":"首通按艾利丝任务稳定 5 次裂隙，回守护者修道院领任务裂隙石。复刷可换成品，或用 300 片合成赠礼再培育。","access":[{"label":"首次任务","detail":"先跟艾利丝完成裂隙任务，使用任务版裂隙石。"},{"label":"复刷","detail":"用新裂隙石揭示一片新区域，沿路打到中央的裂隙据点。基础 1 颗，加词缀的天赋可能增加耗量。"}]},"styrn":{"target":"斯泰恩","zone":"堕落骑士之墓","tickets":[],"entry":"异界图鉴里打开先祖秘藏天赋，沿线点到「直面过往」，让先祖秘藏有机会出现堕落骑士之墓。","access":[{"label":"先解锁","detail":"检查先祖秘藏天赋「直面过往」，再去普通地图找先祖秘藏。"},{"label":"重复寻找","detail":"看地下入口是否为堕落骑士之墓。没遇到就换图，买日志开海找不到这座墓。"}]},"vruun":{"target":"弗伦","zone":"不稳定裂隙","tickets":[],"entry":"找带裂隙的普通地图，或加裂隙石板。异界天赋「狂乱侵袭」提高遇见弗伦的机会，「锁链研究」提高他掉血脉辅助的机会。","access":[{"label":"去哪里","detail":"在普通异界地图找不稳定裂隙，无需买裂隙石。"},{"label":"重复寻找","detail":"继续开新的裂隙。有提高出现几率的天赋，也不保证每次都遇到弗伦。"}]},"sevira":{"target":"塞维拉","zone":"血兽圣所","tickets":[{"name":"塞维拉第一印记","qty":1,"reference":null,"breakdown":null},{"name":"塞维拉第二印记","qty":1,"reference":null,"breakdown":null},{"name":"塞维拉第三印记","qty":1,"reference":null,"breakdown":null}],"entry":"找瓦瑞克，按任务攻下拉斯迈尔、拉扎林、莫鲁科亚三座城堡。打完督军后用钥匙进宝库，救人、交谈，收齐三种印记。","access":[{"label":"首次任务","detail":"沿征服者任务推进，按提示攻下城堡并击败督军，解锁血兽圣所。"},{"label":"复刷","detail":"检查战役奖励光球，召回督军后再打重开的城堡。第一、第二、第三印记各需 1 枚，也可交易补缺。"}]},"zarokh":{"target":"扎洛卡","zone":"丝克玛试炼","tickets":[{"name":"巨灵币","qty":1,"reference":null,"breakdown":null}],"entry":"每轮备 1 枚巨灵币。看「区域等级」至少 75、「试炼次数」为 4。剧情首次试炼的硬币到不了第四层。","access":[{"label":"进场条件","detail":"巨灵币要同时满足区域等级至少 75、试炼次数为 4。低层任务币到不了第四层。"},{"label":"再刷一轮","detail":"每次重新开试炼另备 1 枚符合条件的巨灵币。进入第四层无需单买首领票。"}]},"sealed-vault":{"target":"封印宝库双王","zone":"封印宝库","tickets":[],"entry":"在异界图鉴的高山地貌找「埃斯塔祖提的宝库」。沿图鉴上的连线确认哪些地图与它直接相连。","access":[{"label":"先找入口","detail":"在异界图鉴找血色风暴遮住的宝库，从相邻地图找容器解锁。"},{"label":"再刷一轮","detail":"继续探索新的宝库节点。非任务宝库死亡会损失当前节点，先选能稳过的词缀。"}]},"vault-of-awe":{"target":"敬畏宝库","zone":"神庙宝石房","tickets":[],"entry":"若只看得到废墟，先按「瓦尔的宿命」解锁过去的神庙。异界刷有瓦尔灯塔的地图，激活灯塔并清怪，攒够 6 个充能水晶。","access":[{"label":"先建房间","detail":"在阿兹里神庙中连通敬畏宝库，进房找史迹秘箱。"},{"label":"再刷一轮","detail":"重新检查房间和道路。只能定向找宝箱，箱内的血脉辅助随机。"}]}},"references":["https://poe2db.tw/cn/Lineage_Supports","https://exiletown.com/endgame/lineage","https://poecurrency.top/api.html"],"efficiency":{"schemaVersion":"1.0","priceDate":"2026-12-17","priceMode":"snapshot","basis":"旧版分路线耗时和掉落样本。毛值只按所列宝石标价，未扣费用，不含其他掉落。","history":{"aberration":{"seconds":144,"note":"100 场约 4 小时，按备好门票连续挑战计。","timeSource":"https://note.com/poe2_sat/n/na5e6d5717b9c?hl=en","ticketBudget10D":0.253049,"drops":[{"name":"欧罗什的信念","rate":0.05,"price":"1D","priceD":1.0},{"name":"欧罗什的傲慢","rate":0.05,"price":"37E","priceD":0.10882352941176471}],"dropNote":"旧版 562 杀","dropSource":"https://www.poe2wiki.net/wiki/The_Aberration#Drops"},"divinity":{"seconds":100,"note":"300 场约 8 小时 20 分，高速角色，不含休息和自刷材料。","timeSource":"https://www.reddit.com/r/PathOfExile2/comments/1va2djy/results_from_300_arbiter_of_divinity_comparison/","ticketBudget10D":27.21,"drops":[{"name":"炽天使之心","rate":0.012,"price":"32D","priceD":32.0},{"name":"她的宣言","rate":0.012,"price":"17D","priceD":17.0},{"name":"原型十七","rate":0.03,"price":"16E","priceD":0.047058823529411764},{"name":"仲裁官之握","rate":0.03,"price":"13.7E","priceD":0.04029411764705882}],"dropNote":"0.5.5 高难 1000 杀","dropSource":"https://www.poe2wiki.net/wiki/The_Arbiter_of_Divinity#Drops"},"bodach":{"seconds":144,"note":"1,000 场约 40 小时，含估价和上架。","timeSource":"https://www.reddit.com/r/PathOfExile2/comments/1urmsk3/farmed_1000_bodach_some_thoughts/","ticketBudget10D":6.646341,"drops":[{"name":"莫丽根的洞察","rate":0.05,"price":"0.64D","priceD":0.64}],"dropNote":"旧版 100 杀","dropSource":"https://www.poe2wiki.net/wiki/The_Bodach#Drops"},"ash":{"seconds":144,"note":"100 场约 4 小时，含整理掉落，不含自刷城塞。","timeSource":"https://exile.codex-wiki.com/guides/poe-2-i-paid-500-divines-to-test-this-boss-farm-results","ticketBudget10D":54.378049,"drops":[{"name":"仲裁官的点燃","rate":0.06,"price":"1.01D","priceD":1.01}],"dropNote":"旧版高难 100 杀","dropSource":"https://www.poe2wiki.net/wiki/The_Arbiter_of_Ash#Drops"},"atziri":{"seconds":1503,"note":"100 次主宝库共 41.75 小时，含开图与建庙。","timeSource":"https://docs.google.com/spreadsheets/d/1_iL4jPhEhK211ugA1D9RrgqTEk8JoGCzlKSX7eGe1rE/edit?usp=sharing","ticketBudget10D":null,"drops":[{"name":"阿兹里的圣礼","rate":0.01,"price":"73D","priceD":73.0},{"name":"阿兹里的焦躁","rate":0.14,"price":"0.64D","priceD":0.64},{"name":"泽佛伊的恶名","rate":0.1,"price":"0.6D","priceD":0.6}],"dropNote":"0.5.5 主宝库 100 杀","dropSource":"https://docs.google.com/spreadsheets/d/1_iL4jPhEhK211ugA1D9RrgqTEk8JoGCzlKSX7eGe1rE/edit?usp=sharing"},"raven":{"seconds":100,"note":"101 场中抽计约 10 至 15 场，藏身处往返，不含自刷倒影。","timeSource":"https://www.reddit.com/r/PathOfExile2/comments/1ugbevv/i_ran_101_raven_trickster_so_you_dont_have_to/","ticketBudget10D":null,"drops":[{"name":"欺诈者碎片","rate":0.043,"price":"8E","priceD":0.023529411764705882},{"name":"唐玛祖的香炉","rate":0.035,"price":"0.73D","priceD":0.73}],"dropNote":"旧版 Wiki 近似值","dropSource":"https://www.poe2wiki.net/wiki/The_Raven_Trickster#Drops"}},"sales":[{"id":"fates10","name":"混沌试炼 · 10 关","goal":"卖单片命运","tag":"直进试炼","steps":["找区域等级至少 75、试炼数量为 10 的贪婪战书。高阶地图可掉落，也可在市集筛选。去第三章混沌大殿放入战书，无需石板。","看战书上的命运提示，避开克制流派的试炼词缀。每关收奖励，第 10 关击败首领后核对命运碎片。乌索玛尔对应懦弱，巴赫拉克对应危难，切扎对应胜利。","只卖票就保留碎片，去通货兑换核对三种实际买价。若选择继续打到 30 关，整张战书只在 30 关路线记一次。"],"items":[["懦弱的命运","Cowardly_Fate"],["危难的命运","Deadly_Fate"],["胜利的命运","Victorious_Fate"]],"sources":["https://poe2db.tw/cn/The_Trial_of_Chaos","https://ninthskygames.com/en/poe2/guides/poe2-trial-of-chaos"]},{"id":"fates30","name":"混沌试炼 · 30 关","goal":"卖三种命运","tag":"同票续打","steps":["用区域等级至少 75、试炼数量为 10 的贪婪战书进混沌大殿。打完第 10 关先收取命运碎片，选择继续挑战。","同一张战书可续两次，原来的词缀也会保留。连通第 20、30 关再拿另两种命运。三次独立的 10 关可能重复。","卖票就把三种分别按实际成交记账。如果自己交齐三片开门打试炼使者，勿重复计算卖票收入。未打满的轮次也要计入时间和花费。"],"items":[["懦弱的命运","Cowardly_Fate"],["危难的命运","Deadly_Fate"],["胜利的命运","Victorious_Fate"]],"sources":["https://poe2db.tw/us/Version_0.5.5","https://ninthskygames.com/en/poe2/guides/poe2-trial-of-chaos"]},{"id":"core-sale","name":"要塞外双殿","goal":"卖起源材料或核心","tag":"找图开图","steps":["要塞外探索新节点，沿橙色光柱找长老殿堂或主母殿堂。用 T15 或更高的引路石挑战。任务版材料不能当作出售收入。","查看起源火花、起源摇篮和起源核心各自的买单。凑齐一对可以在起源之塔的先驱反应堆合成。","单卖材料与合成后卖核心只记实际卖出的那一笔。把找图、过路、失败和交易时间都算上。"],"items":[["起源火花","Origin_Spark"],["起源摇篮","Origin_Cradle"],["起源核心","Origin_Core"]],"sources":["https://poe2db.tw/cn/Origin_Core","https://poexile.com/news/2026-12-15-fubgun-atlas-tree-1-0/"]}]}};
+      const DATA = {"title":"血脉辅助宝石刷法","priceDate":"2026-12-17","priceNote":"2026 年 12 月 17 日国服玩家截图标价，仅供历史参考。神圣石（D）和崇高石（E）各按原币从高到低排列，未标价排在末尾。","gems":[{"name":"阿兹里的圣礼","id":5,"price":"73D","icon":{"x":328,"y":136,"size":51},"routeId":"atziri","status":"定向","source":"红女王阿兹里","zone":"神庙主宝库"},{"name":"炽天使之心","id":17,"price":"32D","icon":{"x":328,"y":388,"size":51},"routeId":"divinity","status":"定向","source":"神圣仲裁官","zone":"起源之塔"},{"name":"希拉斯的饥渴","id":45,"price":"24.7D","icon":{"x":625,"y":955,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"她的宣言","id":15,"price":"17D","icon":{"x":625,"y":325,"size":51},"routeId":"divinity","status":"定向","source":"神圣仲裁官","zone":"起源之塔"},{"name":"沃拉娜的围城","id":29,"price":"12D","icon":{"x":328,"y":640,"size":51},"routeId":"medved","status":"定向","source":"梅德维德","zone":"蔓生丛林"},{"name":"塞维拉的虔诚","id":42,"price":"4.08D","icon":{"x":625,"y":892,"size":51},"routeId":"sevira","status":"定向","source":"塞维拉","zone":"血兽圣所"},{"name":"乌崔德仪式","id":18,"price":"3.47D","icon":{"x":625,"y":388,"size":51},"routeId":"uhtred","status":"定向","source":"乌崔德","zone":"静谧神庙"},{"name":"梅德维德的砍伐","id":28,"price":"2.65D","icon":{"x":31,"y":640,"size":51},"routeId":"vorana","status":"定向","source":"沃拉娜","zone":"恸哭悬崖"},{"name":"裂隙领主的分歧","id":23,"price":"2D","icon":{"x":328,"y":514,"size":51},"routeId":"breach-duo","status":"定向","source":"裂隙据点双王","zone":"裂隙据点"},{"name":"仲裁官的点燃","id":1,"price":"1.01D","icon":{"x":31,"y":73,"size":51},"routeId":"ash","status":"定向","source":"灰烬仲裁官","zone":"燃石巨塔"},{"name":"裂隙领主的融合体","id":24,"price":"1D","icon":{"x":625,"y":514,"size":51},"routeId":"breach-duo","status":"定向","source":"裂隙据点双王","zone":"裂隙据点"},{"name":"欧罗什的信念","id":35,"price":"1D","icon":{"x":328,"y":766,"size":51},"routeId":"aberration","status":"定向","source":"畸变者","zone":"维金陨坑"},{"name":"艾许的骁勇","id":22,"price":"0.94D","icon":{"x":31,"y":514,"size":51},"routeId":"breach-duo","status":"定向","source":"裂隙据点双王","zone":"裂隙据点"},{"name":"托沃的雪崩","id":33,"price":"0.74D","icon":{"x":625,"y":703,"size":51},"routeId":"breach-duo","status":"定向","source":"裂隙据点双王","zone":"裂隙据点"},{"name":"唐玛祖的香炉","id":21,"price":"0.73D","icon":{"x":625,"y":451,"size":51},"routeId":"raven","status":"定向","source":"黑鸦欺诈者","zone":"萎败细柳"},{"name":"巨狼克星","id":43,"price":"0.67D","icon":{"x":31,"y":955,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"梅吉诺德的傲慢","id":36,"price":"0.66D","icon":{"x":625,"y":766,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"阿兹里的焦躁","id":6,"price":"0.64D","icon":{"x":625,"y":136,"size":51},"routeId":"atziri","status":"定向","source":"红女王阿兹里","zone":"神庙主宝库"},{"name":"莫丽根的洞察","id":32,"price":"0.64D","icon":{"x":328,"y":703,"size":51},"routeId":"bodach","status":"定向","source":"伯达克","zone":"赛尔塔斯"},{"name":"泽佛伊的恶名","id":7,"price":"0.6D","icon":{"x":31,"y":199,"size":51},"routeId":"atziri","status":"定向","source":"红女王阿兹里","zone":"神庙主宝库"},{"name":"兰拉之飓风","id":39,"price":"0.54D","icon":{"x":625,"y":829,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"斯泰恩的凶残","id":31,"price":"50E","icon":{"x":31,"y":703,"size":51},"routeId":"styrn","status":"定向","source":"斯泰恩","zone":"堕落骑士之墓"},{"name":"扎洛卡的反叛","id":8,"price":"38E","icon":{"x":328,"y":199,"size":51},"routeId":"zarokh","status":"定向","source":"扎洛卡","zone":"丝克玛试炼"},{"name":"欧罗什的傲慢","id":34,"price":"37E","icon":{"x":31,"y":766,"size":51},"routeId":"aberration","status":"定向","source":"畸变者","zone":"维金陨坑"},{"name":"塞维拉的恶意","id":40,"price":"30.1E","icon":{"x":31,"y":892,"size":51},"routeId":"sevira","status":"定向","source":"塞维拉","zone":"血兽圣所"},{"name":"黑舌训示","id":41,"price":"24.3E","icon":{"x":328,"y":892,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"乌崔德的星图","id":27,"price":"23E","icon":{"x":625,"y":577,"size":51},"routeId":"uhtred","status":"定向","source":"乌崔德","zone":"静谧神庙"},{"name":"索瑞的怨怒","id":44,"price":"22.1E","icon":{"x":328,"y":955,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"原型十七","id":16,"price":"16E","icon":{"x":31,"y":388,"size":51},"routeId":"divinity","status":"定向","source":"神圣仲裁官","zone":"起源之塔"},{"name":"仲裁官之握","id":20,"price":"13.7E","icon":{"x":328,"y":451,"size":51},"routeId":"divinity","status":"定向","source":"神圣仲裁官","zone":"起源之塔"},{"name":"奥辛之誓","id":9,"price":"12E","icon":{"x":625,"y":199,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"莫甘娜的暴风","id":12,"price":"12E","icon":{"x":625,"y":262,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"斯泰恩的山岳","id":30,"price":"11.5E","icon":{"x":625,"y":640,"size":51},"routeId":"styrn","status":"定向","source":"斯泰恩","zone":"堕落骑士之墓"},{"name":"努葛玛呼之火","id":37,"price":"10.2E","icon":{"x":31,"y":829,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"欺诈者碎片","id":19,"price":"8E","icon":{"x":31,"y":451,"size":51},"routeId":"raven","status":"定向","source":"黑鸦欺诈者","zone":"萎败细柳"},{"name":"阿拉卡力的欲望","id":2,"price":"7E","icon":{"x":328,"y":73,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"翠绿之引","id":10,"price":"3.64E","icon":{"x":31,"y":262,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"夏巴夸亚的撕裂","id":3,"price":"3E","icon":{"x":625,"y":73,"size":51},"routeId":"sealed-vault","status":"定向","source":"封印宝库双王","zone":"封印宝库"},{"name":"伊奥尼尔的雷霆","id":13,"price":"3E","icon":{"x":31,"y":325,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"瓜铁雷兹的消融","id":4,"price":"1E","icon":{"x":31,"y":136,"size":51},"routeId":"vault-of-awe","status":"定向","source":"敬畏宝库","zone":"神庙宝石房"},{"name":"西雷尔的教化","id":11,"price":"1E","icon":{"x":328,"y":262,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"赫尔布林的隐瞒","id":14,"price":"1E","icon":{"x":328,"y":325,"size":51},"routeId":null,"status":"异界通掉","source":"异界通掉","zone":null},{"name":"弗伦的余波","id":25,"price":"1E","icon":{"x":31,"y":577,"size":51},"routeId":"vruun","status":"定向","source":"弗伦","zone":"不稳定裂隙"},{"name":"弗伦的必然","id":26,"price":"1E","icon":{"x":328,"y":577,"size":51},"routeId":"vruun","status":"定向","source":"弗伦","zone":"不稳定裂隙"},{"name":"西里之引","id":38,"price":null,"icon":{"x":328,"y":829,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"罪孽的悲叹","id":46,"price":null,"icon":{"x":31,"y":1018,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null},{"name":"无罪的野心","id":47,"price":null,"icon":{"x":328,"y":1018,"size":51},"routeId":null,"status":"来源待核","source":"来源待核","zone":null}],"routes":{"aberration":{"target":"畸变者","zone":"维金陨坑","tickets":[{"name":"破损三耀之火","qty":1}],"entry":"首次按任务依次击败梅德维德、沃拉娜、乌崔德。用「欧罗什的日志」找到无名之岛，跟丹宁炸开陵墓，击败欧罗什。复刷从第 2 步开始。","access":[{"label":"首次任务","detail":"按任务顺序打完前三位先祖秘藏首领，再用欧罗什的日志去无名之岛。"},{"label":"复刷","detail":"已有重铸三耀之火就直接用。只有破损三耀之火时先修复，别把两种都买一遍。"}]},"divinity":{"target":"神圣仲裁官","zone":"起源之塔","tickets":[{"name":"起源核心","qty":1}],"entry":"已打完「先驱者的遗产」就从第 2 步开始。首通先在燃石巨塔打败灰烬仲裁官，调查第四敕令，跟任务乘电梯、找多里亚尼，再进起源之塔。","access":[{"label":"首次任务","detail":"去要塞内的两座殿堂，打完首领点远古奇物，取任务火花和摇篮。"},{"label":"复刷自取","detail":"往要塞外开图，沿橙色光柱找新的长老殿堂、主母殿堂。用 T15 或更高引路石挑战。火花和摇篮各 1 个，回塔内先驱反应堆合成。"},{"label":"复刷买票","detail":"通货兑换搜「起源核心」，买 1 颗直接上塔顶开战。已有非任务材料也可只补缺的那件。"}]},"bodach":{"target":"伯达克","zone":"赛尔塔斯","tickets":[{"name":"暗影呼唤","qty":5}],"entry":"按艾欧菲的指引完成驱灵祭坛，向国王敬献贡品。拿到谒王之约后回赛尔塔斯，在异界图鉴揭示虚无之症，击败迷雾之王。","access":[{"label":"首次任务","detail":"按任务收集 5 件不同的雕像部件，在赛尔塔斯组装。"},{"label":"复刷","detail":"备齐 5 份暗影呼唤。已经拿齐就直接去赛尔塔斯。"}]},"ash":{"target":"灰烬仲裁官","zone":"燃石巨塔","tickets":[{"name":"远古危机碎片","qty":1},{"name":"褪色危机碎片","qty":1},{"name":"风蚀危机碎片","qty":1}],"entry":"第一次跟「先驱者的遗产」通过西方通道和东方通道。西方谜题大厅击败吉恩诺伯爵拿远古危机碎片，东方谜题大厅击败多里亚尼拿风蚀危机碎片。复刷改备远古、褪色、风蚀各 1 片，可买也可自刷。","access":[{"label":"首次任务","detail":"西方谜题大厅取远古碎片，东方谜题大厅取风蚀碎片，回燃石巨塔交任务。"},{"label":"复刷","detail":"远古、褪色、风蚀危机碎片各 1 片。分别刷钢铁、古铜、磐石城塞，或只买差的碎片。"}]},"atziri":{"target":"红女王阿兹里","zone":"神庙主宝库","tickets":[],"entry":"在异界起点东北找利拉瓦尔城，进图激活瓦尔灯塔、清掉守卫。也可用神庙石板给别的图加灯塔。攒齐 6 颗充能水晶，进瓦尔遗迹启动神庙控制台。","access":[{"label":"进庙前","detail":"先修路，让入口能同时通到皇家谒见厅和阿兹里的殿堂。"},{"label":"再刷一轮","detail":"重看神庙布局。缺谒见厅先重建，进庙后先去谒见厅解锁，再找女王。"}]},"raven":{"target":"黑鸦欺诈者","zone":"萎败细柳","tickets":[{"name":"渡鸦倒影","qty":1}],"entry":"已完成「奇异的倒影」可买 1 份渡鸦倒影，直接看第 3 步。首通去萎败细柳找长老马多克斯，按任务击败 5 个惊悸迷雾地图首领，用疯魔之瓶给任务项链涂油。","access":[{"label":"首次任务","detail":"跟「奇异的倒影」打任务梦魇拟像，结束后点镜子取任务版渡鸦倒影。"},{"label":"复刷","detail":"用 1 份非任务版渡鸦倒影开镜。可自行完成拟像获取，也能直接买倒影。"}]},"medved":{"target":"梅德维德","zone":"蔓生丛林","tickets":[{"name":"先祖秘藏日志","qty":1},{"name":"梅德维德之传说","qty":1}],"entry":"首次到君锋镇废墟找丹宁和马克鲁，用「马克鲁的日志」揭示群岛，先救桂温妮。复刷从下一步开始。","access":[{"label":"首次任务","detail":"用马克鲁的日志，先救桂温妮。刷沃拉娜的围城要打梅德维德。"},{"label":"复刷","detail":"开海域前先读传闻。已有梅德维德就用普通日志。想定向开图，可先激活梅德维德之传说再用日志。"}]},"vorana":{"target":"沃拉娜","zone":"恸哭悬崖","tickets":[{"name":"先祖秘藏日志","qty":1},{"name":"沃拉娜之传说","qty":1}],"entry":"首次打完梅德维德，回君锋镇废墟找桂温妮，拿「沃拉娜的日志」。与图金交谈后用这本日志揭示群岛。","access":[{"label":"首次任务","detail":"打完梅德维德找桂温妮拿沃拉娜的日志。刷梅德维德的砍伐要打沃拉娜。"},{"label":"复刷","detail":"开海域前先读传闻。已有沃拉娜就用普通日志。想定向开图，可先激活沃拉娜之传说再用日志。"}]},"uhtred":{"target":"乌崔德","zone":"静谧神庙","tickets":[{"name":"先祖秘藏日志","qty":1},{"name":"乌崔德之传说","qty":1}],"entry":"首次依次打完梅德维德、沃拉娜，回君锋镇废墟找罗格和图金，拿「乌崔德的日志」揭示群岛。","access":[{"label":"首次任务","detail":"依次打完梅德维德、沃拉娜，找罗格和图金拿乌崔德的日志。"},{"label":"复刷","detail":"开海域前先读传闻。已有乌崔德就用普通日志。想定向开图，可先激活乌崔德之传说再用日志。"}]},"breach-duo":{"target":"裂隙据点双王","zone":"裂隙据点","tickets":[{"name":"裂隙石","qty":1}],"entry":"首通按艾利丝任务稳定 5 次裂隙，回守护者修道院领任务裂隙石。复刷可换成品，或用 300 片合成赠礼再培育。","access":[{"label":"首次任务","detail":"先跟艾利丝完成裂隙任务，使用任务版裂隙石。"},{"label":"复刷","detail":"用新裂隙石揭示一片新区域，沿路打到中央的裂隙据点。基础 1 颗，加词缀的天赋可能增加耗量。"}]},"styrn":{"target":"斯泰恩","zone":"堕落骑士之墓","tickets":[],"entry":"异界图鉴里打开先祖秘藏天赋，沿线点到「直面过往」，让先祖秘藏有机会出现堕落骑士之墓。","access":[{"label":"先解锁","detail":"检查先祖秘藏天赋「直面过往」，再去普通地图找先祖秘藏。"},{"label":"重复寻找","detail":"看地下入口是否为堕落骑士之墓。没遇到就换图，买日志开海找不到这座墓。"}]},"vruun":{"target":"弗伦","zone":"不稳定裂隙","tickets":[],"entry":"找带裂隙的普通地图，或加裂隙石板。异界天赋「狂乱侵袭」提高遇见弗伦的机会，「锁链研究」提高他掉血脉辅助的机会。","access":[{"label":"去哪里","detail":"在普通异界地图找不稳定裂隙，无需买裂隙石。"},{"label":"重复寻找","detail":"继续开新的裂隙。有提高出现几率的天赋，也不保证每次都遇到弗伦。"}]},"sevira":{"target":"塞维拉","zone":"血兽圣所","tickets":[{"name":"塞维拉第一印记","qty":1},{"name":"塞维拉第二印记","qty":1},{"name":"塞维拉第三印记","qty":1}],"entry":"找瓦瑞克，按任务攻下拉斯迈尔、拉扎林、莫鲁科亚三座城堡。打完督军后用钥匙进宝库，救人、交谈，收齐三种印记。","access":[{"label":"首次任务","detail":"沿征服者任务推进，按提示攻下城堡并击败督军，解锁血兽圣所。"},{"label":"复刷","detail":"检查战役奖励光球，召回督军后再打重开的城堡。第一、第二、第三印记各需 1 枚，也可交易补缺。"}]},"zarokh":{"target":"扎洛卡","zone":"丝克玛试炼","tickets":[{"name":"巨灵币","qty":1}],"entry":"每轮备 1 枚巨灵币。看「区域等级」至少 75、「试炼次数」为 4。剧情首次试炼的硬币到不了第四层。","access":[{"label":"进场条件","detail":"巨灵币要同时满足区域等级至少 75、试炼次数为 4。低层任务币到不了第四层。"},{"label":"再刷一轮","detail":"每次重新开试炼另备 1 枚符合条件的巨灵币。进入第四层无需单买首领票。"}]},"sealed-vault":{"target":"封印宝库双王","zone":"封印宝库","tickets":[],"entry":"在异界图鉴的高山地貌找「埃斯塔祖提的宝库」。沿图鉴上的连线确认哪些地图与它直接相连。","access":[{"label":"先找入口","detail":"在异界图鉴找血色风暴遮住的宝库，从相邻地图找容器解锁。"},{"label":"再刷一轮","detail":"继续探索新的宝库节点。非任务宝库死亡会损失当前节点，先选能稳过的词缀。"}]},"vault-of-awe":{"target":"敬畏宝库","zone":"神庙宝石房","tickets":[],"entry":"若只看得到废墟，先按「瓦尔的宿命」解锁过去的神庙。异界刷有瓦尔灯塔的地图，激活灯塔并清怪，攒够 6 个充能水晶。","access":[{"label":"先建房间","detail":"在阿兹里神庙中连通敬畏宝库，进房找史迹秘箱。"},{"label":"再刷一轮","detail":"重新检查房间和道路。只能定向找宝箱，箱内的血脉辅助随机。"}]}},"efficiency":{"schemaVersion":"1.0","priceDate":"2026-12-17","priceMode":"snapshot","basis":"历史样本仅用于比较平均耗时。净时薪按本机实际记账计算。","history":{"aberration":{"seconds":144,"note":"100 场约 4 小时，按备好门票连续挑战计。"},"divinity":{"seconds":100,"note":"300 场约 8 小时 20 分，高速角色，不含休息和自刷材料。"},"bodach":{"seconds":144,"note":"1,000 场约 40 小时，含估价和上架。"},"ash":{"seconds":144,"note":"100 场约 4 小时，含整理掉落，不含自刷城塞。"},"atziri":{"seconds":1503,"note":"100 次主宝库共 41.75 小时，含开图与建庙。"},"raven":{"seconds":100,"note":"101 场中抽计约 10 至 15 场，藏身处往返，不含自刷倒影。"}},"sales":[{"id":"fates10","name":"混沌试炼 · 10 关","goal":"卖单片命运","tag":"直进试炼","steps":["找区域等级至少 75、试炼数量为 10 的贪婪战书。高阶地图可掉落，也可在市集筛选。去第三章混沌大殿放入战书，无需石板。","看战书上的命运提示，避开克制流派的试炼词缀。每关收奖励，第 10 关击败首领后核对命运碎片。乌索玛尔对应懦弱，巴赫拉克对应危难，切扎对应胜利。","只卖票就保留碎片，去通货兑换核对三种实际买价。若选择继续打到 30 关，整张战书只在 30 关路线记一次。"],"items":[["懦弱的命运"],["危难的命运"],["胜利的命运"]]},{"id":"fates30","name":"混沌试炼 · 30 关","goal":"卖三种命运","tag":"同票续打","steps":["用区域等级至少 75、试炼数量为 10 的贪婪战书进混沌大殿。打完第 10 关先收取命运碎片，选择继续挑战。","同一张战书可续两次，原来的词缀也会保留。连通第 20、30 关再拿另两种命运。三次独立的 10 关可能重复。","卖票就把三种分别按实际成交记账。如果自己交齐三片开门打试炼使者，勿重复计算卖票收入。未打满的轮次也要计入时间和花费。"],"items":[["懦弱的命运"],["危难的命运"],["胜利的命运"]]},{"id":"core-sale","name":"要塞外双殿","goal":"卖起源材料或核心","tag":"找图开图","steps":["要塞外探索新节点，沿橙色光柱找长老殿堂或主母殿堂。用 T15 或更高的引路石挑战。任务版材料不能当作出售收入。","查看起源火花、起源摇篮和起源核心各自的买单。凑齐一对可以在起源之塔的先驱反应堆合成。","单卖材料与合成后卖核心只记实际卖出的那一笔。把找图、过路、失败和交易时间都算上。"],"items":[["起源火花"],["起源摇篮"],["起源核心"]]}]},"seasonName":"瓦尔克拉斯征服者"};
 /* ===== Lookup Maps ===== */
       const GEM_BY_ID = new Map();
       const GEM_BY_NAME = new Map();
       const ROUTE_GEM_LIST = new Map();
 
-      DATA.gems.forEach((g, idx) => {
-        g.rank = idx + 1;
+      const ranks = {D:0,E:0};
+      DATA.gems.forEach((g) => {
+        const unit = g.price && g.price.slice(-1);
+        g.rank = unit ? unit + (++ranks[unit]) : '—';
         GEM_BY_ID.set(g.id, g);
         GEM_BY_NAME.set(g.name, g);
         if (g.routeId) {
@@ -1528,18 +1542,6 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
           return "开启后去哪里拿：进房直接开「史迹秘箱」拿随机血脉宝石（房间会瓦解，接通后尽快开箱）。";
         }
         return `击败后去哪里拿：在「${route.zone}」击败${route.target}后直接原地拾取结算掉落。`;
-      }
-
-      function formatSourceLabel(url) {
-        try {
-          const u = new URL(url);
-          const host = u.hostname.replace(/^www\./, "");
-          const seg = decodeURIComponent(u.pathname.split("/").filter(Boolean).pop() || host);
-          const cleanSeg = seg.replace(/_/g, " ");
-          return `${host} · ${cleanSeg.length > 26 ? cleanSeg.slice(0, 26) + "…" : cleanSeg}`;
-        } catch (_) {
-          return url;
-        }
       }
 
       let toastTimer = null;
@@ -1756,7 +1758,7 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
 
           return `
             <article class="gem-card ${cardStatusCls} ${pinned ? "is-pinned" : ""}" data-gem-id="${gem.id}">
-              <span class="gem-rank num">#${gem.rank}</span>
+              <span class="gem-rank num">${gem.rank}</span>
               <button type="button" class="gem-main-btn" data-open-gem="${gem.id}">
                 ${renderGemIcon(gem, "")}
                 <div class="gem-info">
@@ -1866,13 +1868,10 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
             </div>
             <div class="section-block">
               <div class="section-label">价格说明</div>
-              <p class="section-text">${gem.price ? `12 月 17 日国服参考价 ${escapeHtml(gem.price)}（非实时）。` : "未标价。"}本页仅展示目录中的 47 颗血脉辅助宝石。</p>
+              <p class="section-text">${gem.price ? `2026-12-17 国服历史参考价 ${escapeHtml(gem.price)}（非实时）。` : "未标价。"}本页仅展示目录中的 47 颗血脉辅助宝石。</p>
             </div>
           `;
         } else {
-          const refLinks = (DATA.references || []).map((url) => `
-            <a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(formatSourceLabel(url))} ↗</a>
-          `).join("");
           sheetBodyEl.innerHTML = `
             <div class="info-notice pending">
               <strong>来源待核 · 暂无可靠路线</strong>
@@ -1882,10 +1881,7 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
               <div class="section-label">当前收录信息</div>
               <p class="section-text">截图价格：${gem.price ? `<strong class="num">${escapeHtml(gem.price)}</strong>（12 月 17 日国服截图，非实时）` : "<strong>未标价</strong>（非零价，按未标价排在目录末尾）"}。暂不支持路线置顶。</p>
             </div>
-            <div class="section-block">
-              <div class="section-label">外部资料查询</div>
-              <div class="source-links">${refLinks}</div>
-            </div>
+
           `;
         }
       }
@@ -1929,7 +1925,6 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
         routeHash()
       }
       window.Poe2Cards=Object.freeze({version:'1.0',open:(t,i)=>navigate(t,i),get:async(t,i)=>JSON.parse(JSON.stringify(await getCard(t,i))),index:()=>fetch('./cards/v1/index.json',{credentials:'omit'}).then(r=>r.json())});
-      const external=(s,txt)=>/^https:\/\/[A-Za-z0-9.-]+\//.test(s)?'<a href="'+E(s)+'" target="_blank" rel="noopener noreferrer" class="source-link">'+E(txt)+' ↗</a>':'';
       const art=(o,sz=38)=>o.icon?'<img class="object-art" width="'+sz+'" height="'+sz+'" alt="" src="'+E(o.icon)+'">':'<span class="no-art" aria-hidden="true">◇</span>';
       function goBack(){
         if(current.startsWith('item/')){
@@ -2006,14 +2001,14 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
         return route.access.map(m=>'<div><strong>'+E(m.label)+'</strong>　'+E(m.detail)+'</div>').join('');
       }
       function ticket(o){
-        const price=o.qty?(' × '+o.qty+(o.reference?' · '+(o.qty>1?'合计 ':'')+o.reference:' · 暂无报价')):'';
+        const price=o.qty?' × '+o.qty:'';
         return '<button type="button" class="itembtn" data-card-item="'+E(o.id)+'">'+art(o)+'<span><b>'+E(o.name)+'</b><small>'+E(o.kind+price)+'</small></span><i>›</i></button>'
       }
       function renderItem(o){
-        const p=o.qty?('<div class="subnote">复刷用量 × '+E(o.qty)+' · '+(o.reference?(o.qty>1?'合计参考 ':'参考 ')+E(o.reference)+' · 12 月 17 日，非实时':'暂无报价')+(o.breakdown?'（'+E(o.breakdown)+'）':'')+'</div>'):'';
+        const p=o.qty?'<div class="subnote">复刷用量 × '+E(o.qty)+'</div>':'';
         return '<section class="itemHero">'+art(o,78)+'<div><small>'+E(o.kind)+'</small><h3>'+E(o.name)+'</h3>'+p+'<button class="copy-btn" data-copy="'+E(o.name)+'">复制名称</button></div></section>'+
         [['这是什么',o.what],['从哪获得',o.obtain],['能不能买',o.trade],['怎么使用',o.use]].map(([t,v])=>'<section class="fact"><b>'+t+'</b><div>'+E(v)+'</div></section>').join('')+
-        '<div class="tail"><button class="btn-sm" data-return>← '+E(o.routeName)+'路线</button>'+external(o.source||o.itemPage,'核对来源')+(o.itemPage&&o.itemPage!==o.source?external(o.itemPage,'物品图鉴'):'')+'</div>'
+        '<div class="tail"><button class="btn-sm" data-return>← '+E(o.routeName)+'路线</button>'+'</div>'
       }
       function renderTargetRouteBody(gem,route){
         const token=++generation;
@@ -2022,8 +2017,7 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
           if(generation!==token)return;
           const a=E;
           const siblings=(ROUTE_GEM_LIST.get(gem.routeId)||[]).map(g=>'<button class="sibling-btn '+(g.id===gem.id?'current':'')+'" type="button" data-switch-gem="'+g.id+'">'+renderGemIcon(g,'sz-34')+'<div class="sibling-info"><div class="sibling-name">'+a(g.name)+'</div><div class="sibling-meta">'+a(g.price||'未标价')+'</div></div></button>').join('');
-          const refs=r.sources.map((u,i)=>external(u,new URL(u).hostname.replace(/^www\./,'')+' '+(i+1))).join(' ');
-          sheetBodyEl.innerHTML=renderRoute(r)+'<section class="section-block"><h3 class="section-label">本路线收录的宝石 · 随机掉落</h3><div class="sibling-grid">'+siblings+'</div></section><details class="fact"><summary>资料与出处</summary><div class="source-links">'+refs+'</div></details>';
+          sheetBodyEl.innerHTML=renderRoute(r)+'<section class="section-block"><h3 class="section-label">本路线收录的宝石 · 随机掉落</h3><div class="sibling-grid">'+siblings+'</div></section>';
           if(lastOffset){sheetBodyEl.scrollTop=lastOffset;lastOffset=0}
         }).catch(()=>{if(generation===token)msgError()})
       }
@@ -2041,21 +2035,14 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
         return '<section class="access">'+access.map(m=>'<div><b>'+E(m.label)+'</b><p>'+E(m.detail)+'</p></div>').join('')+'</section>'+
           '<section class="flow"><div class="cap"><h3>刷法路线</h3><small>点步骤看细节</small></div><div class="track">'+steps+'</div></section>'+
           '<div class="watch">'+E(r.warning)+'</div>'+
-          '<section><div class="cap"><h3>门票与道具</h3><small>点开看怎么获得和使用</small></div><div class="objs">'+r.items.map(ticket).join('')+'</div><p class="subnote">按上方所选方式备料，可选道具不用全买。'+(r.items.some(o=>o.reference)?'复刷参考价取自 12 月 17 日，不含沿途开图成本。':'')+'</p></section>'+
+          '<section><div class="cap"><h3>门票与道具</h3><small>点开看怎么获得和使用</small></div><div class="objs">'+r.items.map(ticket).join('')+'</div><p class="subnote">按上方所选方式备料，可选道具不用全买。</p></section>'+
           '<section class="battle"><div class="cap"><h3>'+E(r.caption||'关键动作')+'</h3><small>示意图 · 非实景</small></div><div class="battlebox">'+(r.diagram?'<img class="diagram" loading="eager" src="'+E(r.diagram)+'" alt="'+E(r.caption)+'">':'')+'<div>'+r.fight.map(p=>'<p>'+E(p)+'</p>').join('')+'</div></div></section>'+
           '<section><div class="cap"><h3>从准备到掉落</h3></div><ol class="detailsList">'+text+'</ol></section>';
       }
 
 function renderFooter() {
         footerPriceNoteEl.textContent = DATA.priceNote;
-        footerRefsEl.innerHTML = (DATA.references || []).map((url) => {
-          const label = url.includes("poe2db") ? "poe2db 血脉宝石"
-            : url.includes("exiletown") ? "ExileTown 掉落索引"
-            : "国服行情字段参考";
-          return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
-        }).join("");
-      }
-
+        }
       /* ===== Event Delegation ===== */
       document.querySelectorAll(".filter-pill").forEach((pill) => {
         pill.addEventListener("click", () => {
@@ -2177,35 +2164,26 @@ function renderFooter() {
         }
         const compare=(a,b)=>a==null?(b==null?0:1):b==null?-1:sort.value==='time'?a-b:b-a;
         function measures(r,totals){
-          const run=totals.get(r.id), h=r.ref;
-          const gross=h?h.drops.reduce((s,d)=>s+d.rate*d.priceD,0)*3600/h.seconds:null;
-          const score=sort.value==='net'?(run?net(run):null):sort.value==='time'?(h?.seconds??null):gross;
-          return {...r,run,gross,score};
+          const run=totals.get(r.id);
+          const score=sort.value==='net'?(run?net(run):null):(r.ref?.seconds??null);
+          return {...r,run,score};
         }
         function routeRow(r,rank){
           const h=r.ref, v=r.run, id=E(r.id), real=sort.value==='net', empty=r.score==null;
           const title=empty?(real?'尚未记录':'暂无均值'):sort.value==='time'?clock(h.seconds):fmt(r.score)+' D/h';
           const sub=empty?'不参与排名':real?v.runs+' 轮 · '+fmt(v.minutes/v.runs)+' 分/轮':
-            sort.value==='time'?'约 '+(3600/h.seconds).toFixed(1)+' 轮/时':'仅宝石 · 未扣成本';
+            '约 '+(3600/h.seconds).toFixed(1)+' 轮/时';
           const meta=r.gems?r.gems.map(g=>E(g.name)).join('、'):E(r.goal+' · '+r.tag);
           const icon=r.gems?renderGemIcon(r.gems[0],'sz-34'):'<span class="sale-mark">票</span>';
-          const budget=h?.ticketBudget10D;
-          const comparison=h&&!real?'<p class="eff-budget">10 轮宝石毛值约 '+fmt(r.gross*h.seconds/360)+' D　'+
-            (budget==null?'成本待补':(r.id==='aberration'?'仅破件':'门票')+'约 '+fmt(budget)+' D')+'</p>':'';
-          const details=r.gems? (h?
-            '<details><summary>样本与算法</summary><p>'+E(h.note)+' '+external(h.timeSource,'计时出处')+'</p>'+
-            '<p>'+E(h.dropNote)+'。按 12 月 17 日国服标价，1D 折 340E。'+external(h.dropSource,'掉落出处')+'</p>'+
-            h.drops.map(d=>'<p>'+E(d.name)+'　'+E(d.price)+' × '+Number((d.rate*100).toFixed(2))+'%</p>').join('')+
-            '<p>各项相加再乘每小时轮数，约 '+fmt(r.gross)+' D/h。未扣门票，也未计其他掉落。旧样本不能预测本赛季实收。</p>'+
-            (budget==null?'':'<p>10 轮购票按 12 月 17 日挂单库存逐档算。支付崇高石按当时卖 1D 得 328E 折算，不含过路开销。</p>')+'</details>':''):
+          const details=r.gems?(h?
+            '<details><summary>历史用时说明</summary><p>'+E(h.note)+'</p></details>':''):
             '<details><summary>怎么刷、怎么卖</summary><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+
-            '<p>'+r.items.map(([s,path])=>external('https://poe2db.tw/cn/'+path,s)).join('　')+'</p><p>'+
-            r.sources.map((s,i)=>external(s,'玩法出处 '+(i+1))).join('　')+'</p></details>';
+            '<p>'+r.items.map(([name])=>E(name)).join('　')+'</p></details>';
           return '<article class="eff-row" data-eff-row="'+id+'"'+(real&&!empty?' data-score="'+r.score+'"':'')+'>'+
             '<div class="eff-body"><span class="eff-rank">'+(empty?'—':rank)+'</span>'+icon+
             '<div class="eff-name"><b>'+E(r.name)+'</b><small>'+meta+'</small></div>'+
             '<div class="eff-number"><b>'+E(title)+'</b><small>'+E(sub)+'</small></div></div>'+
-            comparison+(real&&v?'<p>合计 '+fmt(v.minutes)+' 分钟　回款 '+fmt(v.sales)+' D　支出 '+fmt(v.cost)+' D</p>':'')+
+            (real&&v?'<p>合计 '+fmt(v.minutes)+' 分钟　回款 '+fmt(v.sales)+' D　支出 '+fmt(v.cost)+' D</p>':'')+
             '<div class="eff-actions">'+(r.gems?'<button data-eff-route="'+id+'">看攻略 ↗</button>':'')+
             '<button data-eff-input="'+id+'">记一批</button></div>'+details+'</article>';
         }
@@ -2220,8 +2198,8 @@ function renderFooter() {
             .sort((a,b)=>compare(a.score,b.score));
           let pos=0;
           el('effHint').textContent=sort.value==='time'?
-            '按旧版玩家平均用时从短到长排。流派与计时范围不同，点「样本与算法」看是否包含备票、找图和交易。':
-            sort.value==='value'?'按旧版掉率 × 12 月 17 日国服标价 × 每小时轮数估算。只算所列宝石，没扣成本，卖不掉就没有这笔收入。':
+            '按旧版玩家平均用时从短到长排。流派与计时范围不同，点「历史用时说明」看是否包含备票、找图和交易。':
+
             '按实收净时薪从高到低排。同一路线合并所有批次，用总回款减总成本，再除以总小时。仅使用本机记录。';
           el('effList').innerHTML=data.map((r,i)=>{
             if(!i||r.score!==data[i-1].score)pos=i+1;

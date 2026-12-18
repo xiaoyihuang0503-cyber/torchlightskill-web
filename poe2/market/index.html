@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="流放之路 2 国服刷法攻略与收益试算看板：查看最近大家在刷什么、填写宝石与门票价格，以及路线成本收益参考。" />
+  <link rel="icon" href="/poe2/favicon.svg" type="image/svg+xml" />
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('poe.theme') || 'dark';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <title>最近大家在刷什么 · 国服刷法攻略与收益试算</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./guide.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brandline">
+      <a class="brand" href="/poe2/">
+        <span class="mark" aria-hidden="true">✦</span>
+        <span>
+          流放 2 刷图研究
+          <small>POE2 FARM GUIDE</small>
+        </span>
+      </a>
+      <div class="brandlinks">
+        <a href="/poe2/" class="back-link">← 宝石图鉴</a>
+        <button id="themeToggle" type="button" aria-label="切换明暗主题">☀ 浅色</button>
+      </div>
+    </div>
+
+    <div class="topbar-inner">
+      <div class="title-group">
+        <div class="title-row">
+          <h1 class="site-title">最近大家在刷什么</h1>
+          <span class="league-pill" id="leaguePill" hidden></span>
+        </div>
+        <div class="meta-sub" id="boardMeta" aria-live="polite">正在读取国服刷法攻略与收益试算…</div>
+      </div>
+
+      <div class="header-actions">
+        <span class="sync-status" id="syncStatus" aria-live="polite">准备就绪</span>
+        <button id="refreshBtn" type="button" class="refresh-btn">
+          <span class="refresh-icon" aria-hidden="true">↻</span>
+          <span id="refreshBtnLabel">刷新</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="tab-bar-wrap" aria-label="看板视图">
+      <div class="tab-bar" role="tablist">
+        <button type="button" role="tab" id="tab-community" class="tab-btn" data-view="community" aria-selected="true" aria-controls="panel-community">
+          <span>刷法攻略</span>
+          <span class="tab-cnt num" id="cnt-community">—</span>
+        </button>
+        <button type="button" role="tab" id="tab-market" class="tab-btn" data-view="market" aria-selected="false" aria-controls="panel-market" tabindex="-1">
+          <span>我的报价</span>
+          <span class="tab-cnt num" id="cnt-market">—</span>
+        </button>
+        <button type="button" role="tab" id="tab-routes" class="tab-btn" data-view="routes" aria-selected="false" aria-controls="panel-routes" tabindex="-1">
+          <span>刷图收益</span>
+          <span class="tab-cnt num" id="cnt-routes">—</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <div id="globalAlerts" class="alerts-stack" aria-live="polite"></div>
+
+    <!-- Panel 1: 刷法攻略 -->
+    <section id="panel-community" class="view-panel" role="tabpanel" aria-labelledby="tab-community">
+      <div class="view-head">
+        <div class="view-head-text">
+          <span class="mode-badge" id="communityModeBadge" hidden></span>
+          <span class="view-head-meta" id="communityMetaText">关注最近 7 天的刷法，核过实收再排效率。</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="seg-group" role="group" aria-label="选择赛季" id="seasonGroup">
+          <button type="button" class="seg-btn active" data-season-tab="current" aria-pressed="true">本赛季</button>
+          <button type="button" class="seg-btn" data-season-tab="archives" aria-pressed="false">历史参考</button>
+        </div>
+        <div class="seg-group" role="group" aria-label="攻略排序方式" id="communitySortGroup">
+          <button type="button" class="seg-btn active" data-comm-sort="latest" aria-pressed="true">最近在刷</button>
+          <button type="button" class="seg-btn" data-comm-sort="hot" aria-pressed="false">热议刷法</button>
+          <button type="button" class="seg-btn" data-comm-sort="observed" aria-pressed="false">实测效率榜</button>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="按玩法筛选" id="realmFilterGroup">
+          <button type="button" class="filter-pill active" data-realm="all" aria-pressed="true">全部玩法<span class="cnt num" data-realm-cnt="all">0</span></button>
+          <button type="button" class="filter-pill" data-realm="map" aria-pressed="false">刷图<span class="cnt num" data-realm-cnt="map">0</span></button>
+          <button type="button" class="filter-pill" data-realm="boss" aria-pressed="false">打王<span class="cnt num" data-realm-cnt="boss">0</span></button>
+          <button type="button" class="filter-pill" data-realm="ticket" aria-pressed="false">刷门票<span class="cnt num" data-realm-cnt="ticket">0</span></button>
+        </div>
+      </div>
+
+      <div id="communityContent" class="panel-body"></div>
+    </section>
+
+    <!-- Panel 2: 我的报价 -->
+    <section id="panel-market" class="view-panel" role="tabpanel" aria-labelledby="tab-market" hidden>
+      <div id="rateStrip" class="rate-strip" hidden aria-label="当前汇率速览"></div>
+
+      <div class="toolbar market-toolbar">
+        <div class="pill-group" role="group" aria-label="按种类筛选" id="kindFilterGroup">
+          <button type="button" class="filter-pill active" data-kind="all" aria-pressed="true">全部<span class="cnt num" data-kind-cnt="all">0</span></button>
+          <button type="button" class="filter-pill" data-kind="gem" aria-pressed="false">血脉宝石<span class="cnt num" data-kind-cnt="gem">0</span></button>
+          <button type="button" class="filter-pill" data-kind="ticket" aria-pressed="false">门票 / 道具<span class="cnt num" data-kind-cnt="ticket">0</span></button>
+          <button type="button" class="filter-pill" data-kind="rate" aria-pressed="false">汇率<span class="cnt num" data-kind-cnt="rate">0</span></button>
+        </div>
+
+        <div class="search-wrap">
+          <input id="marketSearch" class="search-input" type="search" placeholder="搜索宝石、门票、状态或备注…" autocomplete="off" spellcheck="false" aria-label="搜索我的报价" />
+          <button id="marketSearchClear" type="button" class="search-clear" hidden aria-label="清空搜索">×</button>
+        </div>
+      </div>
+
+      <p class="legend-line">
+        按自填卖价排序。填崇高石价格时，再到「汇率」填 1 神圣石值多少崇高石。D 神圣石 · E 崇高石
+      </p>
+
+      <div id="marketContent" class="panel-body"></div>
+    </section>
+
+    <!-- Panel 3: 刷图收益 -->
+    <section id="panel-routes" class="view-panel" role="tabpanel" aria-labelledby="tab-routes" hidden>
+      <div class="disclaimer-box" role="note">
+        <strong>十轮按自填单价估算，未计库存和滑价。</strong>
+        <span><a href="?view=market">先填买卖价</a>。时薪按旧版掉率、耗时和自填卖价估算，扣掉门票，未计其他掉落和沿途开销。<a href="/poe2/?view=efficiency">记录我的实刷收益 ↗</a></span>
+      </div>
+
+      <div class="routes-summary-bar" id="routesSummaryBar" hidden></div>
+
+      <div id="routesContent" class="panel-body"></div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <div>国服刷法研究 · 时间统一为北京时间（UTC+8）· D 神圣石 / E 崇高石 · 赛季与热度每 6 小时检查一次，页面每 5 分钟刷新</div>
+    <div class="footer-links">
+      <a href="/poe2/">返回血脉辅助宝石图鉴</a>
+      <span id="footerSource"></span>
+    </div>
+  </footer>
+
+  <script src="./edition.js" defer></script>
+  <script src="./personal-prices.js" defer></script>
+  <script src="./guide.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

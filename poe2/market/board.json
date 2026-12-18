@@ -1,0 +1,3410 @@
+{
+ "schemaVersion": 2,
+ "realm": "cn",
+ "season": "conquerors_of_wraeclast",
+ "league": "瓦尔克拉斯征服者",
+ "seasonCheckedAt": null,
+ "edition": {
+  "season": "conquerors_of_wraeclast",
+  "seasonName": "瓦尔克拉斯征服者",
+  "validity": "unverified",
+  "seasonTag": "赛季待核"
+ },
+ "source": "自填报价",
+ "fetchedAt": null,
+ "nextAt": null,
+ "generatedAt": null,
+ "warning": "",
+ "quotes": [
+  {
+   "name": "仲裁官的点燃",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 1,
+   "icon": {
+    "x": 31,
+    "y": 73,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "翠绿之引",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 10,
+   "icon": {
+    "x": 31,
+    "y": 262,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "西雷尔的教化",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 11,
+   "icon": {
+    "x": 328,
+    "y": 262,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "莫甘娜的暴风",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 12,
+   "icon": {
+    "x": 625,
+    "y": 262,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "伊奥尼尔的雷霆",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 13,
+   "icon": {
+    "x": 31,
+    "y": 325,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "赫尔布林的隐瞒",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 14,
+   "icon": {
+    "x": 328,
+    "y": 325,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "她的宣言",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 15,
+   "icon": {
+    "x": 625,
+    "y": 325,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "原型十七",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 16,
+   "icon": {
+    "x": 31,
+    "y": 388,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "炽天使之心",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 17,
+   "icon": {
+    "x": 328,
+    "y": 388,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "乌崔德仪式",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 18,
+   "icon": {
+    "x": 625,
+    "y": 388,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "欺诈者碎片",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 19,
+   "icon": {
+    "x": 31,
+    "y": 451,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "阿拉卡力的欲望",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 2,
+   "icon": {
+    "x": 328,
+    "y": 73,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "仲裁官之握",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 20,
+   "icon": {
+    "x": 328,
+    "y": 451,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "唐玛祖的香炉",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 21,
+   "icon": {
+    "x": 625,
+    "y": 451,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "艾许的骁勇",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 22,
+   "icon": {
+    "x": 31,
+    "y": 514,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "裂隙领主的分歧",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 23,
+   "icon": {
+    "x": 328,
+    "y": 514,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "裂隙领主的融合体",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 24,
+   "icon": {
+    "x": 625,
+    "y": 514,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "弗伦的余波",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 25,
+   "icon": {
+    "x": 31,
+    "y": 577,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "弗伦的必然",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 26,
+   "icon": {
+    "x": 328,
+    "y": 577,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "乌崔德的星图",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 27,
+   "icon": {
+    "x": 625,
+    "y": 577,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "梅德维德的砍伐",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 28,
+   "icon": {
+    "x": 31,
+    "y": 640,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "沃拉娜的围城",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 29,
+   "icon": {
+    "x": 328,
+    "y": 640,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "夏巴夸亚的撕裂",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 3,
+   "icon": {
+    "x": 625,
+    "y": 73,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "斯泰恩的山岳",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 30,
+   "icon": {
+    "x": 625,
+    "y": 640,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "斯泰恩的凶残",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 31,
+   "icon": {
+    "x": 31,
+    "y": 703,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "莫丽根的洞察",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 32,
+   "icon": {
+    "x": 328,
+    "y": 703,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "托沃的雪崩",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 33,
+   "icon": {
+    "x": 625,
+    "y": 703,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "欧罗什的傲慢",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 34,
+   "icon": {
+    "x": 31,
+    "y": 766,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "欧罗什的信念",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 35,
+   "icon": {
+    "x": 328,
+    "y": 766,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "梅吉诺德的傲慢",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 36,
+   "icon": {
+    "x": 625,
+    "y": 766,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "努葛玛呼之火",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 37,
+   "icon": {
+    "x": 31,
+    "y": 829,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "西里之引",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 38,
+   "icon": {
+    "x": 328,
+    "y": 829,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "兰拉之飓风",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 39,
+   "icon": {
+    "x": 625,
+    "y": 829,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "瓜铁雷兹的消融",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 4,
+   "icon": {
+    "x": 31,
+    "y": 136,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "塞维拉的恶意",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 40,
+   "icon": {
+    "x": 31,
+    "y": 892,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "黑舌训示",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 41,
+   "icon": {
+    "x": 328,
+    "y": 892,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "塞维拉的虔诚",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 42,
+   "icon": {
+    "x": 625,
+    "y": 892,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "巨狼克星",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 43,
+   "icon": {
+    "x": 31,
+    "y": 955,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "索瑞的怨怒",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 44,
+   "icon": {
+    "x": 328,
+    "y": 955,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "希拉斯的饥渴",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 45,
+   "icon": {
+    "x": 625,
+    "y": 955,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "罪孽的悲叹",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 46,
+   "icon": {
+    "x": 31,
+    "y": 1018,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "无罪的野心",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 47,
+   "icon": {
+    "x": 328,
+    "y": 1018,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "阿兹里的圣礼",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 5,
+   "icon": {
+    "x": 328,
+    "y": 136,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "阿兹里的焦躁",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 6,
+   "icon": {
+    "x": 625,
+    "y": 136,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "泽佛伊的恶名",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 7,
+   "icon": {
+    "x": 31,
+    "y": 199,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "扎洛卡的反叛",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 8,
+   "icon": {
+    "x": 328,
+    "y": 199,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "奥辛之誓",
+   "kind": "gem",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": 9,
+   "icon": {
+    "x": 625,
+    "y": 199,
+    "size": 51
+   },
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "远古危机碎片",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "褪色危机碎片",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "风蚀危机碎片",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "起源核心",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "起源火花",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "起源摇篮",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "破损三耀之火",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "欧罗什之传说",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "暗影呼唤",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "谒王之约",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "君王之颅",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "裂隙石",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "裂隙碎片",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "梦魇拟像",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "梦魇拟像裂片",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "先祖秘藏日志",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "梅德维德之传说",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "沃拉娜之传说",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "乌崔德之传说",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "懦弱的命运",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "危难的命运",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "胜利的命运",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "重铸三耀之火",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "渡鸦倒影",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "塞维拉第一印记",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "塞维拉第二印记",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "塞维拉第三印记",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "巨灵币",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "贪婪战书",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "T6 引路石",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "T11 引路石",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "T14 引路石",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "T15 引路石",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "神庙石板",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "先祖秘藏石板",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "裂隙石板",
+   "kind": "ticket",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  },
+  {
+   "name": "神圣石",
+   "kind": "rate",
+   "unit": null,
+   "time": null,
+   "state": "missing",
+   "note": "等待填写",
+   "id": null,
+   "icon": null,
+   "ask": null,
+   "bid": null,
+   "askQty": null,
+   "bidQty": null,
+   "sellD": null,
+   "previous": null
+  }
+ ],
+ "routes": [
+  {
+   "id": "divinity",
+   "label": "神圣仲裁官",
+   "inputs": "起源核心 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": 100,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "买成品",
+     "inputs": "起源核心 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "起源核心",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": true
+    },
+    {
+     "label": "买两件合成",
+     "inputs": "起源火花 × 1 + 起源摇篮 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "起源火花",
+       "qty": 1
+      },
+      {
+       "name": "起源摇篮",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": true
+    },
+    {
+     "label": "自刷双殿",
+     "inputs": "T15 引路石 × 2",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "T15 引路石",
+       "qty": 2
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "首通任务材料不能循环复刷。成品与合成二选一。自刷要找两处新殿堂，另记过路、失败和开图耗时。历史样本，0.5.5 高难 1000 杀。300 场约 8 小时 20 分，高速角色，不含休息和自刷材料。",
+   "href": "/poe2/#/gem/15",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": [
+    {
+     "name": "炽天使之心",
+     "rate": 0.012
+    },
+    {
+     "name": "她的宣言",
+     "rate": 0.012
+    },
+    {
+     "name": "原型十七",
+     "rate": 0.03
+    },
+    {
+     "name": "仲裁官之握",
+     "rate": 0.03
+    }
+   ]
+  },
+  {
+   "id": "ash",
+   "label": "灰烬仲裁官",
+   "inputs": "远古危机碎片 × 1 + 褪色危机碎片 × 1 + 风蚀危机碎片 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": 144,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "三种复刷碎片各一片",
+     "inputs": "远古危机碎片 × 1 + 褪色危机碎片 × 1 + 风蚀危机碎片 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "远古危机碎片",
+       "qty": 1
+      },
+      {
+       "name": "褪色危机碎片",
+       "qty": 1
+      },
+      {
+       "name": "风蚀危机碎片",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": true
+    },
+    {
+     "label": "自刷三座城塞",
+     "inputs": "T15 引路石 × 3",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "T15 引路石",
+       "qty": 3
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "复刷按三片不同碎片计。自刷只列三座城塞各开一次的消耗，另记探索和重试。首通任务单独处理。历史样本，旧版高难 100 杀。100 场约 4 小时，含整理掉落，不含自刷城塞。",
+   "href": "/poe2/#/gem/1",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": [
+    {
+     "name": "仲裁官的点燃",
+     "rate": 0.06
+    }
+   ]
+  },
+  {
+   "id": "aberration",
+   "label": "畸变者",
+   "inputs": "破损三耀之火 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": 144,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "买破件后到锻砧修复",
+     "inputs": "破损三耀之火 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "破损三耀之火",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": true
+    },
+    {
+     "label": "直接买成品",
+     "inputs": "重铸三耀之火 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "重铸三耀之火",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": true
+    },
+    {
+     "label": "自刷欧罗什拿破件",
+     "inputs": "先祖秘藏日志 × 1 + 欧罗什之传说 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "先祖秘藏日志",
+       "qty": 1
+      },
+      {
+       "name": "欧罗什之传说",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "破件与成品只计一种，修复时间另记。自刷方案列出定向开海材料，已有目标岛可省，另记沿途开图费用。历史样本，旧版 562 杀。100 场约 4 小时，按备好门票连续挑战计。",
+   "href": "/poe2/#/gem/34",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": [
+    {
+     "name": "欧罗什的信念",
+     "rate": 0.05
+    },
+    {
+     "name": "欧罗什的傲慢",
+     "rate": 0.05
+    }
+   ]
+  },
+  {
+   "id": "bodach",
+   "label": "伯达克",
+   "inputs": "暗影呼唤 × 5",
+   "costD": null,
+   "cost10D": null,
+   "seconds": 144,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "买齐五份暗影呼唤",
+     "inputs": "暗影呼唤 × 5",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "暗影呼唤",
+       "qty": 5
+      }
+     ],
+     "outputsRaw": [],
+     "complete": true
+    },
+    {
+     "label": "从君王之颅开始自刷",
+     "inputs": "君王之颅 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "君王之颅",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    },
+    {
+     "label": "先打迷雾之王取头颅",
+     "inputs": "谒王之约 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "谒王之约",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "首通雕像部件另算。复刷成品方案按五份实际吃单。自刷只从一种前置票开始，另记仪式地图和补缺。历史样本，旧版 100 杀。1,000 场约 40 小时，含估价和上架。",
+   "href": "/poe2/#/gem/32",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": [
+    {
+     "name": "莫丽根的洞察",
+     "rate": 0.05
+    }
+   ]
+  },
+  {
+   "id": "raven",
+   "label": "黑鸦欺诈者",
+   "inputs": "渡鸦倒影 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": 100,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "买非任务版倒影",
+     "inputs": "渡鸦倒影 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "渡鸦倒影",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": true
+    },
+    {
+     "label": "开拟像自刷倒影",
+     "inputs": "梦魇拟像 × 1 + T14 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "梦魇拟像",
+       "qty": 1
+      },
+      {
+       "name": "T14 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    },
+    {
+     "label": "合成拟像再刷倒影",
+     "inputs": "梦魇拟像裂片 × 300 + T14 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "梦魇拟像裂片",
+       "qty": 300
+      },
+      {
+       "name": "T14 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "直接买倒影就不再扣拟像。自刷另计铺雾、积累亢奋和沿途开图。渡鸦之触碎片与欺诈者碎片都不能开镜。历史样本，旧版 近似值。101 场中抽计约 10 至 15 场，藏身处往返，不含自刷倒影。",
+   "href": "/poe2/#/gem/19",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": [
+    {
+     "name": "欺诈者碎片",
+     "rate": 0.043
+    },
+    {
+     "name": "唐玛祖的香炉",
+     "rate": 0.035
+    }
+   ]
+  },
+  {
+   "id": "sevira",
+   "label": "塞维拉",
+   "inputs": "塞维拉第一印记 × 1 + 塞维拉第二印记 × 1 + 塞维拉第三印记 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": null,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "三枚印记各一枚",
+     "inputs": "塞维拉第一印记 × 1 + 塞维拉第二印记 × 1 + 塞维拉第三印记 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "塞维拉第一印记",
+       "qty": 1
+      },
+      {
+       "name": "塞维拉第二印记",
+       "qty": 1
+      },
+      {
+       "name": "塞维拉第三印记",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": true
+    },
+    {
+     "label": "自刷重开的城堡",
+     "inputs": "",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "仅核算复刷非任务印记。自刷看奖励光球和城堡实际消耗，按缺口补票，勿重复计已自取的印记。",
+   "href": "/poe2/#/gem/40",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": []
+  },
+  {
+   "id": "zarokh",
+   "label": "扎洛卡",
+   "inputs": "巨灵币 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": null,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "四层试炼",
+     "inputs": "巨灵币 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "巨灵币",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": true
+    }
+   ],
+   "note": "区域等级至少 75、试炼次数 4。每次新开只消耗一枚，第四层不另买票。普通壶瓮遗物可重复使用。",
+   "href": "/poe2/#/gem/8",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": []
+  },
+  {
+   "id": "breach-duo",
+   "label": "裂隙据点双王",
+   "inputs": "裂隙石 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": null,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "成品裂隙石基础用量",
+     "inputs": "裂隙石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "裂隙石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    },
+    {
+     "label": "自制赠礼后培育",
+     "inputs": "裂隙碎片 × 300",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "裂隙碎片",
+       "qty": 300
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "一颗成品或 300 片合成赠礼后再培育，二选一。另记额外耗石天赋和沿途引路石。虫巢之血为玩法资源。",
+   "href": "/poe2/#/gem/22",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": []
+  },
+  {
+   "id": "medved",
+   "label": "梅德维德",
+   "inputs": "T11 引路石 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": null,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "岛已揭示",
+     "inputs": "T11 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "T11 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    },
+    {
+     "label": "传闻已指向目标",
+     "inputs": "先祖秘藏日志 × 1 + T11 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "先祖秘藏日志",
+       "qty": 1
+      },
+      {
+       "name": "T11 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    },
+    {
+     "label": "传说定向开海",
+     "inputs": "梅德维德之传说 × 1 + 先祖秘藏日志 × 1 + T11 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "梅德维德之传说",
+       "qty": 1
+      },
+      {
+       "name": "先祖秘藏日志",
+       "qty": 1
+      },
+      {
+       "name": "T11 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "开海前先读传闻。已揭示的岛不再扣日志。列出首领岛引路石参考，仍需按实际阶数和过路图补记。",
+   "href": "/poe2/#/gem/29",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": []
+  },
+  {
+   "id": "vorana",
+   "label": "沃拉娜",
+   "inputs": "T11 引路石 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": null,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "岛已揭示",
+     "inputs": "T11 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "T11 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    },
+    {
+     "label": "传闻已指向目标",
+     "inputs": "先祖秘藏日志 × 1 + T11 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "先祖秘藏日志",
+       "qty": 1
+      },
+      {
+       "name": "T11 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    },
+    {
+     "label": "传说定向开海",
+     "inputs": "沃拉娜之传说 × 1 + 先祖秘藏日志 × 1 + T11 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "沃拉娜之传说",
+       "qty": 1
+      },
+      {
+       "name": "先祖秘藏日志",
+       "qty": 1
+      },
+      {
+       "name": "T11 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "开海前先读传闻。已揭示的岛不再扣日志。列出首领岛引路石参考，仍需按实际阶数和过路图补记。",
+   "href": "/poe2/#/gem/28",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": []
+  },
+  {
+   "id": "uhtred",
+   "label": "乌崔德",
+   "inputs": "T14 引路石 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": null,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "岛已揭示",
+     "inputs": "T14 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "T14 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    },
+    {
+     "label": "传闻已指向目标",
+     "inputs": "先祖秘藏日志 × 1 + T14 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "先祖秘藏日志",
+       "qty": 1
+      },
+      {
+       "name": "T14 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    },
+    {
+     "label": "传说定向开海",
+     "inputs": "乌崔德之传说 × 1 + 先祖秘藏日志 × 1 + T14 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "乌崔德之传说",
+       "qty": 1
+      },
+      {
+       "name": "先祖秘藏日志",
+       "qty": 1
+      },
+      {
+       "name": "T14 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "开海前先读传闻。已揭示的岛不再扣日志。列出首领岛引路石参考，仍需按实际阶数和过路图补记。",
+   "href": "/poe2/#/gem/18",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": []
+  },
+  {
+   "id": "atziri",
+   "label": "红女王阿兹里",
+   "inputs": "建庙与铺路按实记账",
+   "costD": null,
+   "cost10D": null,
+   "seconds": 1503,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "建庙与铺路按实记账",
+     "inputs": "",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "神庙石板可选，按实际使用次数分摊。充能水晶和本轮阿兹里的纹章不单买，进入主宝库要计建庙和地图开销。历史样本，0.5.5 主宝库 100 杀。100 次主宝库共 41.75 小时，含开图与建庙。",
+   "href": "/poe2/#/gem/5",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": [
+    {
+     "name": "阿兹里的圣礼",
+     "rate": 0.01
+    },
+    {
+     "name": "阿兹里的焦躁",
+     "rate": 0.14
+    },
+    {
+     "name": "泽佛伊的恶名",
+     "rate": 0.1
+    }
+   ]
+  },
+  {
+   "id": "vault-of-awe",
+   "label": "敬畏宝库",
+   "inputs": "建庙与找房按实记账",
+   "costD": null,
+   "cost10D": null,
+   "seconds": null,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "建庙与找房按实记账",
+     "inputs": "",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "按实际开图和神庙石板使用次数分摊。瓦尔灯塔、充能水晶、敬畏宝库和史迹秘箱均无独立门票。",
+   "href": "/poe2/#/gem/4",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": []
+  },
+  {
+   "id": "sealed-vault",
+   "label": "封印宝库双王",
+   "inputs": "T6 引路石 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": null,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "宝库开图",
+     "inputs": "T6 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "T6 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "埃斯塔祖提的容器是场景互动对象。另记相邻地图解锁、实际引路石等阶与失败找图。",
+   "href": "/poe2/#/gem/3",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": []
+  },
+  {
+   "id": "styrn",
+   "label": "斯泰恩",
+   "inputs": "普通地图寻找堕落骑士之墓",
+   "costD": null,
+   "cost10D": null,
+   "seconds": null,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "普通地图寻找堕落骑士之墓",
+     "inputs": "",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "直面过往是前置天赋。记录实际地图和可选先祖秘藏石板分摊，先祖秘藏日志不作为门票。",
+   "href": "/poe2/#/gem/30",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": []
+  },
+  {
+   "id": "vruun",
+   "label": "弗伦",
+   "inputs": "普通地图寻找不稳定裂隙",
+   "costD": null,
+   "cost10D": null,
+   "seconds": null,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "普通地图寻找不稳定裂隙",
+     "inputs": "",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [],
+     "outputsRaw": [],
+     "complete": false
+    }
+   ],
+   "note": "按实际地图数和可选裂隙石板分摊。狂乱侵袭是天赋，找弗伦不用买裂隙石。",
+   "href": "/poe2/#/gem/25",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": []
+  },
+  {
+   "id": "fates10",
+   "label": "混沌试炼 · 10 关",
+   "inputs": "贪婪战书 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": null,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "只卖懦弱的命运",
+     "inputs": "贪婪战书 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "贪婪战书",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [
+      {
+       "name": "懦弱的命运",
+       "qty": 1
+      }
+     ],
+     "complete": true
+    },
+    {
+     "label": "只卖危难的命运",
+     "inputs": "贪婪战书 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "贪婪战书",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [
+      {
+       "name": "危难的命运",
+       "qty": 1
+      }
+     ],
+     "complete": true
+    },
+    {
+     "label": "只卖胜利的命运",
+     "inputs": "贪婪战书 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "贪婪战书",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [
+      {
+       "name": "胜利的命运",
+       "qty": 1
+      }
+     ],
+     "complete": true
+    }
+   ],
+   "note": "仅选与本轮实际掉落一致的一片。10 关战书要求区域等级至少 75。继续打到 30 关改用整轮记录。",
+   "href": "/poe2/?view=efficiency&kind=sale",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": []
+  },
+  {
+   "id": "fates30",
+   "label": "混沌试炼 · 30 关",
+   "inputs": "贪婪战书 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": null,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "同一张战书连过三段并卖三片",
+     "inputs": "贪婪战书 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "贪婪战书",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [
+      {
+       "name": "懦弱的命运",
+       "qty": 1
+      },
+      {
+       "name": "危难的命运",
+       "qty": 1
+      },
+      {
+       "name": "胜利的命运",
+       "qty": 1
+      }
+     ],
+     "complete": true
+    }
+   ],
+   "note": "完整通关才按三种各一片估值。两次续战不另扣战书，未打满按实得结算。自用开门不计售出，可选押注另记。",
+   "href": "/poe2/?view=efficiency&kind=sale",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": []
+  },
+  {
+   "id": "core-sale",
+   "label": "要塞外双殿",
+   "inputs": "T15 引路石 × 1",
+   "costD": null,
+   "cost10D": null,
+   "seconds": null,
+   "grossD": null,
+   "dph": null,
+   "options": [
+    {
+     "label": "只卖一枚火花",
+     "inputs": "T15 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "T15 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [
+      {
+       "name": "起源火花",
+       "qty": 1
+      }
+     ],
+     "complete": false
+    },
+    {
+     "label": "只卖一个摇篮",
+     "inputs": "T15 引路石 × 1",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "T15 引路石",
+       "qty": 1
+      }
+     ],
+     "outputsRaw": [
+      {
+       "name": "起源摇篮",
+       "qty": 1
+      }
+     ],
+     "complete": false
+    },
+    {
+     "label": "卖两种材料各一份",
+     "inputs": "T15 引路石 × 2",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "T15 引路石",
+       "qty": 2
+      }
+     ],
+     "outputsRaw": [
+      {
+       "name": "起源火花",
+       "qty": 1
+      },
+      {
+       "name": "起源摇篮",
+       "qty": 1
+      }
+     ],
+     "complete": false
+    },
+    {
+     "label": "合成后只卖一颗核心",
+     "inputs": "T15 引路石 × 2",
+     "costD": null,
+     "cost10D": null,
+     "outputD": null,
+     "inputsRaw": [
+      {
+       "name": "T15 引路石",
+       "qty": 2
+      }
+     ],
+     "outputsRaw": [
+      {
+       "name": "起源核心",
+       "qty": 1
+      }
+     ],
+     "complete": false
+    }
+   ],
+   "note": "只计实得的非任务材料。单卖与合成卖核心互斥。引路石按目标殿堂各开一次列示，另记找图、失败和交易时间。",
+   "href": "/poe2/?view=efficiency&kind=sale",
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "drops": []
+  }
+ ],
+ "community": [
+  {
+   "id": "ash-boss",
+   "name": "燃石巨塔打灰烬仲裁官",
+   "goal": "用灰烬仲裁官练一次巅峰首领战。能稳过机制后，再考虑买票刷「仲裁官的点燃」和首领专属装备。",
+   "prep": "先推进「先驱者的遗产」，把火焰抗性补到上限，留一个能快速换位置的移动技能。复刷比任务战更难，先试一套票。",
+   "buy": "首次先看门上的空槽。复刷在通货兑换分别搜远古危机碎片、褪色危机碎片、风蚀危机碎片，各要 1 片。已有的不用再买，也可去钢铁、古铜、磐石城塞分别自刷。",
+   "sell": "宝石按同名查价，传奇装备按底材和实际词缀比价。卖出后再记回款，所有尝试都扣票。自刷碎片用掉后不能再记一笔卖票收入。",
+   "risk": "火种正下方的圈有保护作用，别把所有地面特效都当安全区。高价掉落靠概率，先算一套票直接卖能换多少，再决定是否继续开塔。",
+   "steps": [
+    {
+     "label": "辨认首通",
+     "detail": "首通时有一片已就位。打西方谜题大厅的吉恩诺、东方谜题大厅的多里亚尼，带回任务碎片。已通关就跳过，准备完整三片。"
+    },
+    {
+     "label": "开封印",
+     "detail": "回燃石巨塔，找到封印通道并互动。对照凹槽放入不同的碎片，确认激活后进场。"
+    },
+    {
+     "label": "跟火种走",
+     "detail": "看到空中火种对着地上的圆圈落下，爆炸前站进对应的圈。连续出现多个圈时，记住火种落下的先后，前一个炸完再移到下一个。"
+    },
+    {
+     "label": "躲开正面",
+     "detail": "首领蓄力朝正面喷射光束时，侧移到光束外再打。换剑回满血后继续战斗，看到地面只留一条安全带就先跑进去。"
+    },
+    {
+     "label": "核对掉落",
+     "detail": "击败后先查血脉辅助宝石和传奇装备。首次还要调查第四敕令，按任务提示继续。复刷下一场需要新的一套碎片。"
+    }
+   ],
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "reviewedAt": "2026-12-18",
+   "category": "boss",
+   "prices": [
+    {
+     "name": "远古危机碎片",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "复刷燃石巨塔时所需的三种危机碎片之一，每轮用 1 片。",
+     "obtain": "首通去西方谜题大厅击败吉恩诺伯爵。复刷到要塞外找钢铁城塞，用 T15 或更高引路石开图，击败首领检查掉落。",
+     "trade": "复刷可在通货兑换搜「远古危机碎片」。首次请按任务取回所需碎片。",
+     "icon": "./art/ancient_crisis_fragment.webp"
+    },
+    {
+     "name": "褪色危机碎片",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "复刷燃石巨塔时所需的三种危机碎片之一，每轮用 1 片。",
+     "obtain": "首通先查门上的凹槽，任务不需要另买这片。复刷到要塞外找古铜城塞，用 T15 或更高引路石开图，击败首领检查掉落。",
+     "trade": "复刷可在通货兑换搜「褪色危机碎片」。首次请按任务取回所需碎片。",
+     "icon": "./art/faded_crisis_fragment.webp"
+    },
+    {
+     "name": "风蚀危机碎片",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "复刷燃石巨塔时所需的三种危机碎片之一，每轮用 1 片。",
+     "obtain": "首通去东方谜题大厅击败多里亚尼。复刷到要塞外找磐石城塞，用 T15 或更高引路石开图，击败首领检查掉落。",
+     "trade": "复刷可在通货兑换搜「风蚀危机碎片」。首次请按任务取回所需碎片。",
+     "icon": "./art/weathered_crisis_fragment.webp"
+    },
+    {
+     "name": "仲裁官的点燃",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null
+    }
+   ],
+   "related": [
+    {
+     "name": "仲裁官的点燃",
+     "id": 1
+    }
+   ],
+   "authors": 0,
+   "published": "",
+   "netDph": null,
+   "runs": null
+  },
+  {
+   "id": "ocean-expedition",
+   "name": "开海图，登岛炸宝箱",
+   "goal": "用日志揭开群岛，挑有宏大先祖秘藏的岛，炸出宝箱和符文怪物，捡通货、引路石和装备。",
+   "prep": "到异界后在塔庙避难所找法罗，按任务去君锋镇废墟，依次和丹宁、马克鲁说话。备几颗自己打得动的引路石。",
+   "buy": "首次找马克鲁拿任务日志。以后在通货兑换里搜「先祖秘藏日志」，先买一本。想自己刷，就在异界的先祖秘藏里用炸药覆盖大标记，打符文怪物，有机会掉日志。",
+   "sell": "捡到的通货按实际数量记。留够下一轮引路石，多余的引路石和有价值的装备去市集查价。按整片海域算一次日志钱，再扣每张图的引路石。",
+   "risk": "日志只负责揭开海域，登岛还要引路石。残片影响同一颗炸药和后面整串炸药，最后才炸到的加成补不到前面的箱子。",
+   "steps": [
+    {
+     "label": "找小船",
+     "detail": "把日志放背包里，打开异界图鉴，沿海岸找小船。点不了就先打通连到海边的地图，再回来点船。"
+    },
+    {
+     "label": "揭开海域",
+     "detail": "鼠标停在小船上看这片海域的提示，确认后消耗日志。第一趟按任务找桂温妮，救下她后继续探索。"
+    },
+    {
+     "label": "选岛开图",
+     "detail": "在群岛里找带三耀之火图标、说明写着「宏大先祖秘藏」的地图。沿连线打过去，放入引路石进岛。"
+    },
+    {
+     "label": "先看后炸",
+     "detail": "绕场找宝箱标记，读沿途维金残片的词缀。从起点逐颗放炸药，先覆盖能提高宝箱收益的残片，再接宝箱。跳过会让你打不动怪的残片。"
+    },
+    {
+     "label": "清怪开箱",
+     "detail": "检查炸药范围确实盖到目标，再点引爆。沿爆破路线清怪，逐个点开挖出来的宝箱，离岛前回头检查漏掉的箱子。"
+    }
+   ],
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "reviewedAt": "2026-12-18",
+   "category": "map",
+   "prices": [
+    {
+     "name": "先祖秘藏日志",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "普通日志每本揭示一片新海域。首通按任务使用对应人物的日志。",
+     "obtain": "在普通异界地图的先祖秘藏中炸出符文怪和宝箱，击败怪物、开箱时有机会获得。",
+     "trade": "通货兑换搜「先祖秘藏日志」。已揭示的目标岛不需要再花一本日志。",
+     "icon": "./art/expedition_logbook.webp"
+    }
+   ],
+   "related": [],
+   "authors": 0,
+   "published": "",
+   "netDph": null,
+   "runs": null
+  },
+  {
+   "id": "citadel-parts",
+   "name": "找三种城塞，打首领卖危机碎片",
+   "goal": "能打高阶地图、暂时不想打灰烬仲裁官，就在城塞这一站收手，卖掉开塔用的碎片。",
+   "prep": "先确认自己能稳定打过 15 阶地图首领。每开一座城塞，准备一颗 15 阶或更高的引路石。沿途地图另算。",
+   "buy": "背包没有合适的引路石，就在市集按等阶筛选。先排除会让你打不动或容易死的词缀，再看引路石本身的引路石掉落几率。刷碎片不用先买碎片。",
+   "sell": "在通货兑换把实际捡到的碎片放到交出的一侧，选择想收的通货。看清有多少人收、手里这几片能换多少。扣掉城塞和沿途的开图成本。",
+   "risk": "别在任务谜题大厅等刷新。1.0 仍可用引路石自身的掉落几率争取额外碎片，石板上增加引路石掉落的词缀对这三种碎片已无效。",
+   "steps": [
+    {
+     "label": "找城市",
+     "detail": "打开异界图鉴，沿已打通的路线往外探索，顺路完成先驱高塔来揭开周围区域。留意雾里的光柱，以及成片屋顶、帐篷或金字塔。"
+    },
+    {
+     "label": "认城塞",
+     "detail": "把鼠标停在节点上读全名。钢铁城塞出远古危机碎片，古铜城塞出褪色危机碎片，磐石城塞出风蚀危机碎片。只卖票时，遇到哪座都能刷。"
+    },
+    {
+     "label": "连路开图",
+     "detail": "先打通与城塞相连的地图。能选中城塞后，再放入给它留的高阶引路石，确认地图词缀并开启。"
+    },
+    {
+     "label": "打王捡票",
+     "detail": "跟着地图目标找到首领。钢铁打吉恩诺，古铜打亚曼拉，磐石打多里亚尼。打完检查地上的碎片名和数量，回图鉴找下一座。"
+    }
+   ],
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "reviewedAt": "2026-12-18",
+   "category": "ticket",
+   "prices": [
+    {
+     "name": "T15 引路石",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "复刷时自行开城塞用的引路石。买齐三片即可跳过城塞。",
+     "obtain": "在高阶异界地图拾取，或在市集按等阶筛选。",
+     "trade": "在市集筛选引路石及等阶。",
+     "icon": "./art/waystone__28tier_15_29.webp"
+    },
+    {
+     "name": "远古危机碎片",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "复刷燃石巨塔时所需的三种危机碎片之一，每轮用 1 片。",
+     "obtain": "首通去西方谜题大厅击败吉恩诺伯爵。复刷到要塞外找钢铁城塞，用 T15 或更高引路石开图，击败首领检查掉落。",
+     "trade": "复刷可在通货兑换搜「远古危机碎片」。首次请按任务取回所需碎片。",
+     "icon": "./art/ancient_crisis_fragment.webp"
+    },
+    {
+     "name": "褪色危机碎片",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "复刷燃石巨塔时所需的三种危机碎片之一，每轮用 1 片。",
+     "obtain": "首通先查门上的凹槽，任务不需要另买这片。复刷到要塞外找古铜城塞，用 T15 或更高引路石开图，击败首领检查掉落。",
+     "trade": "复刷可在通货兑换搜「褪色危机碎片」。首次请按任务取回所需碎片。",
+     "icon": "./art/faded_crisis_fragment.webp"
+    },
+    {
+     "name": "风蚀危机碎片",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "复刷燃石巨塔时所需的三种危机碎片之一，每轮用 1 片。",
+     "obtain": "首通去东方谜题大厅击败多里亚尼。复刷到要塞外找磐石城塞，用 T15 或更高引路石开图，击败首领检查掉落。",
+     "trade": "复刷可在通货兑换搜「风蚀危机碎片」。首次请按任务取回所需碎片。",
+     "icon": "./art/weathered_crisis_fragment.webp"
+    }
+   ],
+   "related": [],
+   "authors": 0,
+   "published": "",
+   "netDph": null,
+   "runs": null
+  },
+  {
+   "id": "castaway-gold",
+   "name": "颠沛领域，沿海救魂再回岛心挖金",
+   "goal": "沿岸清怪拿金币，再炸开岛中心的埋藏宝藏。自己缺金币可以单刷，带队时另外算组队收入。",
+   "prep": "先在异界图鉴找到暗金地图「颠沛领域」，有些攻略叫「漂流者之所」。核对节点说明里的「所有掉落物品转化为金币」，别把普通黄色地图当成金币图。",
+   "buy": "沿湖岸、海边探索，找到目标后打通相邻路线。开图只需一颗引路石，市集可筛选提高区域金币数量的词缀。地图节点要自己找到，买到这种引路石也无法把普通图变成颠沛领域。",
+   "sell": "单刷对比进出地图的金币余额。带队只把实际收到的通货计作收入，扣掉开图成本，另记找图、等人和清图用时。金币单列，别把同一趟的金币再折成神圣石加一遍。",
+   "risk": "杀掉首领后还要炸宝藏。炸药包只在本次副本内有效，别带着它先回城。打完要继续找新节点，别按连续进同一张图来估算效率。",
+   "steps": [
+    {
+     "label": "选图进场",
+     "detail": "在地图装置选中已连通的颠沛领域，放入能稳打的引路石。组队先说好谁带路、是否收费，确认队友到齐再开图。"
+    },
+    {
+     "label": "沿岸救魂",
+     "detail": "落地后沿海岸往同一方向绕一圈。岛的四边分布着四个被困灵魂，看到就靠近互动解救，顺路打怪、开箱、捡金币。"
+    },
+    {
+     "label": "沉船取炸药",
+     "detail": "看到黄色检查点就去旁边的沉船，击败「沉溺舰队的托雷克」，捡「腐烂的炸药包」。如果先遇到首领，拿完炸药继续沿岸找剩下的灵魂。"
+    },
+    {
+     "label": "岛心引爆",
+     "detail": "回到岛中央的高地，找灵魂围着转的圆圈。带着炸药包点圈内的宝藏互动点，按提示放置炸药。等宝藏炸开、捡完金币并看到完成提示，再回城。"
+    }
+   ],
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "reviewedAt": "2026-12-18",
+   "category": "map",
+   "prices": [
+    {
+     "name": "神圣石",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null
+    }
+   ],
+   "related": [],
+   "authors": 0,
+   "published": "",
+   "netDph": null,
+   "runs": null
+  },
+  {
+   "id": "expedition-map",
+   "name": "在普通地图炸双红旗，攒先祖秘藏日志",
+   "goal": "在异界普通地图里找先祖秘藏，炸出符文怪、开宝箱，收集可以卖掉或留着开海域的日志。",
+   "prep": "选自己能稳定清掉成群怪物的地图等阶。第一张只练布置炸药，留出能边退边打的空地。",
+   "buy": "地图上已有先祖秘藏就只备引路石。想主动加一次遭遇，在市集搜「先祖秘藏石板」，看剩余次数再买。打先祖秘藏的怪也有机会捡到。进普通图不用先买日志。",
+   "sell": "打开通货兑换，把「先祖秘藏日志」放在付出一侧，看批量能换回多少通货。引路石按等阶和词缀另查市集。只记已卖出的金额，扣掉引路石和本次石板消耗。",
+   "risk": "想自己用日志，先在异界图鉴打通君锋镇废墟附近船形图标旁的地图，再看海域传闻、点船形图标消耗一本。登岛另用引路石。宏大先祖秘藏里不会继续掉日志，要攒下一批就回普通图。地图能卖多少取决于成交情况。",
+   "steps": [
+    {
+     "label": "确认开图",
+     "detail": "在地图装置选已连通的普通地图，放入引路石。图上没有先祖秘藏时，把一块先祖秘藏石板放进可用槽，确认预览出现该玩法再开。"
+    },
+    {
+     "label": "找双红旗",
+     "detail": "进图找炸药引爆器，先清掉旁边的怪。绕场一圈，认准标记符文怪的双红旗，挑两三处旗子密集、顺路能炸到宝箱的地方。"
+    },
+    {
+     "label": "先读残片",
+     "detail": "看到维金残片，先点开看奖励和怪物强化。它的效果从炸到它的这一爆开始，后面的怪和箱子也会受影响。第一次宁可绕过难打的残片，多圈旗子。"
+    },
+    {
+     "label": "连放炸药",
+     "detail": "点技能栏旁的炸药图标，从引爆器附近往外一枚枚接。挪动绿圈，看旗子和宝箱标记变绿再落点。两个目标够不到时，先保双红旗。"
+    },
+    {
+     "label": "引爆开箱",
+     "detail": "放完后回到起点点引爆器。沿炸药线逐波清怪，下一段没响就回头找漏怪。结束后沿原路开挖出的箱子，捡「先祖秘藏日志」和有用的引路石。"
+    }
+   ],
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "reviewedAt": "2026-12-18",
+   "category": "map",
+   "prices": [
+    {
+     "name": "先祖秘藏日志",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "普通日志每本揭示一片新海域。首通按任务使用对应人物的日志。",
+     "obtain": "在普通异界地图的先祖秘藏中炸出符文怪和宝箱，击败怪物、开箱时有机会获得。",
+     "trade": "通货兑换搜「先祖秘藏日志」。已揭示的目标岛不需要再花一本日志。",
+     "icon": "./art/expedition_logbook.webp"
+    },
+    {
+     "name": "先祖秘藏石板",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "给一张地图增加先祖秘藏遭遇。",
+     "obtain": "刷图留意石板掉落，仓库里用完整名称检索，也可在市集找。",
+     "trade": "在市集按石板名称搜，比较剩余次数。地图已带该玩法可省。",
+     "icon": "./art/expedition_tablet.webp"
+    }
+   ],
+   "related": [],
+   "authors": 0,
+   "published": "",
+   "netDph": null,
+   "runs": null
+  },
+  {
+   "id": "commander-maps",
+   "name": "派指挥官清附近的异界图",
+   "goal": "把用不完的引路石交给指挥官，替你打通附近地图，带回通货和装备。",
+   "prep": "进异界找瓦瑞克，选阵营建据点，接着做攻城任务。击败城主后捡钥匙，开宝库，检查有没有俘虏可救。救人后完成对话，确认赛季面板里已有可用指挥官。",
+   "buy": "派兵清图要消耗引路石。先用自己刷图掉的低阶石头，缺了再找多里亚尼买。刷图时打掉补给箱旁的守卫、开箱取补给，回据点招兵。第一趟可以不加石板。",
+   "sell": "通货按实收记，装备查过市集、有买家再算回款。把引路石和石板记为消耗，补兵花的金币另记一笔。",
+   "risk": "驻守城堡和派兵清图要分开选。地图离得远会多花赶路时间，部队也会损耗。亲自攻城开的宝库别算进指挥官的收益。",
+   "steps": [
+    {
+     "label": "选指挥官",
+     "detail": "打开异界图鉴，展开「瓦尔克拉斯征服者」面板，选一名空闲指挥官，进入指挥模式。"
+    },
+    {
+     "label": "挑近图",
+     "detail": "在图鉴上找指挥官当前的位置，点附近可派兵的地图，放入一颗低阶引路石。先试一张，观察需要多久。"
+    },
+    {
+     "label": "拨兵出发",
+     "detail": "从预备队里给指挥官分兵，检查兵力和预计耗时，确认派遣。给自己留些兵，免得下一场攻城无人可用。"
+    },
+    {
+     "label": "回图领奖",
+     "detail": "清完后点该地图上的战利品图标，取走物品。检查还剩多少兵，缺兵先补，再挑相邻地图继续。"
+    }
+   ],
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "reviewedAt": "2026-12-18",
+   "category": "map",
+   "prices": [],
+   "related": [],
+   "authors": 0,
+   "published": "",
+   "netDph": null,
+   "runs": null
+  },
+  {
+   "id": "chaos-fates",
+   "name": "一张战书刷命运，打完十关再决定续不续",
+   "goal": "打完第 10 关先拿一片命运。能承受叠加的试炼词缀，再用同一张战书连打两段，凑齐三种碎片出售。",
+   "prep": "先解锁第三章混沌大殿。第一次按 10 关准备，能稳打三场首领再考虑续关。无需石板或引路石。",
+   "buy": "高阶地图掉落的贪婪战书可以自用，也能在市集搜「贪婪战书」。建议先筛区域等级至少 75，再展开物品确认「试炼数量 10」。不要只看物品等级。",
+   "sell": "在通货兑换逐一查懦弱、危难、胜利的命运，按各自有量的收购价估算。实收只记卖出的片数。同票续战全程扣一张战书，中途失败也记花费和用时。",
+   "risk": "同一张战书连续通过三段才可按三种各一片算。分开买三张各打十关可能重复，不能提前算成一套。",
+   "steps": [
+    {
+     "label": "放入战书",
+     "detail": "传送到第三章混沌大殿，和入口的试炼装置互动，放入一张战书。先看命运提示，再开始第一关。"
+    },
+    {
+     "label": "逐关领奖",
+     "detail": "每关选一个自己能承受的负面效果，之前选的会保留。看清房间目标，例如献祭关要把怪引进血圈再杀。过关先开宝箱，再选下一关。"
+    },
+    {
+     "label": "拿第一片",
+     "detail": "第 4、7、10 关打首领。第 10 关打完检查掉落，乌索玛尔对应懦弱的命运，巴赫拉克对应危难的命运，切扎对应胜利的命运。"
+    },
+    {
+     "label": "决定续关",
+     "detail": "前十关已经吃力就收手。还能稳打，选继续挑战，先打到第 20 关，再选一次继续打到第 30 关。两次都不用新战书，额外押注可跳过。"
+    },
+    {
+     "label": "留票出售",
+     "detail": "每段打完都捡起对应的命运。若目标是卖票，留着三片离场。把它们交给门上的机关就会消耗碎片去挑战试炼使者。"
+    }
+   ],
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "reviewedAt": "2026-12-18",
+   "category": "ticket",
+   "prices": [
+    {
+     "name": "贪婪战书",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "进入混沌试炼的消耗品。",
+     "obtain": "高阶地图有机会掉落。",
+     "trade": "在市集搜贪婪战书，逐张展开确认试炼数量为 10。"
+    },
+    {
+     "name": "懦弱的命运",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "开启试炼使者大门的三种碎片之一。",
+     "obtain": "在一段试炼的最后一关击败乌索玛尔，检查地面掉落。",
+     "trade": "通货兑换搜「懦弱的命运」，只卖票就别把碎片交给大门。"
+    },
+    {
+     "name": "危难的命运",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "开启试炼使者大门的三种碎片之一。",
+     "obtain": "在一段试炼的最后一关击败巴赫拉克，检查地面掉落。",
+     "trade": "通货兑换搜「危难的命运」，只卖票就别把碎片交给大门。"
+    },
+    {
+     "name": "胜利的命运",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "开启试炼使者大门的三种碎片之一。",
+     "obtain": "在一段试炼的最后一关击败切扎，检查地面掉落。",
+     "trade": "通货兑换搜「胜利的命运」，只卖票就别把碎片交给大门。"
+    }
+   ],
+   "related": [],
+   "authors": 0,
+   "published": "",
+   "netDph": null,
+   "runs": null
+  },
+  {
+   "id": "origin-parts",
+   "name": "刷双殿，卖起源材料",
+   "goal": "能打 T15、暂时不想挑战塔顶首领，就把火花和摇篮卖给刷王的玩家。",
+   "prep": "先完成要塞内的剧情双殿，准备 T15 或更高的引路石。复刷要去要塞外寻找新节点。",
+   "buy": "仓库里有合适的引路石就直接用。没有时，在市集筛选 15 阶及以上引路石，避开自己打不了的词缀。刷材料不用先买起源核心。",
+   "sell": "单卖更划算就直接卖。若核心能多卖且有足量买单，到起源之塔多里亚尼旁的先驱反应堆放入两件材料，激活并捡起核心再卖。",
+   "risk": "任务材料不能当收入。合成卖掉后只记一笔回款。找图和走过路图的时间也要计入。",
+   "steps": [
+    {
+     "label": "找新殿堂",
+     "detail": "在舆图上从要塞往外开路，沿橙色光柱找节点。悬停看清名字，长老殿堂和主母殿堂都可以打。"
+    },
+    {
+     "label": "检查门槛",
+     "detail": "选中殿堂放入引路石，确认阶级、词缀。新节点失败可能要重新找，拿不准就先换石头。"
+    },
+    {
+     "label": "打王收材料",
+     "detail": "长老殿堂打菲克斯，主母殿堂打菲亚。打完检查掉落，按实际拿到的非任务材料记账。"
+    },
+    {
+     "label": "比较卖价",
+     "detail": "在通货兑换查看各自有多少人收。凑到火花和摇篮各一件，再把两件的立即卖出价相加，与一颗核心的立即卖出价比较。"
+    }
+   ],
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "reviewedAt": "2026-12-18",
+   "category": "ticket",
+   "prices": [
+    {
+     "name": "起源火花",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "起源核心的两件材料之一。任务物品和可交易的巅峰钥匙同名。",
+     "obtain": "首通在要塞内的长老殿堂击败菲克斯，激活远古奇物取走任务物品。复刷去要塞外探索新出现的殿堂，检查首领掉落。打完仍缺可以单买。",
+     "trade": "复刷可在通货兑换搜「起源火花」。已买成品或正在做首通任务就跳过。",
+     "icon": "./art/origin_spark.webp"
+    },
+    {
+     "name": "起源摇篮",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "起源核心的两件材料之一。任务物品和可交易的巅峰钥匙同名。",
+     "obtain": "首通在要塞内的主母殿堂击败菲亚，激活远古奇物取走任务物品。复刷去要塞外探索新出现的殿堂，检查首领掉落。打完仍缺可以单买。",
+     "trade": "复刷可在通货兑换搜「起源摇篮」。已买成品或正在做首通任务就跳过。",
+     "icon": "./art/origin_cradle.webp"
+    },
+    {
+     "name": "起源核心",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "同名的起源核心有任务物品和巅峰钥匙两版。首通按任务取得，复刷开战每轮用 1 颗非任务核心。",
+     "obtain": "首通在要塞的两座殿堂取任务材料。复刷改找要塞外新出现的殿堂，或买非任务材料。回起源之塔，在先驱反应堆放入起源火花、起源摇篮各 1 个，激活并拾取。",
+     "trade": "通货兑换搜「起源核心」。只比较成品与两件材料的合价，已买核心就别再买材料。任务版按任务取得。",
+     "icon": "./art/origin_core.webp"
+    },
+    {
+     "name": "T15 引路石",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "用于复刷时打开要塞外的殿堂。已买成品或材料就不需要用它去打殿堂。",
+     "obtain": "在高阶异界地图拾取，或到市集按等阶筛选。",
+     "trade": "在市集筛选引路石及等阶。",
+     "icon": "./art/waystone__28tier_15_29.webp"
+    }
+   ],
+   "related": [],
+   "authors": 0,
+   "published": "",
+   "netDph": null,
+   "runs": null
+  },
+  {
+   "id": "origin-boss",
+   "name": "起源之塔复刷神圣仲裁官",
+   "goal": "瞄准炽天使之心、她的宣言等宝石。先确认能过机制，再决定是否批量买票。",
+   "prep": "首通先打燃石巨塔的灰烬仲裁官，调查第四敕令后跟任务找多里亚尼。在要塞内完成双殿任务，取得任务材料。已完成首通就按下方复刷。",
+   "buy": "通货兑换搜「起源核心」，每轮消耗 1 颗非任务核心。也可分别买 1 个起源火花和 1 个起源摇篮。两种方式选一种，缺什么补什么。",
+   "sell": "点开下方关联宝石查看掉落。卖之前核对通货兑换的收购单价与数量。没有人收就先放仓库，实际成交后再记回款。",
+   "risk": "任务殿堂不能循环领票。自行备料要在要塞外另找新殿堂。旧版掉率和首通奖励都不能保证这一轮出货。",
+   "steps": [
+    {
+     "label": "算票价",
+     "detail": "把火花与摇篮的买入价相加，再与核心成品价比较。批量买票要检查最低价能买到几颗，先试一轮。"
+    },
+    {
+     "label": "合成开塔",
+     "detail": "买成品就直接登顶。买了散件就到起源之塔多里亚尼旁的先驱反应堆，各放 1 件并激活，捡起核心。到塔顶将核心放进装置。"
+    },
+    {
+     "label": "避开电区",
+     "detail": "长矛落地就横向移动，绕开地面持续放电的区域。别留在电区里硬打。"
+    },
+    {
+     "label": "拿神力",
+     "detail": "转阶段出现分身后，在落雷之间找空隙，先捡地上的神力，再趁增益生效打分身。"
+    },
+    {
+     "label": "核对掉落",
+     "detail": "打完检查宝石和其他掉落。没出目标也记一轮。想继续刷需要再准备一颗核心。"
+    }
+   ],
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "reviewedAt": "2026-12-18",
+   "category": "boss",
+   "prices": [
+    {
+     "name": "起源核心",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "同名的起源核心有任务物品和巅峰钥匙两版。首通按任务取得，复刷开战每轮用 1 颗非任务核心。",
+     "obtain": "首通在要塞的两座殿堂取任务材料。复刷改找要塞外新出现的殿堂，或买非任务材料。回起源之塔，在先驱反应堆放入起源火花、起源摇篮各 1 个，激活并拾取。",
+     "trade": "通货兑换搜「起源核心」。只比较成品与两件材料的合价，已买核心就别再买材料。任务版按任务取得。",
+     "icon": "./art/origin_core.webp"
+    },
+    {
+     "name": "起源火花",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "起源核心的两件材料之一。任务物品和可交易的巅峰钥匙同名。",
+     "obtain": "首通在要塞内的长老殿堂击败菲克斯，激活远古奇物取走任务物品。复刷去要塞外探索新出现的殿堂，检查首领掉落。打完仍缺可以单买。",
+     "trade": "复刷可在通货兑换搜「起源火花」。已买成品或正在做首通任务就跳过。",
+     "icon": "./art/origin_spark.webp"
+    },
+    {
+     "name": "起源摇篮",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null,
+     "what": "起源核心的两件材料之一。任务物品和可交易的巅峰钥匙同名。",
+     "obtain": "首通在要塞内的主母殿堂击败菲亚，激活远古奇物取走任务物品。复刷去要塞外探索新出现的殿堂，检查首领掉落。打完仍缺可以单买。",
+     "trade": "复刷可在通货兑换搜「起源摇篮」。已买成品或正在做首通任务就跳过。",
+     "icon": "./art/origin_cradle.webp"
+    },
+    {
+     "name": "炽天使之心",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null
+    },
+    {
+     "name": "她的宣言",
+     "ask": null,
+     "bid": null,
+     "unit": null,
+     "note": "可在「我的报价」填价",
+     "time": null
+    }
+   ],
+   "related": [
+    {
+     "name": "她的宣言",
+     "id": 15
+    },
+    {
+     "name": "原型十七",
+     "id": 16
+    },
+    {
+     "name": "炽天使之心",
+     "id": 17
+    },
+    {
+     "name": "仲裁官之握",
+     "id": 20
+    }
+   ],
+   "authors": 0,
+   "published": "",
+   "netDph": null,
+   "runs": null
+  },
+  {
+   "id": "ritual-omens",
+   "name": "驱灵祭坛换预兆",
+   "goal": "亲手清完一张图里的驱灵祭坛，攒贡品换能交易的预兆。",
+   "prep": "准备一颗能稳定清怪的引路石。祭坛开启后要在圈内连续打几波怪，第一次选熟悉的低阶地图。",
+   "buy": "先找图鉴上自带驱灵祭坛的地图。想指定地图，就做「神秘的祭坛」任务拿驱灵仪式石板，或在市集搜「驱灵仪式石板」。买前看剩余次数。",
+   "sell": "打开通货兑换，选自己要卖的预兆，看对面愿意出的价和收购量。每张图扣一颗引路石，再按实际使用次数分摊石板钱。",
+   "risk": "刷新会换掉当前这页，还要花贡品。没换到手的延期奖励不算收入，也别为了多刷一页把延期费花光。",
+   "steps": [
+    {
+     "label": "开祭坛图",
+     "detail": "在异界图鉴点目标地图，放入引路石。没有自带祭坛时，在可用石板栏放入驱灵仪式石板，确认地图说明出现驱灵祭坛再开启。"
+    },
+    {
+     "label": "圈内杀怪",
+     "detail": "找到地上的法阵，把附近的怪引到圈里再击杀。等祭坛能点了再开启，打掉复活的怪，拿到贡品。"
+    },
+    {
+     "label": "清完再挑",
+     "detail": "先别花贡品，继续找下一座祭坛。打完这张图的全部祭坛，再点祭坛查看恩典，优先查预兆的买价。"
+    },
+    {
+     "label": "兑换或延期",
+     "detail": "看中的预兆付得起就换走。贡品不够就选延期，点目标并确认，让它以后有机会再出现。先留够延期费，再考虑刷新。"
+    }
+   ],
+   "season": "conquerors_of_wraeclast",
+   "seasonName": "瓦尔克拉斯征服者",
+   "validity": "unverified",
+   "seasonTag": "赛季待核",
+   "reviewedAt": "2026-12-18",
+   "category": "map",
+   "prices": [],
+   "related": [],
+   "authors": 0,
+   "published": "",
+   "netDph": null,
+   "runs": null
+  }
+ ],
+ "archives": [],
+ "communityAt": null,
+ "communityMode": "按赛季核对",
+ "scanWarning": "",
+ "seasonCheck": "./pulse.json"
+}
