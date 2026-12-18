@@ -159,7 +159,7 @@
   'use strict';
 
   const EXPECTED_SEASON = '瓦尔克拉斯征服者';
-  const DATA_URL = './data.json';
+  const DATA_URL = './data.json?v=00a562c0d6';
   const PULSE_URL = '../market/pulse.json';
   const THEME_KEY = 'poe.theme';
   const PIN_PREFIX = 'poe2.currency.pins.v1:';
@@ -647,7 +647,7 @@
 
   async function readOptionalPulse() {
     try {
-      const res = await fetch(PULSE_URL, { cache: 'no-store', credentials: 'omit' });
+      const res = await fetch(PULSE_URL, { cache: 'no-store', credentials: 'omit', signal: typeof AbortSignal!=='undefined' && typeof AbortSignal.timeout==='function' ? AbortSignal.timeout(18000) : undefined });
       if (!res.ok) return null;
       const meta = await res.json();
       if (!meta || typeof meta !== 'object') return null;
@@ -710,10 +710,9 @@
     }
 
     try {
-      const [res, pulseActive] = await Promise.all([
-        fetch(DATA_URL, { cache: 'no-cache', credentials: 'omit' }),
-        readOptionalPulse()
-      ]);
+      let ready=false, pulseActive=null;
+      const pulsePromise=readOptionalPulse().then(active=>{ready=true;pulseActive=active;});
+      const res=await fetch(DATA_URL, {cache:'no-cache',credentials:'omit'});
       if (seq !== loadSeq) return;
       if (!res.ok) {
         throw new Error('读取 data.json 失败（HTTP ' + res.status + '）');
@@ -726,7 +725,22 @@
 
       state.nowMs = Date.now();
       state.checkedAt = cleanStr(data.checkedAt);
+      state.pulsePending=!ready;
       evaluateSeason(data, pulseActive);
+      if(!ready){
+        state.seasonReason='正在核对国服赛季。先看攻略，确认后再参与比价。';
+        pulsePromise.then(()=>{
+          if(seq!==loadSeq || state.error)return;
+          state.pulsePending=false;
+          evaluateSeason(data,pulseActive);
+          renderHeaderMeta();
+          const ranked=buildRankedList();
+          renderAlerts(ranked);
+          renderPinnedStrip(new Map(ranked.map(entry=>[entry.item.id,entry])));
+          renderLedger(ranked);
+          if(state.openItemId && !els.drawerBody.querySelector('input:focus'))renderDrawerContent(state.openItemId);
+        });
+      }
 
       const seen = new Set();
       const items = [];
@@ -832,7 +846,8 @@
     if (!state.seasonValid) {
       const bar = el('div', 'alert-bar is-danger');
       const text = el('div');
-      text.append(el('strong', '', '赛季已失效：'), document.createTextNode(state.seasonReason));
+      if(state.pulsePending)bar.className='alert-bar';
+      text.append(document.createTextNode(state.seasonReason));
       bar.appendChild(text);
       els.alertStack.appendChild(bar);
     } else {
