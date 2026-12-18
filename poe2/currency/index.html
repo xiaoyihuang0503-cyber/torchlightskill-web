@@ -16,7 +16,7 @@
     })();
   </script>
   <title>高价值通货图鉴 · 流放之路 2 国服</title>
-  <link rel="stylesheet" href="./style.css?v=2d7c11902e" />
+  <link rel="stylesheet" href="./style.css?v=f6b4734c23" />
 </head>
 <body>
   <header class="topbar">
@@ -85,7 +85,8 @@
     <div class="ledger-meta-bar">
       <div class="ledger-summary" id="ledgerSummary">正在读取通货数据…</div>
       <div class="ledger-actions">
-        <span class="sort-note">按单价从高到低 · 缺价不排名</span>
+        <span class="sort-note">单价降序 · 缺价不排名</span>
+        <button type="button" class="text-btn rune-switch" id="shapeOpen" hidden>残片反查</button>
         <button type="button" class="text-btn" id="bulkOpen">批量填价</button>
         <button type="button" class="text-btn" id="clearLocalPricesBtn" hidden>清空本机填价</button>
       </div>
@@ -179,7 +180,26 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=c6bcd5ed5e" defer></script>
+  <dialog id="shapeLookup" aria-labelledby="shapeTitle">
+    <div class="rune-head">
+      <div><small>先祖秘藏 · 维金残片</small><h2 id="shapeTitle">对照残片找奖励</h2></div>
+      <button type="button" id="shapeClose" class="close-btn" aria-label="关闭反查">×</button>
+    </div>
+    <div class="rune-search">
+      <label class="field"><span>区域等级</span><input type="number" inputmode="numeric" min="1" max="100" step="1" id="shapeLevel" placeholder="不限"></label>
+      <label class="field"><span>总槽数</span><select id="shapeCount"><option value="">不限</option></select></label>
+      <label class="field"><span>铭文位置</span><select id="shapePos"><option value="">任意格</option></select></label>
+      <button type="button" class="text-btn" id="shapeReset">重置</button>
+    </div>
+    <details id="glyphPicker">
+      <summary id="glyphCaption">选残片上已有的铭文</summary>
+      <div class="glyph-picker" id="glyphOptions"></div>
+    </details>
+    <div class="rune-caption" id="shapeStats" role="status"></div>
+    <div class="rune-results" id="shapeResults"></div>
+    <p class="rune-note">只查图鉴已收录的组合。铭文从左到右看，已有的一格也算槽位。引爆前先看游戏里的奖励预览。</p>
+  </dialog>
+  <script src="./app.js?v=6276bab545" defer></script>
 <dialog id="batch" aria-labelledby="batchTitle">
       <h2 id="batchTitle">批量填价</h2>
       <p>每行输入物品全名、空格和单价，单位是神圣石 D。也可以从表格复制两列。只更新列出的物品，保留已有成本。</p>

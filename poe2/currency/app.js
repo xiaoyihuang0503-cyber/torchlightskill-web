@@ -159,7 +159,7 @@
   'use strict';
 
   const EXPECTED_SEASON = '瓦尔克拉斯征服者';
-  const DATA_URL = './data.json?v=cfc358873f';
+  const DATA_URL = './data.json?v=54d2108e2f';
   const PULSE_URL = '../market/pulse.json';
   const THEME_KEY = 'poe.theme';
   const PIN_PREFIX = 'poe2.currency.pins.v1:';
@@ -597,6 +597,211 @@
   }
 
   /* ===== Normalization & Validation ===== */
+
+  /* ===== Expedition: compare real inscription order, no implied roll odds ===== */
+  const runeDialog = document.getElementById('shapeLookup');
+  const runeLevel = document.getElementById('shapeLevel');
+  const runeCount = document.getElementById('shapeCount');
+  const runePosition = document.getElementById('shapePos');
+  const runePicker = document.getElementById('glyphPicker');
+  let selectedGlyph = '';
+  let shapeOrigin = '';
+  let loadedShapes = [];
+
+  function normalizedShapes(raw) {
+    if (!Array.isArray(raw)) return [];
+    const out = [];
+    for (const value of raw.slice(0,50)) {
+      if (!value || !Array.isArray(value.glyphs) || value.glyphs.length < 2 || value.glyphs.length > 10) continue;
+      const {minLevel, maxLevel, quantity} = value;
+      if (!Number.isSafeInteger(minLevel) || minLevel < 1 || minLevel > 100 ||
+          (maxLevel !== null && (!Number.isSafeInteger(maxLevel) || maxLevel<minLevel || maxLevel>100)) ||
+          !Number.isSafeInteger(quantity) || quantity<1 || quantity>100) continue;
+      const glyphs = value.glyphs.map(g => ({name:cleanStr(g && g.name), icon:safeIconPath(g && g.icon)}));
+      if (glyphs.some(g=> !g.name || g.name.length>5 || !/^art\/glyph-[a-z]+\.webp$/.test(g.icon || ''))) continue;
+      out.push({minLevel,maxLevel,quantity,glyphs});
+    }
+    return out;
+  }
+
+  function shapeLimits(shape) {
+    return (shape.maxLevel ? shape.minLevel+'～'+shape.maxLevel : shape.minLevel+'+')+' 级';
+  }
+
+  function runeTile(g,index,interactive) {
+    const tile = el(interactive?'button':'span','rune-tile');
+    const pic = el('img','');
+    pic.alt = '';
+    pic.src = g.icon;
+    pic.width = 36;
+    pic.height = 36;
+    if (interactive) {
+      tile.type = 'button';
+      tile.setAttribute('aria-pressed',String(selectedGlyph===g.name));
+      tile.addEventListener('click',()=>{
+        selectedGlyph = selectedGlyph === g.name ? '' : g.name;
+        runePicker.open = false;
+        refreshShapes();
+        document.getElementById('glyphCaption').focus({preventScroll:true});
+      });
+    } else {
+      tile.title = '第 '+(index+1)+' 格 · '+g.name+'符文';
+      tile.appendChild(el('i','num',String(index+1)));
+    }
+    tile.append(pic,el('span','',g.name));
+    return tile;
+  }
+
+  function drawPattern(shape) {
+    const line = el('div','rune-line');
+    line.style.setProperty('--glyphs', String(shape.glyphs.length));
+    line.setAttribute('aria-label','铭文顺序');
+    shape.glyphs.forEach((g,n)=>line.appendChild(runeTile(g,n,false)));
+    return line;
+  }
+
+  function shapeDetail(item) {
+    const section=el('section','drawer-section rune-detail');
+    const head=el('div','sec-head');
+    const open=el('button','text-btn',shapeOrigin===item.id ? '返回反查结果' : '残片反查');
+    open.type='button';
+    open.addEventListener('click',()=>openShapes());
+    head.append(el('h3','', '维金残片 · 铭文顺序'),open);
+    section.append(head,el('p','rune-hint','先数总槽位，再从左到右核对铭文。这些图案不用买。只有游戏里预览到对应奖励，才能选择这组。'));
+    const show=el('div','rune-detail-body');
+    const controls=el('div','rune-controls');
+    const draw = idx=>{
+      const shape=item.runeshapes[idx];
+      controls.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(idx===n)));
+      const meta=el('div','rune-recipe-head');
+      meta.append(el('span','',shapeLimits(shape)+' · '+shape.glyphs.length+' 槽'),el('b','',item.name+' × '+shape.quantity));
+      show.replaceChildren(meta,drawPattern(shape));
+    };
+    if (item.runeshapes.length>1) {
+      item.runeshapes.forEach((shape,idx)=>{
+        const button=el('button','row-btn',shape.glyphs.length+' 槽 · ×'+shape.quantity);
+        button.type='button';
+        button.addEventListener('click',()=>{chosenPattern=shape;draw(idx);});
+        controls.appendChild(button);
+      });
+      section.appendChild(controls);
+    }
+    section.appendChild(show);
+    draw(Math.max(0,item.runeshapes.findIndex(x=>x===chosenPattern)));
+    return section;
+  }
+
+  function selectOptions(node,count,unit) {
+    const selected=node.value;
+    while(node.children.length>1)node.lastElementChild.remove();
+    for(let i=unit==='槽'?2:1;i<=count;i++){
+      const o=el('option','',unit==='槽'?i+' 槽':'第 '+i+' 格');
+      o.value=String(i);
+      node.appendChild(o);
+    }
+    node.value=Number(selected)>count?'':selected;
+  }
+
+  function initShapes() {
+    loadedShapes=state.items.flatMap(item=>item.runeshapes.map(shape=>({item,shape})));
+    document.getElementById('shapeOpen').hidden=!loadedShapes.length;
+    if(!loadedShapes.length)return;
+    selectOptions(runeCount,10,'槽');
+    selectOptions(runePosition,Number(runeCount.value)||10,'格');
+    const all=new Map();
+    loadedShapes.forEach(r=>r.shape.glyphs.forEach(g=>all.set(g.name,g)));
+    if(!all.has(selectedGlyph))selectedGlyph='';
+    const picker=document.getElementById('glyphOptions');
+    picker.replaceChildren();
+    [...all.values()].sort((a,b)=>a.name.localeCompare(b.name,'zh-CN')).forEach(g=>picker.appendChild(runeTile(g,0,true)));
+  }
+
+  let chosenPattern=null;
+  function refreshShapes() {
+    if (!runeDialog.open) return;
+    const count=Number(runeCount.value);
+    const pos=Number(runePosition.value);
+    const level=Number(runeLevel.value);
+    const results=document.getElementById('shapeResults');
+    const stats=document.getElementById('shapeStats');
+    const now=Date.now();
+    results.replaceChildren();
+    runePosition.disabled=!selectedGlyph;
+    document.getElementById('glyphCaption').textContent=selectedGlyph ? '已有铭文 · '+selectedGlyph+'符文　换一个' : '选残片上已有的铭文';
+    document.querySelectorAll('#glyphOptions button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===selectedGlyph)));
+    if (!runeLevel.validity.valid) {
+      stats.textContent='区域等级请输入 1 至 100 的整数。';
+      return;
+    }
+    const found=[];
+    for (const {item,shape} of loadedShapes) {
+      if (count && shape.glyphs.length!==count) continue;
+      if (level && (level<shape.minLevel || (shape.maxLevel && level>shape.maxLevel)))continue;
+      if (selectedGlyph && !shape.glyphs.some((g,n)=>g.name===selectedGlyph && (!pos || pos===n+1)))continue;
+      const unit=resolvePricing(item,now,true).effectiveSellD;
+      found.push({item,shape,value:unit===null?null:unit*shape.quantity});
+    }
+    const hasValues=found.some(x=>x.value!==null);
+    const valid=state.seasonValid;
+    stats.textContent=(!valid ? (state.activeSeason?'历史赛季 · 仅供参考　':'赛季待核 · 仅供参考　') : '')+
+      (found.length ? found.length+' 组 · '+new Set(found.map(x=>x.item.id)).size+' 种奖励'+
+      (hasValues?'　按整组估价排序，未计出现几率':'　按槽数排列，点奖励看刷法') :
+      '已收录的组合里没有匹配项。检查区域等级或取消铭文限制。');
+    found.sort((a,b)=> {
+      if ((a.value===null)!==(b.value===null))return a.value===null ? 1:-1;
+      return (b.value||0)-(a.value||0) || a.shape.glyphs.length-b.shape.glyphs.length || a.item._idx-b.item._idx;
+    });
+    const output=document.createDocumentFragment();
+    found.forEach(({item,shape,value})=>{
+      const btn=el('button','rune-result');
+      btn.type='button';
+      const head=el('span','rune-result-head');
+      const art=el('span','item-icon');
+      renderIconInto(art,item);
+      const label=el('span','rune-name-block');
+      label.append(el('b','',item.name+' × '+shape.quantity),el('small','',shapeLimits(shape)+' · '+shape.glyphs.length+' 槽'));
+      const price=el('span','num',value===null?'看刷法 →':'约 '+fmtD(value)+' →');
+      head.append(art,label,price);
+      btn.append(head,drawPattern(shape));
+      if(selectedGlyph)shape.glyphs.forEach((g,i)=>{
+        if(g.name===selectedGlyph && (!pos || pos===i+1))btn.querySelectorAll('.rune-tile')[i].classList.add('is-found');
+      });
+      btn.addEventListener('click',()=>{
+        shapeOrigin=item.id;
+        chosenPattern=shape;
+        runeDialog.close();
+        navigateToItem(item.id);
+        const section=els.drawerBody.querySelector('.rune-detail');
+        if(section) section.scrollIntoView({block:'nearest'});
+      });
+      output.appendChild(btn);
+    });
+    results.appendChild(output);
+    results.scrollTop=0;
+  }
+  function openShapes() {
+    if(!loadedShapes.length)return;
+    if(!runeDialog.open)runeDialog.showModal();
+    refreshShapes();
+    document.getElementById('shapeClose').focus({preventScroll:true});
+  }
+  document.getElementById('shapeOpen').addEventListener('click',openShapes);
+  document.getElementById('shapeClose').addEventListener('click',()=>runeDialog.close());
+  runeDialog.addEventListener('click',ev=>{if(ev.target===runeDialog){
+    const r=runeDialog.getBoundingClientRect();
+    if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)runeDialog.close();
+  }});
+  document.getElementById('shapeReset').addEventListener('click',()=>{
+    runeLevel.value=''; runeCount.value=''; selectedGlyph=''; runePosition.value='';
+    runePicker.open=false; selectOptions(runePosition,10,'格'); refreshShapes();
+  });
+  runeCount.addEventListener('change',()=>{
+    selectOptions(runePosition,Number(runeCount.value)||10,'格');
+    refreshShapes();
+  });
+  runePosition.addEventListener('change',refreshShapes);
+  runeLevel.addEventListener('input',refreshShapes);
+
   function normalizeItem(raw, idx) {
     if (!raw || typeof raw !== 'object') return null;
     const id = cleanStr(raw.id);
@@ -654,6 +859,8 @@
     materials.forEach(function (m) {
       searchParts.push(m.name, m.how);
     });
+    const runeshapes=normalizedShapes(raw.runeshapes);
+    if(runeshapes.length) searchParts.push('维金残片 先祖秘藏 符文组合',...runeshapes.map(shape=>shape.glyphs.length+'槽'));
 
     return {
       _idx: idx,
@@ -666,6 +873,7 @@
       route: cleanStr(raw.route) || '未指定入口',
       intro: cleanStr(raw.intro) || '',
       steps: steps,
+      runeshapes: runeshapes,
       materials: materials,
       risk: cleanStr(raw.risk) || '',
       repeat: cleanStr(raw.repeat) || '',
@@ -772,6 +980,7 @@
           renderPinnedStrip(new Map(ranked.map(entry=>[entry.item.id,entry])));
           renderLedger(ranked);
           if (state.openItemId) renderDrawerContent(state.openItemId, true);
+          if (runeDialog.open) refreshShapes();
         });
       }
 
@@ -807,6 +1016,7 @@
       }
 
       loadLocalState();
+      initShapes();
       state.loading = false;
       renderAll();
       syncRouteFromUrl();
@@ -1438,7 +1648,10 @@
     els.drawerBody.appendChild(viewPrice);
 
     // 2. Steps Flow
+    const mainShape = item.runeshapes.length && item.route.includes('维金残片');
+    if (mainShape) els.drawerBody.appendChild(shapeDetail(item));
     els.drawerBody.appendChild(buildDrawerStepsSection(item));
+    if (item.runeshapes.length && !mainShape) els.drawerBody.appendChild(shapeDetail(item));
 
     // 3. Clickable Materials / Tickets
     els.drawerBody.appendChild(buildDrawerMaterialsSection(item));
@@ -1975,6 +2188,7 @@
   });
 
   document.addEventListener('keydown', function (ev) {
+    if (runeDialog.open || document.getElementById('batch').open) return;
     if (ev.key === 'Escape') {
       if (!els.priceModalBackdrop.hidden) {
         ev.preventDefault();
@@ -2006,12 +2220,20 @@
   window.addEventListener('popstate', syncRouteFromUrl);
 
   // Periodic freshness re-check (2-hour TTL auto-enforcement)
-  setInterval(function () {
+  function recheckPrices() {
     if (!state.items.length) return;
+    const previous = state.nowMs;
     state.nowMs = Date.now();
+    const crossed = state.items.some(it => {
+      const expires = parseAsOfMs(it.asOf) + PRICE_TTL_MS;
+      return previous < expires && expires <= state.nowMs;
+    });
+    if (runeDialog.open && crossed) refreshShapes();
     if(els.drawerBackdrop.hidden && els.priceModalBackdrop.hidden) renderAll();
-    else if (state.openItemId && state.items.some(it=>{const stamp=parseAsOfMs(it.asOf);return Number.isFinite(stamp)&&Math.abs(state.nowMs-stamp-PRICE_TTL_MS)<=FRESHNESS_TICK_MS;})) renderAll(true);
-  }, FRESHNESS_TICK_MS);
+    else if (crossed) renderAll(true);
+  }
+  setInterval(recheckPrices, FRESHNESS_TICK_MS);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)recheckPrices();});
 
 
   const batch = document.getElementById('batch');
@@ -2037,7 +2259,7 @@
     }
     saveLocalPrices();text.value='';feedback.textContent='';batch.close();renderAll();showToast('已按 '+pending.size+' 条自填单价重新排序');
   };
-  setInterval(()=>{if(!document.hidden && !state.loading && els.drawerBackdrop.hidden && els.priceModalBackdrop.hidden && !batch.open)loadData(false)},300000);
+  setInterval(()=>{if(!document.hidden && !state.loading && els.drawerBackdrop.hidden && els.priceModalBackdrop.hidden && !batch.open && !runeDialog.open)loadData(false)},300000);
   /* ===== Boot ===== */
   applyTheme(document.documentElement.dataset.theme !== 'light');
   loadData(false);
