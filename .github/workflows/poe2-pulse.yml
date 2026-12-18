@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: write
   pages: write
 
@@ -45,9 +46,24 @@ jobs:
               commit --only -m 'Refresh POE2 season and activity' -- "$pulse"
           git push origin HEAD:refs/heads/main
           echo 'pushed=true' >> "$GITHUB_OUTPUT"
-      # A push authenticated by GITHUB_TOKEN does not trigger branch-based Pages.
-      - name: Request legacy Pages build
+      # Branch publishing can already be queued. A duplicate cancels the first build.
+      - name: Request a Pages build only if main has none
         if: steps.publish.outputs.pushed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+        run: |
+          set -euo pipefail
+          commit=$(git rev-parse HEAD)
+          sleep 15
+          branch=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$branch" != "$commit" ]]; then
+            echo 'Main advanced. The newer version takes precedence.'
+            exit 0
+          fi
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$commit&per_page=30" \
+            --jq '[.workflow_runs[] | select(.name == "pages build and deployment" and (.conclusion == null or .conclusion == "success"))] | length')
+          if [[ "$runs" != 0 ]]; then
+            echo 'Pages has already picked up this revision.'
+            exit 0
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
