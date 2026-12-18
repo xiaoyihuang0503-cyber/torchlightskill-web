@@ -159,7 +159,7 @@
   'use strict';
 
   const EXPECTED_SEASON = '瓦尔克拉斯征服者';
-  const DATA_URL = './data.json?v=21158a7368';
+  const DATA_URL = './data.json?v=e66b1924bc';
   const PULSE_URL = '../market/pulse.json';
   const THEME_KEY = 'poe.theme';
   const PIN_PREFIX = 'poe2.currency.pins.v1:';
@@ -1196,6 +1196,7 @@
       steps: steps,
       runeshapes: runeshapes,
       trial,
+      gemRoutes:normalizeGemRoutes(raw.gemRoutes),
       catalyst: catalyst,
       materials: materials,
       risk: cleanStr(raw.risk) || '',
@@ -1943,6 +1944,67 @@
     });
   }
 
+  // URLs always stay on the site's own allowlisted guide paths.
+  function normalizeGemRoutes(raw) {
+    if(!Array.isArray(raw))return [];
+    const rows=[], ids=new Set();
+    for(const row of raw){
+      if(!row || typeof row.id!=='string' || !SAFE_ID_RE.test(row.id) || ids.has(row.id))continue;
+      const name=cleanStr(row.name), role=cleanStr(row.role), caption=cleanStr(row.caption);
+      if(!name || !role || !caption || !Array.isArray(row.gems))continue;
+      const gems=row.gems.filter(g=>g && Number.isSafeInteger(g.id) && g.id>0 && g.id<=99999 && cleanStr(g.name))
+        .map(g=>({id:g.id,name:cleanStr(g.name)}));
+      if(!gems.length || gems.length!==row.gems.length)continue;
+      ids.add(row.id);rows.push({id:row.id,name,role,caption,gems});
+    }
+    return rows;
+  }
+
+  function gemLinks(item){
+    if(!item.gemRoutes.length)return null;
+    const section=el('section','drawer-section related-gems');
+    const header=el('div','sec-head');
+    header.append(el('h3','','首领走位和相关宝石'),el('small','','宝石按几率掉落'));
+    section.append(header);
+    const multi=item.gemRoutes.length>1;
+    if(multi)section.append(el('p','gem-help','先看日志揭示的海域。目标岛没有出现时，再确认定向预兆和下一本日志。点首领展开走位图。'));
+    for(const r of item.gemRoutes){
+      const route=el('details','gem-route');
+      route.open=!multi;
+      const summary=el('summary','');
+      const names=el('div','gem-role');
+      names.append(el('strong','',r.name),el('span','',r.role));
+      summary.append(names,el('span','gem-labels',r.gems.map(g=>g.name).join('、')));
+      const notes={
+        '顺路奖励':'日志是顺路奖励，不能用它指定斯泰恩。进有先祖秘藏的普通地图找他。',
+        '首通任务三选一':'三选一是任务奖励。下列宝石看首领掉落，无法在奖励中点选。',
+        '可选定向预兆':'已有目标岛可以直接去打，无需重复购买预兆。',
+        '同场掉落':'这件物品和下面的宝石出自同一场战斗，各自有掉落机会。'
+      };
+      route.append(summary);
+      if(Object.hasOwn(notes,r.role))route.append(el('p','gem-help',notes[r.role]));
+      const figure=el('figure','gem-diagram');
+      const map=el('img','');
+      map.loading='lazy';map.decoding='async';map.width=400;map.height=154;
+      map.alt=r.name+'走位示意图';
+      map.addEventListener('error',()=>{map.hidden=true;});
+      map.src='../art/'+r.id+'.svg';
+      figure.append(map,el('figcaption','',r.caption));
+      const links=el('div','gem-drops');
+      for(const g of r.gems){
+        const a=el('a','gem-link',g.name+' ↗');
+        a.href='../#/gem/'+g.id;
+        a.setAttribute('aria-label','查看'+g.name+'的宝石攻略');
+        links.append(a);
+      }
+      const more=el('a','boss-link','查看'+r.name+'完整路线 →');
+      more.href='../#/route/'+r.id;
+      route.append(figure,links,more);
+      section.append(route);
+    }
+    return section;
+  }
+
   function renderDrawerContent(id, preserveDraft) {
     const item = state.itemById.get(id);
     if (!item) return;
@@ -2002,6 +2064,13 @@
       drawerTools.append(jump);
     }
     const uses=buildUses(item,from);
+    const gems=gemLinks(item);
+    if(gems){
+      const jump=el('button','tool-btn gem-jump','首领走位和宝石 ↓');
+      jump.type='button';
+      jump.addEventListener('click',()=>gems.scrollIntoView({block:'start'}));
+      drawerTools.append(jump);
+    }
     if(uses){
       const jump=el('button','tool-btn uses-jump','查用途 '+uses.dataset.total+' ↓');
       jump.type='button';
@@ -2019,6 +2088,7 @@
     // 3. Clickable Materials / Tickets
     els.drawerBody.appendChild(buildDrawerMaterialsSection(item));
     if (trial) els.drawerBody.appendChild(trial);
+    if (gems) els.drawerBody.appendChild(gems);
     if (uses) els.drawerBody.appendChild(uses);
 
     // 4. Risk & Repeat

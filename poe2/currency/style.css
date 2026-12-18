@@ -1304,6 +1304,29 @@ a:hover {
   .trial-panel .field span {font-size:11.5px;}
 }
 
+.drawer-local-actions .gem-jump {border-color:var(--gold-line);color:var(--gold-hi);}
+.related-gems {scroll-margin-block:16px;}
+.related-gems .sec-head {flex-wrap:wrap;}
+.gem-route {border-bottom:1px solid var(--line);padding:0 0 9px;}
+.gem-route summary {list-style:none;position:relative;padding:6px 25px 6px 0;cursor:pointer;}
+.gem-route summary::-webkit-details-marker {display:none;}
+.gem-route summary::after {content:"+";position:absolute;top:2px;right:2px;font-size:20px;color:var(--gold-hi);}
+.gem-route[open] summary::after {content:"−";}
+.gem-role {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;}
+.gem-role strong {font-size:16px;line-height:1.45;font-weight:800;}
+.gem-role span {font-size:12px;color:var(--gold-hi);}
+.gem-labels,.gem-help {display:block;line-height:1.6;font-size:12.5px;color:var(--ink-2);margin:3px 0;}
+.gem-route[open] .gem-labels {display:none;}
+.gem-diagram {margin:9px 0 8px;}
+.gem-diagram img:not([hidden]) {display:block;margin:0 auto;width:100%;max-width:440px;height:auto;background:#141417;border-radius:5px;}
+.gem-diagram figcaption {margin-top:6px;font-size:14px;color:var(--ink);line-height:1.6;}
+.gem-drops {display:flex;flex-wrap:wrap;gap:6px;}
+.gem-link,.boss-link {display:inline-flex;align-items:center;min-height:36px;font-size:13px;color:var(--gold-hi);font-weight:600;text-decoration:none;}
+.gem-link {border:1px solid var(--gold-line);border-radius:var(--radius-sm);padding:5px 10px;background:var(--gold-tint);}
+.boss-link {margin-top:3px;color:var(--ink-2);}
+.gem-link:hover,.boss-link:hover,.gem-link:focus-visible,.boss-link:focus-visible {text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:540px){.gem-link,.boss-link{min-height:40px;}}
+
 /* 本机实刷记录 */
 .sort-mode {display:inline-flex;gap:2px;border:1px solid var(--line);padding:2px;border-radius:6px;background:var(--surface-input)}
 .sort-mode button {padding:5px 9px;background:transparent;border:0;color:var(--ink-2);font-size:12px;line-height:1.25;border-radius:4px;font-weight:700}

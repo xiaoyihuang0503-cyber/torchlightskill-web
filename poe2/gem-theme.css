@@ -1,3 +1,19 @@
+body .itemHero a.currency-detail {
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  margin: 6px 0 0 6px;
+  vertical-align:middle;
+  text-decoration:none;
+  font-weight:700;
+  white-space:nowrap;
+}
+body .itemHero a.currency-detail:hover, body .itemHero a.currency-detail:focus-visible {
+  border-color:var(--gold-bright);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
 /* ==========================================================================
    流放之路 2 国服 · 血脉辅助宝石图鉴 独立覆盖样式（gem-theme.css）
    挂载于现有 /poe2/index.html 样式表之后即可生效：

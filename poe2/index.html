@@ -1316,7 +1316,7 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
     .gem-history{color:var(--text-2);font-size:12px;padding:8px 16px 0}
     </style>
 <script defer data-catalog="瓦尔克拉斯征服者" src="/poe2/market/edition.js"></script>
-<link rel="stylesheet" href="/poe2/gem-theme.css?v=09f3a23af9">
+<link rel="stylesheet" href="/poe2/gem-theme.css?v=89ef9de797">
 </head>
 <body>
   <header class="topbar"><div class="brandline"><a class="brand" href="/"><span class="mark">✦</span><span>刷宝游戏<span>工具箱</span><small>LOOT GAME TOOLS</small></span></a><div class="brandlinks"><a href="/" class="home">返回主站</a><button id="themeToggle" type="button" aria-label="切换主题"></button></div></div>
@@ -1970,6 +1970,19 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
             document.title=o.name+' · 道具图鉴';
             document.getElementById('sheetGemName').textContent=o.name;
             sheetBodyEl.innerHTML=renderItem(o);
+            /* currency-guides:start */
+            const linkedTickets={"divinity-a2e7eba343":"origin-core","bodach-5fd1e565c8":"head-of-the-king","bodach-89e916a603":"an-audience-with-the-king","raven-19e35f93c1":"simulacrum","ash-e60eb0be96":"ancient-crisis-fragment","ash-c8a9c94cbf":"faded-crisis-fragment","ash-dbffc336e9":"weathered-crisis-fragment","divinity-739534f4d1":"origin-spark","divinity-d6cb89e46d":"origin-cradle","medved-0bcadaeaef":"expedition-logbook","vorana-0bcadaeaef":"expedition-logbook","uhtred-0bcadaeaef":"expedition-logbook","styrn-0bcadaeaef":"expedition-logbook","uhtred-4a48f7c881":"uhtreds-saga","breach-duo-f9c01d0f5d":"breach-splinter","breach-duo-8bfc274f89":"breachstone","breach-duo-7c2a44e503":"revelatory-wombgift","bodach-f4c8db4407":"call-of-the-shadows","raven-80f22bfc09":"ravens-reflection","aberration-a4cf54f4eb":"shattered-triskelion","aberration-53aa6a44c6":"the-triskelion-reforged"};
+            const guide=linkedTickets[o.id];
+            if(typeof guide==='string' && /^[a-z0-9-]+$/.test(guide)){
+              const open=document.createElement('a');
+              open.className='btn-sm currency-detail';
+              open.href='./currency/#/item/'+guide;
+              open.textContent='查刷法和成本 →';
+              open.setAttribute('aria-label','查看'+o.name+'的通货刷法和成本');
+              const box=sheetBodyEl.querySelector('.itemHero .copy-btn')?.parentElement;
+              if(box)box.appendChild(open);
+            }
+            /* currency-guides:end */
           }).catch(()=>{if(tok===generation)msgError()});
         }
         document.getElementById('sheetCloseBtn')?.focus({preventScroll:true})
