@@ -16,7 +16,7 @@
     })();
   </script>
   <title>高价值通货图鉴 · 流放之路 2 国服</title>
-  <link rel="stylesheet" href="./style.css?v=691072434c" />
+  <link rel="stylesheet" href="./style.css?v=8d1fbef846" />
 </head>
 <body>
   <header class="topbar">
@@ -170,6 +170,7 @@
             <input id="modalCostInput" name="costD" type="number" min="0" step="any" inputmode="decimal" placeholder="选填，如门票开销" />
           </label>
         </div>
+        <button class="fx-open" type="button" id="modalConvert">按崇高石或整组换算 →</button>
         <div id="modalPriceHint" class="modal-hint"></div>
         <div id="modalPriceError" class="modal-error" hidden></div>
         <div class="modal-actions">
@@ -202,6 +203,7 @@
         <button type="button" class="row-btn" id="runTimer">开始计时</button>
         <span id="runClock" class="num">计时包含找图和买票</span>
       </div>
+      <button class="fx-open" type="button" id="runConvert">按崇高石换算本批收支 →</button>
       <label class="run-first"><input type="checkbox" name="first">这批含首通奖励，只留记录，不参与排行</label>
       <div class="run-live" id="runPreview" role="status"></div>
       <div class="run-history-note">每批只选一个主目标记账，卖出的副产物可一并计入。不要重复算同一场的收入。数字只存当前浏览器。</div>
@@ -239,10 +241,28 @@
     <div class="rune-results" id="shapeResults"></div>
     <p class="rune-note">只查图鉴已收录的组合。铭文从左到右看，已有的一格也算槽位。引爆前先看游戏里的奖励预览。</p>
   </dialog>
-  <script src="./app.js?v=f624c9135f" defer></script>
-<dialog id="batch" aria-labelledby="batchTitle">
+  <script src="./app.js?v=e20e7d7552" defer></script>
+  <dialog id="convertQuote" aria-labelledby="fxTitle">
+    <div class="rune-head">
+      <div><small id="fxItem"></small><h2 id="fxTitle">折成神圣石</h2></div>
+      <button type="button" id="fxClose" class="close-btn" aria-label="关闭换算">×</button>
+    </div>
+    <form id="convertForm" novalidate autocomplete="off">
+      <label class="field"><span>换算后填入</span><select id="fxField"></select></label>
+      <div class="fx-parts">
+        <label class="field"><span>神圣石总数 D</span><input id="fxD" type="number" min="0" max="1000000000" step="any" inputmode="decimal" placeholder="可留空"></label>
+        <label class="field"><span>崇高石总数 E</span><input id="fxE" type="number" min="0" max="1000000000" step="any" inputmode="decimal" placeholder="可留空"></label>
+      </div>
+      <label class="field" id="fxCountRow"><span id="fxCountLabel">这组有几件</span><input id="fxCount" type="number" value="1" min="1" step="1" max="1000000" inputmode="numeric"></label>
+      <div id="fxRateBox"></div>
+      <output id="fxOutput" class="num" for="fxD fxE fxCount fxField" aria-live="polite"></output>
+      <div class="fx-footer"><small>只填入表单，原表保存后生效。</small><button type="submit" id="fxSubmit" class="btn-primary">填入</button></div>
+    </form>
+  </dialog>
+  <dialog id="batch" aria-labelledby="batchTitle">
       <h2 id="batchTitle">批量填价</h2>
-      <p>每行输入物品全名、空格和单价，单位是神圣石 D。也可以从表格复制两列。只更新列出的物品，保留已有成本。</p>
+      <p>每行填物品全名、空格和单价。支持 D、E，省略单位按 D。整组报价在末尾加 /件数。可从表格复制两列，只更新列出的售价。</p>
+      <div id="batchRateBox"></div>
       <textarea id="batchText" maxlength="24000" aria-label="每行填一个物品名和单价" placeholder="物品全名  单价" rows="7"></textarea>
       <div id="batchFeedback" role="alert"></div>
       <div><button class="btn-ghost" type="button" id="bulkClose">取消</button>

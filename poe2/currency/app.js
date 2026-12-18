@@ -1256,7 +1256,7 @@
 
   /* ===== Data Loading ===== */
   async function loadData(isManualRefresh) {
-    if (!isManualRefresh && (runDialog.open || runeDialog.open || usageDialog.open || batch.open)) return;
+    if (!isManualRefresh && (runDialog.open || runeDialog.open || usageDialog.open || fx.dialog.open || batch.open)) return;
     const seq = ++loadSeq;
     state.loading = true;
     state.error = null;
@@ -1282,6 +1282,9 @@
       state.nowMs = Date.now();
       state.checkedAt = cleanStr(data.checkedAt);
       state.cacheStatus = cleanStr(data.privateState);
+      state.conversion = state.cacheStatus==='ready' && data.conversion ? {
+        value:data.conversion.exaltedPerDivine, at:parseAsOfMs(data.conversion.asOf)
+      } : null;
       state.pulsePending=!ready;
       evaluateSeason(data, pulseActive);
       if(!ready){
@@ -2249,7 +2252,10 @@
 
     box.appendChild(readout);
     if (pricing.parts.length && state.seasonValid) box.appendChild(buildCostParts(item, pricing, inCost));
-    box.append(form, errMsg, note);
+    const convert=el('button','fx-open drawer-fx','按崇高石或整组换算 →');
+    convert.type='button';
+    convert.addEventListener('click',()=>openConverter('item',item.id));
+    box.append(convert,form,errMsg,note);
     sec.append(head, box);
     return sec;
   }
@@ -2665,7 +2671,7 @@
   });
 
   document.addEventListener('keydown', function (ev) {
-    if (usageDialog.open || runeDialog.open || runDialog.open || document.getElementById('batch').open) return;
+    if (fx.dialog.open || usageDialog.open || runeDialog.open || runDialog.open || document.getElementById('batch').open) return;
     if (ev.key === 'Escape') {
       if (!els.priceModalBackdrop.hidden) {
         ev.preventDefault();
@@ -2706,6 +2712,8 @@
       return previous < expires && expires <= state.nowMs;
     });
     if (runeDialog.open && crossed) refreshShapes();
+    if (fx.dialog.open) previewConversion();
+    if (batch.open) quoteRate(batchRate);
     if(els.drawerBackdrop.hidden && els.priceModalBackdrop.hidden) renderAll();
     else if (crossed) renderAll(true);
   }
@@ -2713,23 +2721,176 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)recheckPrices();});
 
 
+  // Keep a manual exchange ratio in this tab only. The calculation never
+  // fetches prices and a snapshot is valid only while its own clock is fresh.
+  let typedRate=null;
+  const fx={
+    dialog:document.getElementById('convertQuote'), form:document.getElementById('convertForm'),
+    field:document.getElementById('fxField'), name:document.getElementById('fxItem'),
+    d:document.getElementById('fxD'), e:document.getElementById('fxE'),
+    qty:document.getElementById('fxCount'), qtyRow:document.getElementById('fxCountRow'),
+    qtyText:document.getElementById('fxCountLabel'), output:document.getElementById('fxOutput'),
+    apply:document.getElementById('fxSubmit'), mode:null, item:null, options:[]
+  };
+  function rateField(id){
+    const wrap=document.getElementById(id+'RateBox');
+    const label=el('label','field rate-field'), input=el('input','');
+    input.id=id+'Rate';input.type='number';input.inputMode='decimal';
+    input.min='0';input.step='any';input.max='1000000000';input.autocomplete='off';
+    const tip=el('small','rate-note');
+    label.append(el('span','','1 神圣石 D 可换多少崇高石 E'),input);
+    wrap.append(label,tip);
+    const pair={input,tip};
+    input.addEventListener('input',()=>quoteRate(pair));
+    return pair;
+  }
+  const fxRate=rateField('fx'),batchRate=rateField('batch');
+  function currentRate(r) {
+    if(!state.seasonValid || state.pulsePending || !r || !isValidAmount(r.value) || !r.value)return false;
+    const age=Date.now()-r.at;
+    return Number.isFinite(age) && age>=-FUTURE_SKEW_MS && age<PRICE_TTL_MS;
+  }
+  function quoteRate(pair) {
+    const {input,tip}=pair;
+    const saved=typedRate?.season===state.season && currentRate(typedRate)?typedRate:null;
+    const cached=currentRate(state.conversion)?state.conversion:null;
+    const fallback=saved||cached;
+    input.placeholder=fallback?String(fallback.value):'用 E 时填写';
+    if(input.validity.badInput || input.value!==''){
+      const n=input.valueAsNumber;
+      if(!isValidAmount(n) || n<=0){
+        tip.textContent='汇率需要大于零。';return null;
+      }
+      tip.textContent='采用手填汇率。本页可复用两小时，刷新后清空。';
+      return n;
+    }
+    if(!fallback){
+      tip.textContent='只用神圣石时无需汇率。';return null;
+    }
+    const time=new Date(fallback.at).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Shanghai',hour12:false});
+    tip.textContent=(saved?'沿用本页手填':'本机缓存估算')+' · 北京时间 '+time+'，可手填覆盖。';
+    return fallback.value;
+  }
+  function keepRate(pair) {
+    if(pair.input.value!==''){
+      const value=quoteRate(pair);
+      if (value)typedRate={value,at:Date.now(),season:state.season};
+    }
+  }
+  function toDivines(div,ex,qty,ratio){
+    if(!isValidAmount(div)||!isValidAmount(ex)||!Number.isSafeInteger(qty)||qty<1||qty>1000000)return null;
+    if(ex>0 && (!isValidAmount(ratio)||ratio<=0))return null;
+    const result=(div+(ex?ex/ratio:0))/qty;
+    if(!isValidAmount(result))return null;
+    if(result===0 && (div>0||ex>0))return null;
+    return Number(result.toPrecision(14));
+  }
+  function fxTarget() {
+    const dest=fx.options[Number(fx.field.value)];
+    if(!dest)return null;
+    let root=null;
+    if(fx.mode==='item' && state.openItemId===fx.item && !els.drawerBackdrop.hidden)root=els.drawerBody;
+    if(fx.mode==='modal' && state.modalItemId===fx.item && !els.priceModalBackdrop.hidden)root=els.priceModalBackdrop;
+    if(fx.mode==='run' && runDialog.open && runItem===fx.item)root=runForm;
+    return root?.querySelector('input[name="'+dest.key+'"]')||null;
+  }
+  function previewConversion() {
+    const dest=fx.options[Number(fx.field.value)];
+    const rate=quoteRate(fxRate);
+    const total=fx.mode==='run';
+    fx.qtyRow.hidden=total;
+    fx.qtyText.textContent=dest?.key==='costD'?'这笔费用覆盖几轮':'这组有几件';
+    const qty=total?1:fx.qty.valueAsNumber;
+    fx.apply.disabled=true;fx.output.dataset.ok="no";
+    function reject(reason){fx.output.textContent=reason;return null;}
+    if(!state.seasonValid||state.pulsePending)return reject('等当前赛季确认后再换算。');
+    if(!fxTarget())return reject('原表已关闭，请回物品页重新选择。');
+    if(fx.d.validity.badInput||fx.e.validity.badInput)return reject('金额请填有效数字。');
+    if(!fx.d.value&&!fx.e.value)return reject('填一项或两项总额。没卖出可以填零。');
+    const div=fx.d.value===''?0:fx.d.valueAsNumber;
+    const ex=fx.e.value===''?0:fx.e.valueAsNumber;
+    if(!isValidAmount(div)||!isValidAmount(ex))return reject('金额不能为负，最大 10 亿。');
+    if(!Number.isSafeInteger(qty)||qty<1||qty>1000000)return reject('数量需为 1 到 100 万之间的整数。');
+    if(ex>0&&!rate)return reject('先填写 1 D 能换多少 E。');
+    const value=toDivines(div,ex,qty,rate);
+    if(value===null)return reject('结果超出可填范围，请检查金额和汇率。');
+    const amount=fmtNum(value,8);
+    fx.output.textContent=(total?'本批合计':dest.key==='costD'?'平均每轮':'每件')+' '+(value>0 && Number(amount.replace(/,/g,''))===0?'<0.00000001':amount)+' D';
+    fx.apply.disabled=false;fx.output.dataset.ok="yes";
+    return value;
+  }
+  function openConverter(mode,id) {
+    const item=state.itemById.get(id);
+    if(!item)return;
+    fx.item=id;fx.mode=mode;fx.name.textContent=item.name;
+    fx.options=mode==='run'
+      ? [{key:'spent',label:'本批总开销'},{key:'sold',label:'本批已卖收入'}]
+      : [{key:'sellD',label:'单件卖价'},{key:'costD',label:'单轮成本'}];
+    if(mode==='item'){
+      els.drawerBody.querySelectorAll('.cost-parts input').forEach(input=>{
+        if(/^buy-\d+$/.test(input.name))fx.options.push({key:input.name,label:input.getAttribute('aria-label')||'材料单价'});
+      });
+    }
+    clearNode(fx.field);
+    fx.options.forEach((option,index)=>{
+      const node=el('option','',option.label);node.value=String(index);fx.field.appendChild(node);
+    });
+    fx.form.reset();fx.field.value='0';fxRate.input.value='';
+    fx.dialog.showModal();previewConversion();fx.e.focus();
+  }
+  document.getElementById('modalConvert').onclick=()=>openConverter('modal',state.modalItemId);
+  document.getElementById('runConvert').onclick=()=>openConverter('run',runItem);
+  document.getElementById('fxClose').onclick=()=>fx.dialog.close();
+  fx.dialog.addEventListener('click',ev=>{
+    if(ev.target!==fx.dialog)return;
+    const r=fx.dialog.getBoundingClientRect();
+    if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)fx.dialog.close();
+  });
+  fx.form.addEventListener('input',previewConversion);
+  fx.field.addEventListener('change',previewConversion);
+  fx.form.addEventListener('submit',ev=>{
+    ev.preventDefault();
+    const n=previewConversion();
+    const target=fxTarget();
+    if(n===null||!target)return;
+    if(fx.e.valueAsNumber>0)keepRate(fxRate);
+    target.value=String(n);
+    target.dispatchEvent(new Event('input',{bubbles:true}));
+    fx.dialog.close();
+    target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});
+  });
   const batch = document.getElementById('batch');
-  document.getElementById('bulkOpen').onclick=()=>{batch.showModal();document.getElementById('batchText').focus()};
+  document.getElementById('bulkOpen').onclick=()=>{
+    batchRate.input.value='';quoteRate(batchRate);
+    document.getElementById('batchFeedback').textContent='';
+    batch.showModal();document.getElementById('batchText').focus();
+  };
   document.getElementById('bulkClose').onclick=()=>batch.close();
   document.getElementById('bulkSave').onclick=()=>{
     const text=document.getElementById('batchText');
     const feedback=document.getElementById('batchFeedback');
     const pending=new Map();
-    if(!state.seasonValid){feedback.textContent='赛季未确认，暂不写入报价。';return;}
+    if(!state.seasonValid||state.pulsePending){feedback.textContent='赛季未确认，暂不写入报价。';return;}
+    const rate=quoteRate(batchRate);
+    let usedRate=false;
     const rows=text.value.trim().split(/[\r\n]+/);
     for (const [idx,line] of rows.entries()){
-      const match=line.trim().match(/^(.+?)[ \t，,：:]+(\d+(?:\.\d{1,8})?)\s*[dD]?$/);
+      const match=line.trim().match(/^(.+?)[ \t，,：:]+(\d+(?:\.\d{1,8})?)\s*([dDeE]|崇高石|神圣石)?(?:\s*[/／]\s*([1-9]\d{0,6}))?$/);
       const entry=match&&state.items.find(x=>x.name===match[1].trim());
       if(!entry||!isValidAmount(Number(match[2]))||pending.has(entry.id)){
-        feedback.textContent='请检查第 '+(idx+1)+' 行的全名、重复项或 D 单价。本次没有保存。';return;
+        feedback.textContent='请检查第 '+(idx+1)+' 行的全名、重复项、金额或件数。本次没有保存。';return;
       }
-      pending.set(entry.id,Number(match[2]));
+      const isE=/^(?:[eE]|崇高石)$/.test(match[3]||'');
+      const amount=Number(match[2]);
+      if(isE&&amount>0&&!rate){
+        feedback.textContent='第 '+(idx+1)+' 行用了崇高石。请先补汇率，本次没有保存。';return;
+      }
+      const value=toDivines(isE?0:amount,isE?amount:0,Number(match[4]||'1'),rate);
+      if(value===null){feedback.textContent='第 '+(idx+1)+' 行换算超出范围，本次没有保存。';return;}
+      usedRate=usedRate||(isE&&amount>0);
+      pending.set(entry.id,value);
     }
+    if(usedRate)keepRate(batchRate);
     for (const [id,value] of pending) {
       const old=state.localPrices[id];
       state.localPrices[id]={sellD:value,costD:old?old.costD:null,updatedAt:Date.now()};

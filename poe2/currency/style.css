@@ -2161,6 +2161,33 @@ body:has(#usageLookup[open]){overflow:hidden}
  .catalyst-tab .variant-amount{grid-column:1/-1;text-align:right}
 }
 
+/* Convert the price of a stack or a mixed-currency trade without a network request. */
+.fx-open{width:fit-content;background:transparent;border:0;padding:4px 0;min-height:34px;font:inherit;font-size:13px;font-weight:600;text-align:left;color:var(--gold-hi);cursor:pointer}
+.fx-open:hover{text-decoration:underline;text-underline-offset:3px}
+#convertQuote{margin:auto;width:min(435px,calc(100vw - 22px));max-width:100vw;max-height:94vh;max-height:94dvh;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:20px;overscroll-behavior:contain;box-shadow:var(--shadow-modal)}
+#convertQuote::backdrop{background:var(--backdrop)}
+body:has(#convertQuote[open]){overflow:hidden}
+#convertForm{margin-top:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#fxCountRow[hidden]{display:none}
+#convertForm .field{min-width:0;gap:5px}
+#convertForm select{box-sizing:border-box;max-width:100%;width:100%;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);font-size:14px;padding:9px;border-radius:5px}
+.fx-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rate-note,.fx-footer small{color:var(--ink-2);font-size:12px;line-height:1.6}
+.rate-note{display:block;margin-top:5px}
+#batchRateBox{margin:0 0 12px;text-align:left}
+#fxOutput{display:block;min-height:36px;font-size:15px;line-height:1.6;color:var(--ink-2);border-top:1px solid var(--line);padding-top:10px;white-space:normal;overflow-wrap:anywhere}
+#fxOutput[data-ok="yes"]{font-size:22px;color:var(--gold-hi);font-weight:700}
+.fx-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#fxSubmit{min-width:76px;flex-shrink:0}
+#fxSubmit:disabled{opacity:.5;cursor:default}
+@media(max-width:480px){
+ #batch{padding:16px;max-height:94vh;max-height:94dvh}
+ #batch textarea{height:132px}
+ #convertQuote{padding:15px}
+ #convertForm .field input,#convertForm select,#batchRateBox input{font-size:16px}
+ .fx-open{min-height:38px}
+}
+
 /* ==========================================================================
    流放之路 2 国服 · 「刷什么」快捷功能区独立样式（shelf.css）
    放置于标题导航下方与搜索框之间：
