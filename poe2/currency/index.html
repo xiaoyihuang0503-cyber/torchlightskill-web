@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="流放之路 2 国服 1.0 瓦尔克拉斯征服者高价值通货图鉴：按神圣石 D 排序，点击查看获取路线、刷法步骤、门票来源，支持本地手填报价与成本。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0c'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%23dfa944' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23f7d88b'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('poe.theme');
+        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+  <title>高价值通货图鉴 · 流放之路 2 国服</title>
+  <link rel="stylesheet" href="./style.css?v=fc08871b71" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand-cluster">
+        <a class="brand-mark" href="/poe2/" aria-label="返回流放之路 2 工具首页">
+          <span class="brand-sigil" aria-hidden="true">◈</span>
+          <span class="brand-text">流放2 · <strong>高价值通货图鉴</strong></span>
+        </a>
+        <span class="season-tag" id="seasonTag">读取赛季中…</span>
+        <span class="checked-meta num" id="checkedMeta"></span>
+      </div>
+
+      <nav class="site-nav" aria-label="站内导航">
+        <a class="nav-link" href="/poe2/">宝石图鉴</a>
+        <a class="nav-link" href="/poe2/market/">刷法行情</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button type="button" class="icon-btn" id="refreshBtn" title="重新读取通货和赛季信息">↻ 刷新</button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切换深浅主题">☀ 浅色</button>
+      </nav>
+    </div>
+
+    <div id="quickShelf"></div>
+    <div class="command-bar" role="region" aria-label="检索与筛选">
+      <div class="search-box">
+        <span class="search-glyph" aria-hidden="true">⌕</span>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="搜通货名、入口首领、门票或步骤… (按 / 聚焦)"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="搜索高价值通货"
+        />
+        <button type="button" id="searchClear" class="search-clear" hidden aria-label="清空搜索">×</button>
+      </div>
+
+      <div class="filter-strip">
+        <div class="cat-tabs" id="categoryTabs" role="tablist" aria-label="按分类筛选"></div>
+        <div class="method-group" id="methodGroup" role="group" aria-label="按获取方式筛选">
+          <button type="button" class="method-btn active" data-method="all" aria-pressed="true">全部方式</button>
+          <button type="button" class="method-btn" data-method="定向" aria-pressed="false">定向</button>
+          <button type="button" class="method-btn" data-method="合成" aria-pressed="false">合成</button>
+          <button type="button" class="method-btn" data-method="兑换" aria-pressed="false">兑换</button>
+          <button type="button" class="method-btn" data-method="随机" aria-pressed="false">随机</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- 状态告警区（赛季失效 / 公开价过期 / 存储降级 / 加载报错） -->
+    <div id="alertStack" class="alert-stack" aria-live="polite"></div>
+
+    <!-- 置顶目标栏（无置顶时隐藏） -->
+    <section id="pinnedStrip" class="pinned-strip" hidden aria-label="置顶目标">
+      <div class="pinned-head">
+        <span class="pinned-label" id="pinnedTitle">置顶目标</span>
+        <button type="button" class="text-btn" id="clearPinsBtn">清空置顶</button>
+      </div>
+      <div class="pinned-list" id="pinnedList"></div>
+    </section>
+
+    <!-- 列表统计与排序规则条 -->
+    <div class="ledger-meta-bar">
+      <div class="ledger-summary" id="ledgerSummary">正在读取通货数据…</div>
+      <div class="ledger-actions">
+        <span class="sort-note">按单价从高到低 · 缺价不排名</span>
+        <button type="button" class="text-btn" id="bulkOpen">批量填价</button>
+        <button type="button" class="text-btn" id="clearLocalPricesBtn" hidden>清空本机填价</button>
+      </div>
+    </div>
+
+    <!-- 主账本列表 -->
+    <section class="ledger-frame" aria-label="高价值通货列表">
+      <div class="ledger-head" aria-hidden="true">
+        <span class="col-rank">#</span>
+        <span class="col-item">通货 / 分类</span>
+        <span class="col-route">入口与刷法概要</span>
+        <span class="col-prep">门票 / 耗时</span>
+        <span class="col-price">单件价 (D)</span>
+        <span class="col-ops">操作</span>
+      </div>
+      <div id="ledgerBody" class="ledger-body" role="list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-left">
+      <span>流放之路 2 国服 · 1.0 瓦尔克拉斯征服者</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>D = 神圣石 · 公开价超 2 小时自动退出现价排行 · 手填价仅存本机浏览器</span>
+    </div>
+    <div class="footer-links">
+      <a href="/poe2/">血脉辅助宝石图鉴</a>
+      <a href="/poe2/market/">刷法攻略与行情</a>
+    </div>
+  </footer>
+
+  <!-- 右侧滑出详情抽屉（移动端全屏底抽屉） -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden>
+    <aside id="detailDrawer" class="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
+      <div class="drawer-head">
+        <div class="drawer-identity">
+          <div id="drawerIcon" class="item-icon sz-lg"></div>
+          <div class="drawer-title-group">
+            <div class="drawer-title-row">
+              <h2 id="drawerTitle" class="drawer-title"></h2>
+              <span id="drawerMethod" class="method-mark"></span>
+              <span id="drawerCategory" class="cat-mark"></span>
+            </div>
+            <div id="drawerRoute" class="drawer-route"></div>
+          </div>
+        </div>
+        <div class="drawer-head-ops">
+          <button type="button" class="tool-btn" id="drawerPinBtn"></button>
+          <button type="button" class="tool-btn" id="drawerCopyLinkBtn">复制链接</button>
+          <button type="button" class="close-btn" id="drawerCloseBtn" aria-label="关闭详情">×</button>
+        </div>
+      </div>
+
+      <div id="drawerBody" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- 快捷本地填价弹窗 -->
+  <div id="priceModalBackdrop" class="modal-backdrop" hidden>
+    <div id="priceModal" class="price-modal" role="dialog" aria-modal="true" aria-labelledby="priceModalTitle" tabindex="-1">
+      <div class="modal-head">
+        <div>
+          <h3 id="priceModalTitle" class="modal-title">本机手填报价</h3>
+          <div id="priceModalSub" class="modal-sub"></div>
+        </div>
+        <button type="button" class="close-btn" id="priceModalClose" aria-label="关闭填价窗口">×</button>
+      </div>
+      <form id="priceModalForm" class="modal-form" novalidate>
+        <div class="form-grid">
+          <label class="field">
+            <span>单件卖价（D）</span>
+            <input id="modalSellInput" name="sellD" type="number" min="0" step="any" inputmode="decimal" placeholder="留空表示不覆盖" />
+          </label>
+          <label class="field">
+            <span>单轮成本（D）</span>
+            <input id="modalCostInput" name="costD" type="number" min="0" step="any" inputmode="decimal" placeholder="选填，如门票开销" />
+          </label>
+        </div>
+        <div id="modalPriceHint" class="modal-hint"></div>
+        <div id="modalPriceError" class="modal-error" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="modalClearBtn">清空本机价</button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn-ghost" id="modalCancelBtn">取消</button>
+            <button type="submit" class="btn-primary">保存</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js?v=6fad786fc0" defer></script>
+<dialog id="batch" aria-labelledby="batchTitle">
+      <h2 id="batchTitle">批量填价</h2>
+      <p>每行输入物品全名、空格和单价，单位是神圣石 D。也可以从表格复制两列。只更新列出的物品，保留已有成本。</p>
+      <textarea id="batchText" maxlength="24000" aria-label="每行填一个物品名和单价" placeholder="物品全名  单价" rows="7"></textarea>
+      <div id="batchFeedback" role="alert"></div>
+      <div><button class="btn-ghost" type="button" id="bulkClose">取消</button>
+           <button class="btn-primary" type="button" id="bulkSave">存在本机并排序</button></div>
+  </dialog>
+</body>
+</html>

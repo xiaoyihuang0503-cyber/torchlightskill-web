@@ -1,0 +1,1881 @@
+/* 流放之路 2 国服 · 「刷什么」快捷功能区独立脚本（shelf.js）
+   暴露 window.renderShelf(container, items, onSelect)
+   纯 DOM 构建、零联网、零假报价/营销标签、未匹配目标自动跳过 */
+(function (win) {
+  'use strict';
+
+  var SLOTS = [
+    { action: '定向刷票', targetName: '胜利的命运', tone: 'primary' },
+    { action: '自己做', targetName: '完美健壮符文', tone: 'craft' },
+    { action: '跟灵找怪', targetName: '狐狸雕像', tone: 'spirit' }
+  ];
+
+  var SAFE_ICON_RE = /^(?:\.\/|\.\.\/|\/)?(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:webp|png|jpg|jpeg|svg)$/;
+
+  function cleanStr(val) {
+    return typeof val === 'string' ? val.trim() : '';
+  }
+
+  function safeIconPath(icon) {
+    var s = cleanStr(icon);
+    if (!s || s.indexOf('//') !== -1 || s.indexOf('..', 2) !== -1) return null;
+    if (s.indexOf('..') !== -1 && s.slice(0, 3) !== '../') return null;
+    return SAFE_ICON_RE.test(s) ? s : null;
+  }
+
+  function clearNode(node) {
+    while (node.firstChild) {
+      node.removeChild(node.firstChild);
+    }
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function buildArt(item) {
+    var box = el('span', 'poe-shelf-art');
+    box.setAttribute('aria-hidden', 'true');
+    var fallbackChar = (cleanStr(item.name) || '通').slice(0, 1);
+    var src = safeIconPath(item.icon);
+
+    if (!src) {
+      box.appendChild(el('span', 'poe-shelf-fallback', fallbackChar));
+      return box;
+    }
+
+    var img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    img.decoding = 'async';
+    img.loading = 'eager';
+    img.referrerPolicy = 'no-referrer';
+    img.addEventListener('error', function () {
+      clearNode(box);
+      box.appendChild(el('span', 'poe-shelf-fallback', fallbackChar));
+    });
+    box.appendChild(img);
+    return box;
+  }
+
+  function renderShelf(container, items, onSelect) {
+    if (!container || container.nodeType !== 1) return;
+    clearNode(container);
+
+    if (!Array.isArray(items) || !items.length) {
+      container.hidden = true;
+      return;
+    }
+
+    var byName = Object.create(null);
+    for (var i = 0; i < items.length; i++) {
+      var raw = items[i];
+      if (!raw || typeof raw !== 'object') continue;
+      var name = cleanStr(raw.name);
+      var id = cleanStr(raw.id);
+      if (!name || !id) continue;
+      if (!byName[name]) {
+        byName[name] = {
+          id: id,
+          name: name,
+          icon: cleanStr(raw.icon)
+        };
+      }
+    }
+
+    var matched = [];
+    for (var j = 0; j < SLOTS.length; j++) {
+      var slot = SLOTS[j];
+      var found = byName[slot.targetName];
+      if (found) {
+        matched.push({
+          action: slot.action,
+          tone: slot.tone,
+          item: found
+        });
+      }
+    }
+
+    if (!matched.length) {
+      container.hidden = true;
+      return;
+    }
+
+    container.hidden = false;
+
+    var root = el('section', 'poe-shelf');
+    root.setAttribute('aria-label', '刷什么快捷入口');
+
+    var head = el('div', 'poe-shelf-head');
+    head.append(
+      el('span', 'poe-shelf-label', '刷什么'),
+      el('span', 'poe-shelf-rule'),
+      el('span', 'poe-shelf-hint', '点选目标直接看刷法')
+    );
+
+    var grid = el('div', 'poe-shelf-grid');
+    grid.dataset.count = String(matched.length);
+
+    matched.forEach(function (entry) {
+      var btn = el('button', 'poe-shelf-card');
+      btn.type = 'button';
+      btn.dataset.tone = entry.tone;
+      btn.dataset.itemId = entry.item.id;
+      btn.setAttribute('aria-label', entry.action + '：' + entry.item.name + '，点击查看攻略');
+
+      var copy = el('span', 'poe-shelf-copy');
+      copy.append(
+        el('span', 'poe-shelf-action', entry.action),
+        el('span', 'poe-shelf-item', entry.item.name)
+      );
+
+      var arrow = el('span', 'poe-shelf-arrow', '→');
+      arrow.setAttribute('aria-hidden', 'true');
+
+      btn.append(buildArt(entry.item), copy, arrow);
+      btn.addEventListener('click', function () {
+        if (typeof onSelect === 'function') {
+          onSelect(entry.item.id);
+        }
+      });
+
+      grid.appendChild(btn);
+    });
+
+    root.append(head, grid);
+    container.appendChild(root);
+  }
+
+  win.renderShelf = renderShelf;
+})(window);
+
+;
+/* 流放之路 2 国服 · 高价值通货图鉴页运行时
+   静态无依赖、零内嵌模拟数据、DOM API 防 XSS、公开价 2 小时与赛季失效防护 */
+(function () {
+  'use strict';
+
+  const EXPECTED_SEASON = '瓦尔克拉斯征服者';
+  const DATA_URL = './data.json';
+  const PULSE_URL = '../market/pulse.json';
+  const THEME_KEY = 'poe.theme';
+  const PIN_PREFIX = 'poe2.currency.pins.v1:';
+  const LOCAL_PRICE_PREFIX = 'poe2.currency.local.v1:';
+  const PRICE_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
+  const FUTURE_SKEW_MS = 10 * 60 * 1000; // 10 minutes tolerance
+  const PULSE_TTL_MS = 48 * 60 * 60 * 1000;
+  const FRESHNESS_TICK_MS = 60 * 1000;
+  const SAFE_ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
+  const SAFE_ICON_RE = /^(?:\.\/)?[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_.-]+)*\.(?:webp|png|jpg|jpeg|svg)$/;
+  const HAS_TIME_RE = /[T ]\d{2}:\d{2}/;
+
+  const VALID_METHODS = new Set(['定向', '随机', '合成', '兑换']);
+
+  /* ===== DOM Refs ===== */
+  const els = {
+    seasonTag: document.getElementById('seasonTag'),
+    checkedMeta: document.getElementById('checkedMeta'),
+    refreshBtn: document.getElementById('refreshBtn'),
+    themeToggle: document.getElementById('themeToggle'),
+    searchInput: document.getElementById('searchInput'),
+    searchClear: document.getElementById('searchClear'),
+    categoryTabs: document.getElementById('categoryTabs'),
+    methodGroup: document.getElementById('methodGroup'),
+    alertStack: document.getElementById('alertStack'),
+    pinnedStrip: document.getElementById('pinnedStrip'),
+    pinnedTitle: document.getElementById('pinnedTitle'),
+    pinnedList: document.getElementById('pinnedList'),
+    clearPinsBtn: document.getElementById('clearPinsBtn'),
+    ledgerSummary: document.getElementById('ledgerSummary'),
+    clearLocalPricesBtn: document.getElementById('clearLocalPricesBtn'),
+    ledgerBody: document.getElementById('ledgerBody'),
+    drawerBackdrop: document.getElementById('drawerBackdrop'),
+    detailDrawer: document.getElementById('detailDrawer'),
+    drawerIcon: document.getElementById('drawerIcon'),
+    drawerTitle: document.getElementById('drawerTitle'),
+    drawerMethod: document.getElementById('drawerMethod'),
+    drawerCategory: document.getElementById('drawerCategory'),
+    drawerRoute: document.getElementById('drawerRoute'),
+    drawerPinBtn: document.getElementById('drawerPinBtn'),
+    drawerCopyLinkBtn: document.getElementById('drawerCopyLinkBtn'),
+    drawerCloseBtn: document.getElementById('drawerCloseBtn'),
+    drawerBody: document.getElementById('drawerBody'),
+    priceModalBackdrop: document.getElementById('priceModalBackdrop'),
+    priceModal: document.getElementById('priceModal'),
+    priceModalTitle: document.getElementById('priceModalTitle'),
+    priceModalSub: document.getElementById('priceModalSub'),
+    priceModalClose: document.getElementById('priceModalClose'),
+    priceModalForm: document.getElementById('priceModalForm'),
+    modalSellInput: document.getElementById('modalSellInput'),
+    modalCostInput: document.getElementById('modalCostInput'),
+    modalPriceHint: document.getElementById('modalPriceHint'),
+    modalPriceError: document.getElementById('modalPriceError'),
+    modalClearBtn: document.getElementById('modalClearBtn'),
+    modalCancelBtn: document.getElementById('modalCancelBtn'),
+    toast: document.getElementById('toast')
+  };
+
+  /* ===== State ===== */
+  const state = {
+    loading: true,
+    error: null,
+    season: '',
+    checkedAt: '',
+    seasonValid: true,
+    seasonReason: '',
+    activeSeason: EXPECTED_SEASON,
+    items: [],
+    itemById: new Map(),
+    categories: [],
+    category: 'all',
+    method: 'all',
+    query: '',
+    pins: [],
+    localPrices: Object.create(null), // { [id]: { sellD: number|null, costD: number|null, updatedAt: number } }
+    storageOk: true,
+    openItemId: null,
+    openMaterials: new Set(),
+    modalItemId: null,
+    lastFocused: null,
+    modalLastFocused: null,
+    nowMs: Date.now()
+  };
+
+  let toastTimer = null;
+  let loadSeq = 0;
+
+  /* ===== Safe Helpers ===== */
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function clearNode(node) {
+    while (node.firstChild) {
+      node.removeChild(node.firstChild);
+    }
+  }
+
+  function cleanStr(val) {
+    return typeof val === 'string' ? val.trim() : '';
+  }
+
+  function isValidAmount(v) {
+    return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1e9;
+  }
+
+  function parseOptionalAmount(raw) {
+    const s = cleanStr(String(raw ?? ''));
+    if (s === '') return { ok: true, value: null };
+    const n = Number(s);
+    if (!Number.isFinite(n) || n < 0 || n > 1e9) {
+      return { ok: false, error: '请输入大于等于 0 的有效数字（支持 0）' };
+    }
+    return { ok: true, value: n };
+  }
+
+  function fmtNum(n, maxDec) {
+    if (typeof n !== 'number' || !Number.isFinite(n)) return '—';
+    let dec = maxDec === undefined ? 2 : maxDec;
+    if (n !== 0 && Math.abs(n) < 0.01) {
+      dec = Math.min(6, Math.max(dec, 1 - Math.floor(Math.log10(Math.abs(n)))));
+    }
+    const fixed = Number(n.toFixed(dec));
+    const norm = Object.is(fixed, -0) ? 0 : fixed;
+    return norm.toLocaleString('zh-CN', {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: dec
+    });
+  }
+
+  function fmtD(n) {
+    if (typeof n !== 'number' || !Number.isFinite(n)) return '未报价';
+    return (n > 0 && n < 0.0001 ? '<0.0001' : fmtNum(n, n < 0.1 ? 4 : n < 1 ? 3 : 2)) + ' D';
+  }
+
+  function parseAsOfMs(asOf) {
+    if (typeof asOf === 'number' && Number.isFinite(asOf) && asOf > 0) {
+      return asOf;
+    }
+    if (typeof asOf === 'string') {
+      const s = asOf.trim();
+      if (!s || !HAS_TIME_RE.test(s)) return NaN;
+      return Date.parse(s);
+    }
+    return NaN;
+  }
+
+  function formatAgeShort(ageMs) {
+    if (!Number.isFinite(ageMs)) return '';
+    if (ageMs < 60000) return '刚刚';
+    const mins = Math.floor(ageMs / 60000);
+    if (mins < 60) return mins + ' 分钟前';
+    const hours = Math.floor(mins / 60);
+    const remMins = mins % 60;
+    if (hours < 24) return remMins > 0 ? hours + ' 小时 ' + remMins + ' 分前' : hours + ' 小时前';
+    const days = Math.floor(hours / 24);
+    return days + ' 天前';
+  }
+
+  function safeIconPath(icon) {
+    const s = cleanStr(icon);
+    if (!s || s.includes('..') || !SAFE_ICON_RE.test(s)) return null;
+    return s;
+  }
+
+  function renderIconInto(container, item) {
+    clearNode(container);
+    const fallback = (cleanStr(item.name) || '通').slice(0, 1);
+    const src = safeIconPath(item.icon);
+    if (!src) {
+      container.textContent = fallback;
+      return;
+    }
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    img.addEventListener('error', function () {
+      clearNode(container);
+      container.textContent = fallback;
+    });
+    container.appendChild(img);
+  }
+
+  function showToast(msg) {
+    els.toast.textContent = String(msg);
+    els.toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      els.toast.classList.remove('show');
+    }, 2200);
+  }
+
+  function copyText(text, successMsg) {
+    const done = function () {
+      showToast(successMsg || '已复制');
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallbackCopy(text, done);
+      });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      onDone();
+    } catch (_) {
+      showToast('复制失败，请手动复制');
+    }
+  }
+
+  /* ===== Theme ===== */
+  function applyTheme(dark) {
+    const theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    els.themeToggle.textContent = dark ? '☀ 浅色' : '☾ 深色';
+    els.themeToggle.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (_) {
+      // ignore
+    }
+  }
+
+  /* ===== Storage ===== */
+  function storageScope() {
+    return state.season || EXPECTED_SEASON;
+  }
+
+  function loadLocalState() {
+    state.pins = [];
+    state.localPrices = Object.create(null);
+    const scope = storageScope();
+    try {
+      const rawPins = localStorage.getItem(PIN_PREFIX + scope);
+      if (rawPins) {
+        const parsed = JSON.parse(rawPins);
+        if (Array.isArray(parsed)) {
+          state.pins = parsed.filter(function (id) {
+            return typeof id === 'string' && state.itemById.has(id);
+          });
+        }
+      }
+      const rawPrices = localStorage.getItem(LOCAL_PRICE_PREFIX + scope);
+      if (rawPrices) {
+        const parsed = JSON.parse(rawPrices);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          Object.keys(parsed).forEach(function (id) {
+            if (!state.itemById.has(id)) return;
+            const entry = parsed[id];
+            if (!entry || typeof entry !== 'object') return;
+            const sellD = isValidAmount(entry.sellD) ? entry.sellD : null;
+            const costD = isValidAmount(entry.costD) ? entry.costD : null;
+            if (sellD !== null || costD !== null) {
+              state.localPrices[id] = {
+                sellD: sellD,
+                costD: costD,
+                updatedAt: typeof entry.updatedAt === 'number' ? entry.updatedAt : Date.now()
+              };
+            }
+          });
+        }
+      }
+      state.storageOk = true;
+    } catch (_) {
+      state.storageOk = false;
+    }
+  }
+
+  function savePins() {
+    try {
+      localStorage.setItem(PIN_PREFIX + storageScope(), JSON.stringify(state.pins));
+      state.storageOk = true;
+    } catch (_) {
+      state.storageOk = false;
+    }
+  }
+
+  function saveLocalPrices() {
+    try {
+      localStorage.setItem(LOCAL_PRICE_PREFIX + storageScope(), JSON.stringify(state.localPrices));
+      state.storageOk = true;
+    } catch (_) {
+      state.storageOk = false;
+    }
+  }
+
+  /* ===== Pricing & Ranking Core ===== */
+  function resolvePricing(item, nowMs) {
+    const local = state.localPrices[item.id] || null;
+    const localSellD = local && isValidAmount(local.sellD) ? local.sellD : null;
+    const localCostD = local && isValidAmount(local.costD) ? local.costD : null;
+
+    const publicSellD = isValidAmount(item.sellD) ? item.sellD : null;
+    const publicCostD = isValidAmount(item.costD) ? item.costD : null;
+    const asOfMs = parseAsOfMs(item.asOf);
+    const ageMs = Number.isFinite(asOfMs) ? nowMs - asOfMs : NaN;
+    const isFresh = Number.isFinite(ageMs) && ageMs >= -FUTURE_SKEW_MS && ageMs <= PRICE_TTL_MS;
+
+    let publicState = 'missing';
+    if (publicSellD !== null) {
+      if (!state.seasonValid) {
+        publicState = 'season-expired';
+      } else if (!Number.isFinite(asOfMs)) {
+        publicState = 'missing-time';
+      } else if (!isFresh) {
+        publicState = 'stale';
+      } else {
+        publicState = 'live';
+      }
+    }
+
+    let effectiveSellD = null;
+    let sellSource = publicState;
+    if (localSellD !== null && state.seasonValid) {
+      effectiveSellD = localSellD;
+      sellSource = 'local';
+    } else if (publicState === 'live') {
+      effectiveSellD = publicSellD;
+      sellSource = 'public';
+    }
+
+    let effectiveCostD = null;
+    let costSource = 'none';
+    if (localCostD !== null && state.seasonValid) {
+      effectiveCostD = localCostD;
+      costSource = 'local';
+    } else if (publicCostD !== null && state.seasonValid && isFresh) {
+      effectiveCostD = publicCostD;
+      costSource = 'public';
+    }
+
+    return {
+      publicSellD: publicSellD,
+      publicCostD: publicCostD,
+      asOfMs: asOfMs,
+      ageMs: ageMs,
+      isFresh: isFresh,
+      publicState: publicState,
+      localSellD: localSellD,
+      localCostD: localCostD,
+      effectiveSellD: effectiveSellD,
+      sellSource: sellSource,
+      effectiveCostD: effectiveCostD,
+      costSource: costSource,
+      hasLocalOverride: localSellD !== null || localCostD !== null
+    };
+  }
+
+  function compareEnriched(a, b) {
+    const pa = a.pricing.effectiveSellD;
+    const pb = b.pricing.effectiveSellD;
+    if (pa !== null && pb !== null) {
+      if (pb !== pa) return pb - pa;
+      return a.idx - b.idx;
+    }
+    if (pa !== null) return -1;
+    if (pb !== null) return 1;
+    return a.idx - b.idx;
+  }
+
+  function buildRankedList() {
+    const nowMs = state.nowMs;
+    const enriched = state.items.map(function (item) {
+      return {
+        item: item,
+        idx: item._idx,
+        pricing: resolvePricing(item, nowMs)
+      };
+    });
+    enriched.sort(compareEnriched);
+
+    let lastPrice = null;
+    let currentRank = 0;
+    enriched.forEach(function (entry, i) {
+      const p = entry.pricing.effectiveSellD;
+      if (p === null) {
+        entry.rank = null;
+      } else {
+        if (lastPrice === null || p !== lastPrice) {
+          currentRank = i + 1;
+          lastPrice = p;
+        }
+        entry.rank = currentRank;
+      }
+    });
+    return enriched;
+  }
+
+  /* ===== Normalization & Validation ===== */
+  function normalizeItem(raw, idx) {
+    if (!raw || typeof raw !== 'object') return null;
+    const id = cleanStr(raw.id);
+    const name = cleanStr(raw.name);
+    if (!SAFE_ID_RE.test(id) || !name) return null;
+
+    const category = cleanStr(raw.category) || '通货';
+    const methodRaw = cleanStr(raw.method);
+    const method = VALID_METHODS.has(methodRaw) ? methodRaw : '定向';
+
+    const steps = Array.isArray(raw.steps)
+      ? raw.steps
+          .map(function (s) {
+            if (!s || typeof s !== 'object') return null;
+            const title = cleanStr(s.title);
+            const body = cleanStr(s.body);
+            if (!title && !body) return null;
+            return { title: title || '步骤', body: body };
+          })
+          .filter(Boolean)
+      : [];
+
+    const materials = Array.isArray(raw.materials)
+      ? raw.materials
+          .map(function (m) {
+            if (!m || typeof m !== 'object') return null;
+            const mName = cleanStr(m.name);
+            if (!mName) return null;
+            const count = typeof m.count === 'number' && Number.isFinite(m.count) && m.count > 0 ? m.count : null;
+            const how = cleanStr(m.how);
+            return { name: mName, count: count, how: how, icon:safeIconPath(m.icon) };
+          })
+          .filter(Boolean)
+      : [];
+
+    const minutes = typeof raw.minutes === 'number' && Number.isFinite(raw.minutes) && raw.minutes > 0 ? raw.minutes : null;
+    const sellD = isValidAmount(raw.sellD) ? raw.sellD : null;
+    const costD = isValidAmount(raw.costD) ? raw.costD : null;
+    const asOf = typeof raw.asOf === 'string' || typeof raw.asOf === 'number' ? raw.asOf : null;
+
+    const searchParts = [
+      name,
+      id,
+      category,
+      method,
+      cleanStr(raw.route),
+      cleanStr(raw.intro),
+      cleanStr(raw.risk),
+      cleanStr(raw.repeat)
+    ];
+    steps.forEach(function (s) {
+      searchParts.push(s.title, s.body);
+    });
+    materials.forEach(function (m) {
+      searchParts.push(m.name, m.how);
+    });
+
+    return {
+      _idx: idx,
+      _searchText: searchParts.join(' ').toLowerCase(),
+      id: id,
+      name: name,
+      category: category,
+      method: method,
+      icon: cleanStr(raw.icon) || null,
+      route: cleanStr(raw.route) || '未指定入口',
+      intro: cleanStr(raw.intro) || '',
+      steps: steps,
+      materials: materials,
+      risk: cleanStr(raw.risk) || '',
+      repeat: cleanStr(raw.repeat) || '',
+      minutes: minutes,
+      sellD: sellD,
+      costD: costD,
+      asOf: asOf
+    };
+  }
+
+  async function readOptionalPulse() {
+    try {
+      const res = await fetch(PULSE_URL, { cache: 'no-store', credentials: 'omit' });
+      if (!res.ok) return null;
+      const meta = await res.json();
+      if (!meta || typeof meta !== 'object') return null;
+      const checkedMs = Date.parse(meta.checkedAt || '');
+      const age = Date.now() - checkedMs;
+      if (!Number.isFinite(age) || age < -FUTURE_SKEW_MS || age > PULSE_TTL_MS) return null;
+      if (typeof meta.active === 'string' && meta.active.trim()) {
+        return meta.active.trim();
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function evaluateSeason(data, pulseActiveSeason) {
+    const season = cleanStr(data.season);
+    const explicitActive = cleanStr(data.activeSeason);
+    const activeSeason = pulseActiveSeason || explicitActive;
+    state.season = season;
+    state.activeSeason = activeSeason;
+
+    if (data.seasonExpired === true || data.seasonValid === false) {
+      state.seasonValid = false;
+      state.seasonReason = '数据已标记为旧赛季失效，所有公开报价停止参与现价排行，刷法仅供参考。';
+      return;
+    }
+    if (!activeSeason) {
+      state.seasonValid=false;
+      state.seasonReason='赛季状态暂时无法核实，以下攻略仅供参考。';
+      return;
+    }
+    if (!season) {
+      state.seasonValid = false;
+      state.seasonReason = '数据缺少赛季标识，无法核验是否属于现行赛季（' + activeSeason + '），所有公开报价已停止参与现价排行。';
+      return;
+    }
+    if (season !== activeSeason) {
+      state.seasonValid = false;
+      state.seasonReason =
+        '当前数据所属赛季「' +
+        season +
+        '」已失效（现行赛季：' +
+        activeSeason +
+        '），所有公开报价已停止参与现价排行，刷法仅供历史参考。';
+      return;
+    }
+    state.seasonValid = true;
+    state.seasonReason = '';
+  }
+
+  /* ===== Data Loading ===== */
+  async function loadData(isManualRefresh) {
+    const seq = ++loadSeq;
+    state.loading = true;
+    state.error = null;
+    els.refreshBtn.disabled = true;
+    if (!state.items.length) {
+      renderSkeleton();
+    }
+
+    try {
+      const [res, pulseActive] = await Promise.all([
+        fetch(DATA_URL, { cache: 'no-cache', credentials: 'omit' }),
+        readOptionalPulse()
+      ]);
+      if (seq !== loadSeq) return;
+      if (!res.ok) {
+        throw new Error('读取 data.json 失败（HTTP ' + res.status + '）');
+      }
+      const data = await res.json();
+      if (seq !== loadSeq) return;
+      if (!data || typeof data !== 'object' || !Array.isArray(data.items)) {
+        throw new Error('data.json 格式不正确，缺少 items 数组');
+      }
+
+      state.nowMs = Date.now();
+      state.checkedAt = cleanStr(data.checkedAt);
+      evaluateSeason(data, pulseActive);
+
+      const seen = new Set();
+      const items = [];
+      data.items.forEach(function (raw, idx) {
+        const norm = normalizeItem(raw, idx);
+        if (!norm || seen.has(norm.id)) return;
+        seen.add(norm.id);
+        items.push(norm);
+      });
+
+      state.items = items;
+      if (typeof window.renderShelf === 'function') {
+        const box=document.getElementById('quickShelf');
+        try {box.replaceChildren();window.renderShelf(box,items,id=>navigateToItem(id));}catch(e){box.hidden=true;}
+      }
+      state.itemById = new Map(
+        items.map(function (it) {
+          return [it.id, it];
+        })
+      );
+
+      const catSet = new Set();
+      items.forEach(function (it) {
+        catSet.add(it.category);
+      });
+      state.categories = Array.from(catSet);
+      if (state.category !== 'all' && !catSet.has(state.category)) {
+        state.category = 'all';
+      }
+
+      loadLocalState();
+      state.loading = false;
+      renderAll();
+      syncRouteFromUrl();
+      if (isManualRefresh) {
+        showToast('已刷新数据');
+      }
+    } catch (err) {
+      if (seq !== loadSeq) return;
+      state.loading = false;
+      state.error = err && err.message ? err.message : '无法读取通货数据';
+      renderAll();
+    } finally {
+      if (seq === loadSeq) {
+        els.refreshBtn.disabled = false;
+      }
+    }
+  }
+
+  /* ===== Rendering ===== */
+  function renderSkeleton() {
+    clearNode(els.ledgerBody);
+    for (let i = 0; i < 8; i++) {
+      const row = el('div', 'skeleton-row');
+      const b1 = el('div', 'skel-bar');
+      b1.style.width = '24px';
+      const b2 = el('div', 'skel-bar');
+      b2.style.width = '18%';
+      const b3 = el('div', 'skel-bar');
+      b3.style.width = '38%';
+      const b4 = el('div', 'skel-bar');
+      b4.style.width = '12%';
+      b4.style.marginLeft = 'auto';
+      row.append(b1, b2, b3, b4);
+      els.ledgerBody.appendChild(row);
+    }
+  }
+
+  function renderHeaderMeta() {
+    if (state.error && !state.items.length) {
+      els.seasonTag.textContent = '数据未就绪';
+      els.seasonTag.classList.add('is-invalid');
+      els.checkedMeta.textContent = '';
+      return;
+    }
+    if (state.seasonValid) {
+      els.seasonTag.textContent = (state.season || EXPECTED_SEASON) + ' · 现行赛季';
+      els.seasonTag.classList.remove('is-invalid');
+    } else {
+      els.seasonTag.textContent = (state.season || '未知赛季') + (state.activeSeason?' · 历史参考':' · 赛季待核');
+      els.seasonTag.classList.add('is-invalid');
+    }
+    els.checkedMeta.textContent = state.checkedAt ? '核验 ' + state.checkedAt : '';
+  }
+
+  function renderAlerts(rankedAll) {
+    clearNode(els.alertStack);
+
+    if (state.error) {
+      const bar = el('div', 'alert-bar is-danger');
+      const left = el('div');
+      left.append(el('strong', '', '数据读取失败：'), document.createTextNode(state.error + '。请检查网络后重试。'));
+      const retry = el('button', 'row-btn', '重试');
+      retry.type = 'button';
+      retry.addEventListener('click', function () {
+        loadData(true);
+      });
+      bar.append(left, retry);
+      els.alertStack.appendChild(bar);
+      return;
+    }
+
+    if (!state.seasonValid) {
+      const bar = el('div', 'alert-bar is-danger');
+      const text = el('div');
+      text.append(el('strong', '', '赛季已失效：'), document.createTextNode(state.seasonReason));
+      bar.appendChild(text);
+      els.alertStack.appendChild(bar);
+    } else {
+      let staleCount = 0;
+      let missingTsCount = 0;
+      rankedAll.forEach(function (entry) {
+        if (entry.pricing.localSellD !== null) return;
+        if (entry.pricing.publicState === 'stale') staleCount++;
+        else if (entry.pricing.publicState === 'missing-time') missingTsCount++;
+      });
+      if (staleCount > 0 || missingTsCount > 0) {
+        const bar = el('div', 'alert-bar is-warn');
+        const text = el('div');
+        const parts = [];
+        if (staleCount > 0) parts.push(staleCount + ' 件公开价已超过 2 小时');
+        if (missingTsCount > 0) parts.push(missingTsCount + ' 件公开价缺少时间戳');
+        text.append(
+          el('strong', '', '公开价过期提示：'),
+          document.createTextNode(parts.join('，') + '，已自动退出现价排行；点行内「填价」可录入本机报价。')
+        );
+        bar.appendChild(text);
+        els.alertStack.appendChild(bar);
+      }
+    }
+
+    if (!state.storageOk) {
+      const bar = el('div', 'alert-bar is-warn');
+      const text = el('div');
+      text.append(
+        el('strong', '', '本地存储受限：'),
+        document.createTextNode('当前浏览器环境无法写入 localStorage，置顶与手填报价仅在本次打开有效。')
+      );
+      bar.appendChild(text);
+      els.alertStack.appendChild(bar);
+    }
+  }
+
+  function renderCategoryTabs() {
+    const scroll=els.categoryTabs.scrollLeft;
+    clearNode(els.categoryTabs);
+    const counts = Object.create(null);
+    state.items.forEach(function (it) {
+      counts[it.category] = (counts[it.category] || 0) + 1;
+    });
+
+    const defs = [{ key: 'all', label: '全部', count: state.items.length }].concat(
+      state.categories.map(function (c) {
+        return { key: c, label: c, count: counts[c] || 0 };
+      })
+    );
+
+    defs.forEach(function (def) {
+      const active = state.category === def.key;
+      const btn = el('button', 'cat-tab' + (active ? ' active' : ''));
+      btn.type = 'button';
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(active));
+      btn.dataset.category = def.key;
+      btn.append(document.createTextNode(def.label), el('span', 'cnt num', def.count));
+      els.categoryTabs.appendChild(btn);
+    });
+    els.categoryTabs.scrollLeft=scroll;
+  }
+
+  function renderMethodButtons() {
+    els.methodGroup.querySelectorAll('.method-btn').forEach(function (btn) {
+      const active = btn.dataset.method === state.method;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function renderPinnedStrip(rankedMap) {
+    const validPins = state.pins.filter(function (id) {
+      return state.itemById.has(id);
+    });
+    if (!validPins.length) {
+      els.pinnedStrip.hidden = true;
+      clearNode(els.pinnedList);
+      return;
+    }
+
+    els.pinnedStrip.hidden = false;
+    els.pinnedTitle.textContent = '置顶目标 · ' + validPins.length + ' 项';
+    clearNode(els.pinnedList);
+
+    validPins.forEach(function (id) {
+      const entry = rankedMap.get(id);
+      if (!entry) return;
+      const item = entry.item;
+      const p = entry.pricing;
+
+      const chip = el('div', 'pin-chip');
+      const openBtn = el('button', 'pin-chip-open');
+      openBtn.type = 'button';
+      openBtn.title = '查看「' + item.name + '」刷法';
+      openBtn.addEventListener('click', function () {
+        navigateToItem(item.id);
+      });
+
+      openBtn.append(
+        el('span', 'pin-chip-name', item.name),
+        el('span', 'pin-chip-route', item.route)
+      );
+      const priceSpan = el(
+        'span',
+        'pin-chip-price num' + (p.effectiveSellD === null ? ' is-empty' : ''),
+        p.effectiveSellD !== null ? fmtD(p.effectiveSellD) : '未报价'
+      );
+      openBtn.appendChild(priceSpan);
+
+      const rmBtn = el('button', 'pin-chip-rm', '×');
+      rmBtn.type = 'button';
+      rmBtn.setAttribute('aria-label', '取消置顶 ' + item.name);
+      rmBtn.addEventListener('click', function () {
+        togglePin(item.id);
+      });
+
+      chip.append(openBtn, rmBtn);
+      els.pinnedList.appendChild(chip);
+    });
+  }
+
+  function matchesFilter(item) {
+    if (state.category !== 'all' && item.category !== state.category) return false;
+    if (state.method !== 'all' && item.method !== state.method) return false;
+    if (state.query) {
+      const tokens = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+      for (let i = 0; i < tokens.length; i++) {
+        if (!item._searchText.includes(tokens[i])) return false;
+      }
+    }
+    return true;
+  }
+
+  function buildPriceDisplay(pricing) {
+    const wrap = el('div', 'cell-price');
+    const fig = el('div', 'price-figure num');
+    const meta = el('div', 'price-meta num');
+
+    if (pricing.effectiveSellD !== null) {
+      fig.textContent = fmtD(pricing.effectiveSellD);
+      if (pricing.sellSource === 'local') {
+        fig.classList.add('is-local');
+        const parts = ['本机自填'];
+        if (pricing.effectiveCostD !== null) {
+          parts.push('成本 ' + fmtNum(pricing.effectiveCostD, 2) + 'D');
+        }
+        meta.textContent = parts.join(' · ');
+        meta.classList.add('is-local');
+      } else {
+        const parts = ['现价'];
+        const ageText = formatAgeShort(pricing.ageMs);
+        if (ageText) parts.push(ageText);
+        if (pricing.effectiveCostD !== null) {
+          parts.push('成本 ' + fmtNum(pricing.effectiveCostD, 2) + 'D');
+        }
+        meta.textContent = parts.join(' · ');
+      }
+    } else if (pricing.publicState === 'season-expired') {
+      fig.textContent = '赛季失效';
+      fig.classList.add('is-expired-season');
+      meta.textContent = '公开价不参与排行';
+      meta.classList.add('is-danger');
+    } else if (pricing.publicState === 'stale') {
+      fig.textContent = '公开价过期';
+      fig.classList.add('is-stale');
+      meta.textContent = '超 2 小时 · 不排行';
+      meta.classList.add('is-warn');
+    } else if (pricing.publicState === 'missing-time') {
+      fig.textContent = '时效未明';
+      fig.classList.add('is-stale');
+      meta.textContent = '缺时间戳 · 不排行';
+      meta.classList.add('is-warn');
+    } else {
+      fig.textContent = '未报价';
+      fig.classList.add('is-missing');
+      meta.textContent = pricing.effectiveCostD !== null
+        ? '仅填成本 ' + fmtNum(pricing.effectiveCostD, 2) + 'D'
+        : '按需填价';
+    }
+
+    wrap.append(fig, meta);
+    return wrap;
+  }
+
+  function renderLedger(rankedAll) {
+    clearNode(els.ledgerBody);
+
+    if (state.error && !state.items.length) {
+      const box = el('div', 'ledger-state');
+      box.append(
+        el('h2', '', '暂时无法加载通货列表'),
+        el('p', '', state.error)
+      );
+      const btn = el('button', 'btn-primary', '重新载入');
+      btn.type = 'button';
+      btn.addEventListener('click', function () {
+        loadData(true);
+      });
+      box.appendChild(btn);
+      els.ledgerBody.appendChild(box);
+      els.ledgerSummary.textContent = '读取失败';
+      return;
+    }
+
+    const visible = rankedAll.filter(function (entry) {
+      return matchesFilter(entry.item);
+    });
+
+    const pricedCount = visible.filter(function (e) {
+      return e.pricing.effectiveSellD !== null;
+    }).length;
+    const localCount = Object.values(state.localPrices).filter(x=>x.sellD!==null).length;
+    els.clearLocalPricesBtn.hidden = !Object.keys(state.localPrices).length;
+
+    els.ledgerSummary.textContent =
+      '显示 ' +
+      visible.length +
+      ' / ' +
+      state.items.length +
+      ' 件 · ' +
+      pricedCount +
+      ' 件可比价' +
+      (localCount > 0 && state.seasonValid ? '（含 ' + localCount + ' 件本机填价）' : '');
+
+    if (!visible.length) {
+      const box = el('div', 'ledger-state');
+      box.append(
+        el('h2', '', state.items.length ? '没有匹配的通货条目' : '通货目录暂未更新'),
+        el('p', '', state.items.length ? '试试清空关键词或切换分类、获取方式筛选。' : '稍后刷新即可。')
+      );
+      if (state.items.length) {
+        const resetBtn = el('button', 'btn-ghost', '重置全部筛选');
+        resetBtn.type = 'button';
+        resetBtn.addEventListener('click', function () {
+          state.category = 'all';
+          state.method = 'all';
+          state.query = '';
+          els.searchInput.value = '';
+          els.searchClear.hidden = true;
+          renderAll();
+        });
+        box.appendChild(resetBtn);
+      }
+      els.ledgerBody.appendChild(box);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    visible.forEach(function (entry) {
+      const item = entry.item;
+      const pricing = entry.pricing;
+      const pinned = state.pins.includes(item.id);
+      const isActive = state.openItemId === item.id;
+
+      const row = el(
+        'article',
+        'ledger-row' +
+          (pinned ? ' is-pinned' : '') +
+          (isActive ? ' is-active' : '') +
+          (entry.rank === null ? ' is-unranked' : '')
+      );
+      row.setAttribute('role', 'listitem');
+      row.dataset.itemId = item.id;
+
+      // Rank
+      const rankEl = el(
+        'div',
+        'row-rank num' + (entry.rank !== null && entry.rank <= 3 ? ' is-top' : ''),
+        entry.rank !== null ? String(entry.rank) : '—'
+      );
+
+      // Item column
+      const itemCell = el('div', 'cell-item');
+      const iconBox = el('div', 'item-icon');
+      renderIconInto(iconBox, item);
+
+      const nameCol = el('div', 'item-name-col');
+      const nameBtn = el('button', 'item-name-btn', item.name);
+      nameBtn.type = 'button';
+      nameBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        navigateToItem(item.id);
+      });
+
+      const subline = el('div', 'item-subline');
+      const methodEl = el('span', 'method-mark', item.method);
+      methodEl.dataset.method = item.method;
+      subline.append(methodEl, document.createTextNode('·'), el('span', 'cat-mark', item.category));
+      nameCol.append(nameBtn, subline);
+      itemCell.append(iconBox, nameCol);
+
+      // Route & Intro
+      const routeCell = el('div', 'cell-route');
+      routeCell.append(
+        el('div', 'route-main', item.route),
+        el('div', 'route-intro', item.intro || '点击查看详细刷法步骤')
+      );
+
+      // Prep (materials & minutes)
+      const prepCell = el('div', 'cell-prep num');
+      const matText = item.materials.length > 0 ? item.materials.length + ' 种门票/材料' : '无固定票价';
+      prepCell.appendChild(el('span', '', matText));
+      if (item.minutes !== null) {
+        prepCell.appendChild(el('span', 'prep-sub', '约 ' + fmtNum(item.minutes, 1) + ' 分/轮'));
+      } else {
+        prepCell.appendChild(el('span', 'prep-sub', item.steps.length + ' 步流程'));
+      }
+
+      // Price
+      const priceCell = buildPriceDisplay(pricing);
+
+      // Ops
+      const opsCell = el('div', 'cell-ops');
+      const quoteBtn = el(
+        'button',
+        'row-btn' + (pricing.hasLocalOverride ? ' has-local' : ''),
+        pricing.hasLocalOverride ? '改价' : '填价'
+      );
+      quoteBtn.type = 'button';
+      quoteBtn.setAttribute('aria-label', '为 ' + item.name + ' 填写本机报价');
+      quoteBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        openPriceModal(item.id, quoteBtn);
+      });
+
+      const pinBtn = el('button', 'row-btn' + (pinned ? ' is-pinned' : ''), pinned ? '★' : '☆');
+      pinBtn.type = 'button';
+      pinBtn.setAttribute('aria-pressed', String(pinned));
+      pinBtn.setAttribute('aria-label', (pinned ? '取消置顶 ' : '置顶 ') + item.name);
+      pinBtn.title = pinned ? '取消置顶' : '置顶目标';
+      pinBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        togglePin(item.id);
+      });
+
+      opsCell.append(quoteBtn, pinBtn);
+
+      row.append(rankEl, itemCell, routeCell, prepCell, priceCell, opsCell);
+      row.addEventListener('click', function () {
+        navigateToItem(item.id);
+      });
+
+      frag.appendChild(row);
+    });
+
+    els.ledgerBody.appendChild(frag);
+  }
+
+  function renderAll() {
+    renderHeaderMeta();
+    const rankedAll = buildRankedList();
+    const rankedMap = new Map(
+      rankedAll.map(function (entry) {
+        return [entry.item.id, entry];
+      })
+    );
+    renderAlerts(rankedAll);
+    renderCategoryTabs();
+    renderMethodButtons();
+    renderPinnedStrip(rankedMap);
+    renderLedger(rankedAll);
+
+    if (state.openItemId && state.itemById.has(state.openItemId)) {
+      renderDrawerContent(state.openItemId);
+    }
+  }
+
+  /* ===== Pinning ===== */
+  function togglePin(id) {
+    const item = state.itemById.get(id);
+    if (!item) return;
+    const idx = state.pins.indexOf(id);
+    if (idx >= 0) {
+      state.pins.splice(idx, 1);
+      savePins();
+      showToast('已取消置顶：' + item.name);
+    } else {
+      state.pins.unshift(id);
+      savePins();
+      showToast('已置顶目标：' + item.name);
+    }
+    renderAll();
+  }
+
+  function clearAllPins() {
+    if (!state.pins.length) return;
+    state.pins = [];
+    savePins();
+    showToast('已清空全部置顶');
+    renderAll();
+  }
+
+  /* ===== Detail Drawer & Deep Link ===== */
+  function parseItemIdFromLocation() {
+    const hash = location.hash || '';
+    const match = hash.match(/^#\/item\/([a-z0-9][a-z0-9-]{0,79})$/);
+    if (match) return { id: match[1], fromQuery: false };
+
+    const params = new URLSearchParams(location.search);
+    const qId = cleanStr(params.get('item'));
+    if (qId && SAFE_ID_RE.test(qId)) return { id: qId, fromQuery: true };
+    return { id: null, fromQuery: false };
+  }
+
+  function navigateToItem(id, replace) {
+    if (!id || !state.itemById.has(id)) return;
+    const targetHash = '#/item/' + id;
+    const url = new URL(location.href);
+    url.searchParams.delete('item');
+    url.hash = targetHash;
+    if (location.hash !== targetHash || location.search !== url.search) {
+      history[replace ? 'replaceState' : 'pushState'](null, '', url.pathname + url.search + url.hash);
+    }
+    openDrawer(id);
+  }
+
+  function navigateToCatalog(replace) {
+    const url = new URL(location.href);
+    url.searchParams.delete('item');
+    url.hash = '';
+    if (location.hash || new URLSearchParams(location.search).has('item')) {
+      history[replace ? 'replaceState' : 'pushState'](null, '', url.pathname + url.search);
+    }
+    closeDrawer();
+  }
+
+  function syncRouteFromUrl() {
+    const parsed = parseItemIdFromLocation();
+    if (!parsed.id) {
+      if (state.openItemId !== null) closeDrawer();
+      return;
+    }
+    if (!state.itemById.has(parsed.id)) {
+      if (!state.loading && state.items.length) {
+        showToast('未找到对应通货条目，已返回列表');
+        navigateToCatalog(true);
+      }
+      return;
+    }
+    if (parsed.fromQuery) {
+      navigateToItem(parsed.id, true);
+    } else {
+      openDrawer(parsed.id);
+    }
+  }
+
+  function openDrawer(id) {
+    const item = state.itemById.get(id);
+    if (!item) return;
+    const switching = state.openItemId !== id;
+    if (state.openItemId === null) {
+      state.lastFocused = document.activeElement;
+      document.body.classList.add('modal-open');
+    }
+    state.openItemId = id;
+    if (switching) {
+      state.openMaterials = new Set();
+    }
+    els.drawerBackdrop.hidden = false;
+    renderDrawerContent(id);
+    document.title = item.name + ' · 高价值通货图鉴';
+    if (switching) {
+      els.drawerBody.scrollTop = 0;
+      els.detailDrawer.focus({ preventScroll: true });
+    }
+    updateActiveRowHighlight();
+  }
+
+  function closeDrawer() {
+    if (state.openItemId === null && els.drawerBackdrop.hidden) return;
+    state.openItemId = null;
+    els.drawerBackdrop.hidden = true;
+    document.body.classList.remove('modal-open');
+    document.title = '高价值通货图鉴 · 流放之路 2 国服';
+    updateActiveRowHighlight();
+    if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
+      state.lastFocused.focus({ preventScroll: true });
+    }
+    state.lastFocused = null;
+  }
+
+  function updateActiveRowHighlight() {
+    els.ledgerBody.querySelectorAll('.ledger-row').forEach(function (row) {
+      row.classList.toggle('is-active', row.dataset.itemId === state.openItemId);
+    });
+  }
+
+  function renderDrawerContent(id) {
+    const item = state.itemById.get(id);
+    if (!item) return;
+    const pricing = resolvePricing(item, state.nowMs);
+    const pinned = state.pins.includes(id);
+
+    // Header
+    renderIconInto(els.drawerIcon, item);
+    els.drawerTitle.textContent = item.name;
+    els.drawerMethod.textContent = item.method;
+    els.drawerMethod.dataset.method = item.method;
+    els.drawerCategory.textContent = item.category;
+    els.drawerRoute.textContent = item.route;
+
+    els.drawerPinBtn.textContent = pinned ? '★ 已置顶' : '☆ 置顶目标';
+    els.drawerPinBtn.classList.toggle('is-pinned', pinned);
+    els.drawerPinBtn.setAttribute('aria-pressed', String(pinned));
+
+    // Body
+    clearNode(els.drawerBody);
+
+    // Intro
+    if (item.intro) {
+      els.drawerBody.appendChild(el('p', 'drawer-intro', item.intro));
+    }
+
+    // 1. Price & Local Cost Workbench
+    const viewPrice=el('button','tool-btn quote-jump',pricing.effectiveSellD===null?'填价算成本 ↓':'单件 '+fmtD(pricing.effectiveSellD)+' · 核算成本 ↓');
+    const calc=buildDrawerPriceSection(item, pricing);
+    viewPrice.addEventListener('click',()=>{calc.scrollIntoView({block:'start'});});
+    els.drawerBody.appendChild(viewPrice);
+
+    // 2. Steps Flow
+    els.drawerBody.appendChild(buildDrawerStepsSection(item));
+
+    // 3. Clickable Materials / Tickets
+    els.drawerBody.appendChild(buildDrawerMaterialsSection(item));
+
+    // 4. Risk & Repeat
+    if (item.risk || item.repeat) {
+      const sec = el('section', 'drawer-section');
+      const head = el('div', 'sec-head');
+      head.append(el('h3', '', '避坑与再刷'), el('small', '', '复刷前核对'));
+      const split = el('div', 'fact-split');
+      if (item.risk) {
+        const box = el('div', 'fact-box is-risk');
+        box.append(el('h4', 'fact-title', '避坑提醒'), el('p', 'fact-body', item.risk));
+        split.appendChild(box);
+      }
+      if (item.repeat) {
+        const box = el('div', 'fact-box is-repeat');
+        box.append(el('h4', 'fact-title', '如何再刷'), el('p', 'fact-body', item.repeat));
+        split.appendChild(box);
+      }
+      sec.append(head, split);
+      els.drawerBody.appendChild(sec);
+    }
+    els.drawerBody.appendChild(calc);
+  }
+
+  function buildDrawerPriceSection(item, pricing) {
+    const sec = el('section', 'drawer-section');
+    const head = el('div', 'sec-head');
+    head.append(el('h3', '', '报价与本机核算'), el('small', '', '单件估价不等于每轮收益'));
+
+    const box = el('div', 'price-workbench');
+
+    // Readout row
+    const readout = el('div', 'price-readout-row');
+
+    // Cell 1: Effective Sell Price
+    const c1 = el('div', 'metric-cell');
+    c1.appendChild(el('span', 'metric-label', '单件卖价'));
+    const v1 = el('span', 'metric-val num');
+    const s1 = el('span', 'metric-sub');
+    if (pricing.effectiveSellD !== null) {
+      v1.textContent = fmtD(pricing.effectiveSellD);
+      s1.textContent = pricing.sellSource === 'local' ? '本机自填' : '公开现价 · ' + formatAgeShort(pricing.ageMs);
+    } else if (pricing.publicState === 'season-expired') {
+      v1.textContent = '赛季失效';
+      v1.classList.add('is-danger');
+      s1.textContent = '公开价已停用';
+    } else if (pricing.publicState === 'stale') {
+      v1.textContent = '已过期';
+      v1.classList.add('is-warn');
+      s1.textContent = '超过 2 小时未排行';
+    } else if (pricing.publicState === 'missing-time') {
+      v1.textContent = '缺时间戳';
+      v1.classList.add('is-warn');
+      s1.textContent = '未参与排行';
+    } else {
+      v1.textContent = '未报价';
+      v1.classList.add('is-muted');
+      s1.textContent = '可下方手填';
+    }
+    c1.append(v1, s1);
+
+    // Cell 2: Cost per run
+    const c2 = el('div', 'metric-cell');
+    c2.appendChild(el('span', 'metric-label', '单轮成本'));
+    const v2 = el('span', 'metric-val num');
+    const s2 = el('span', 'metric-sub');
+    if (pricing.effectiveCostD !== null) {
+      v2.textContent = fmtD(pricing.effectiveCostD);
+      s2.textContent = pricing.costSource === 'local' ? '本机自填' : '公开参考';
+    } else {
+      v2.textContent = '未填写';
+      v2.classList.add('is-muted');
+      s2.textContent = item.minutes !== null ? '参考 ' + fmtNum(item.minutes, 1) + ' 分/轮' : '耗时未测';
+    }
+    c2.append(v2, s2);
+
+    // Cell 3: Arithmetic difference ONLY when both exist, else time
+    const c3 = el('div', 'metric-cell');
+    if (pricing.effectiveSellD !== null && pricing.effectiveCostD !== null) {
+      const diff = pricing.effectiveSellD - pricing.effectiveCostD;
+      c3.appendChild(el('span', 'metric-label', '出 1 件时的差额'));
+      const v3 = el('span', 'metric-val num ' + (diff < 0 ? 'is-neg' : 'is-pos'), (diff > 0 ? '+' : '') + fmtNum(diff, 2) + ' D');
+      c3.append(v3, el('span', 'metric-sub', '直减参考，未计掉率'));
+    } else {
+      c3.appendChild(el('span', 'metric-label', '参考单轮耗时'));
+      const v3 = el('span', 'metric-val num is-muted', item.minutes !== null ? fmtNum(item.minutes, 1) + ' 分钟' : '暂无实测');
+      c3.append(v3, el('span', 'metric-sub', '无数据时不推算'));
+    }
+    readout.append(c1, c2, c3);
+
+    // Inline edit form
+    const form = el('form', 'inline-price-form');
+    form.noValidate = true;
+
+    const fSell = el('label', 'field');
+    fSell.appendChild(el('span', '', '手填单件价 (D)'));
+    const inSell = document.createElement('input');
+    inSell.type = 'number';
+    inSell.min = '0';
+    inSell.step = 'any';
+    inSell.inputMode = 'decimal';
+    inSell.name = 'sellD';
+    inSell.placeholder = '如 15 或 0';
+    inSell.value = pricing.localSellD !== null ? String(pricing.localSellD) : '';
+    fSell.appendChild(inSell);
+
+    const fCost = el('label', 'field');
+    fCost.appendChild(el('span', '', '手填单轮成本 (D)'));
+    const inCost = document.createElement('input');
+    inCost.type = 'number';
+    inCost.min = '0';
+    inCost.step = 'any';
+    inCost.inputMode = 'decimal';
+    inCost.name = 'costD';
+    inCost.placeholder = '如 2.5';
+    inCost.value = pricing.localCostD !== null ? String(pricing.localCostD) : '';
+    fCost.appendChild(inCost);
+
+    const saveBtn = el('button', 'btn-primary', '保存');
+    saveBtn.type = 'submit';
+
+    const clearBtn = el('button', 'btn-ghost', '清空');
+    clearBtn.type = 'button';
+    clearBtn.disabled = !pricing.hasLocalOverride;
+
+    const errMsg = el('div', 'modal-error');
+    errMsg.hidden = true;
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      const sRes = parseOptionalAmount(inSell.value);
+      const cRes = parseOptionalAmount(inCost.value);
+      if (!sRes.ok) {
+        errMsg.textContent = '单件价：' + sRes.error;
+        errMsg.hidden = false;
+        return;
+      }
+      if (!cRes.ok) {
+        errMsg.textContent = '单轮成本：' + cRes.error;
+        errMsg.hidden = false;
+        return;
+      }
+      errMsg.hidden = true;
+      setItemLocalPrice(item.id, sRes.value, cRes.value);
+    });
+
+    clearBtn.addEventListener('click', function () {
+      setItemLocalPrice(item.id, null, null);
+    });
+
+    form.append(fSell, fCost, saveBtn, clearBtn);
+
+    // Status note
+    const note = el('div', 'workbench-note');
+    if (pricing.publicState === 'season-expired') {
+      note.classList.add('is-danger');
+      note.textContent = '提示：当前数据所属赛季已失效，公开报价已退出排行；手填本机价仅作个人记录。';
+    } else if (pricing.publicState === 'stale') {
+      note.classList.add('is-warn');
+      note.textContent = '提示：公开价已超过 2 小时（' + formatAgeShort(pricing.ageMs) + '），已退出排行；填本机价可恢复个人排序。';
+    } else if (pricing.publicState === 'missing-time') {
+      note.classList.add('is-warn');
+      note.textContent = '提示：公开价缺少有效时间戳，未参与排行；可在此手填本机报价。';
+    } else {
+      note.textContent = '0 D 为有效报价；留空保存即恢复公开价或未报价状态。';
+    }
+
+    box.append(readout, form, errMsg, note);
+    sec.append(head, box);
+    return sec;
+  }
+
+  function buildDrawerStepsSection(item) {
+    const sec = el('section', 'drawer-section');
+    const head = el('div', 'sec-head');
+    head.append(el('h3', '', '刷法步骤'), el('small', '', item.steps.length + ' 步 · 点击节点可定位'));
+
+    if (!item.steps.length) {
+      sec.append(head, el('p', 'no-mat-note', '暂无分步流程说明。'));
+      return sec;
+    }
+
+    const rail = el('div', 'step-rail');
+    const list = el('ol', 'step-list');
+    const stepNodes = [];
+    const stepRows = [];
+
+    item.steps.forEach(function (step, idx) {
+      const numLabel = String(idx + 1).padStart(2, '0');
+
+      const node = el('button', 'step-node');
+      node.type = 'button';
+      node.append(el('span', 'step-node-num num', numLabel), el('span', 'step-node-title', step.title));
+      node.addEventListener('click', function () {
+        stepNodes.forEach(function (n, j) {
+          n.classList.toggle('active', j === idx);
+        });
+        stepRows.forEach(function (r, j) {
+          r.classList.toggle('is-highlight', j === idx);
+        });
+        stepRows[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      stepNodes.push(node);
+      rail.appendChild(node);
+
+      const li = el('li', 'step-item');
+      const idxBadge = el('div', 'step-idx num', String(idx + 1));
+      const content = el('div', 'step-content');
+      content.append(el('h4', '', step.title), el('p', '', step.body));
+      li.append(idxBadge, content);
+      stepRows.push(li);
+      list.appendChild(li);
+    });
+
+    sec.append(head, rail, list);
+    return sec;
+  }
+
+  function buildDrawerMaterialsSection(item) {
+    const sec = el('section', 'drawer-section');
+    const head = el('div', 'sec-head');
+    head.append(el('h3', '', '门票与关键材料'), el('small', '', item.materials.length ? '点材料看来源' : '无固定门票'));
+
+    if (!item.materials.length) {
+      sec.append(head, el('p', 'no-mat-note', '该目标不需要专用门票或入场道具，按上方步骤直接推进即可。'));
+      return sec;
+    }
+
+    const list = el('div', 'mat-list');
+    item.materials.forEach(function (mat, idx) {
+      const matKey = item.id + ':' + idx;
+      const isOpen = state.openMaterials.has(matKey);
+
+      const card = el('div', 'mat-item' + (isOpen ? ' is-open' : ''));
+      const trigger = el('button', 'mat-trigger');
+      trigger.type = 'button';
+      trigger.setAttribute('aria-expanded', String(isOpen));
+
+      const titleWrap = el('span', 'mat-title-wrap');
+      titleWrap.appendChild(el('span', 'mat-name', mat.name));
+      if (mat.count !== null) {
+        titleWrap.appendChild(el('span', 'mat-count num', '× ' + fmtNum(mat.count, 0)));
+      }
+      const chevron = el('span', 'mat-chevron', isOpen ? '收起说明 ▴' : '如何获得 ▾');
+      trigger.append(titleWrap, chevron);
+
+      const panel = el('div', 'mat-panel');
+      panel.hidden = !isOpen;
+      panel.appendChild(el('p', 'mat-how', mat.how || '暂无额外获取说明。'));
+
+      const ops = el('div', 'mat-panel-ops');
+      const match = state.items.find(x=>x.name===mat.name && x.id!==item.id);
+      if(mat.icon){
+        const pic=el('img','');pic.alt='';pic.src=mat.icon;pic.width=30;pic.height=30;pic.style.objectFit='contain';titleWrap.prepend(pic);
+      }
+      if(match){
+        const more=el('button','row-btn','查看刷法 →');
+        more.type='button';more.addEventListener('click',()=>navigateToItem(match.id));
+        ops.appendChild(more);
+        const v=resolvePricing(match,state.nowMs).effectiveSellD;
+        if(v!==null) panel.appendChild(el('p','mat-how','单件参考 '+fmtD(v)+(mat.count>1?' · '+mat.count+' 件合计 '+fmtD(v*mat.count):'')));
+      }
+      const copyBtn = el('button', 'row-btn', '复制名称');
+      copyBtn.type = 'button';
+      copyBtn.addEventListener('click', function () {
+        copyText(mat.name, '已复制：' + mat.name);
+      });
+      ops.appendChild(copyBtn);
+      panel.appendChild(ops);
+
+      trigger.addEventListener('click', function () {
+        const nowOpen = !state.openMaterials.has(matKey);
+        if (nowOpen) state.openMaterials.add(matKey);
+        else state.openMaterials.delete(matKey);
+        card.classList.toggle('is-open', nowOpen);
+        trigger.setAttribute('aria-expanded', String(nowOpen));
+        chevron.textContent = nowOpen ? '收起说明 ▴' : '如何获得 ▾';
+        panel.hidden = !nowOpen;
+      });
+
+      card.append(trigger, panel);
+      list.appendChild(card);
+    });
+
+    sec.append(head, list);
+    return sec;
+  }
+
+  /* ===== Local Price Editing ===== */
+  function setItemLocalPrice(id, sellD, costD) {
+    const item = state.itemById.get(id);
+    if (!item) return;
+    if (sellD === null && costD === null) {
+      delete state.localPrices[id];
+      saveLocalPrices();
+      showToast('已清空本机报价：' + item.name);
+    } else {
+      state.localPrices[id] = {
+        sellD: sellD,
+        costD: costD,
+        updatedAt: Date.now()
+      };
+      saveLocalPrices();
+      showToast('已保存本机报价：' + item.name);
+    }
+    renderAll();
+  }
+
+  function clearAllLocalPrices() {
+    if (!Object.keys(state.localPrices).length) return;
+    state.localPrices = Object.create(null);
+    saveLocalPrices();
+    showToast('已清空全部本机填价');
+    renderAll();
+  }
+
+  function openPriceModal(id, triggerEl) {
+    const item = state.itemById.get(id);
+    if (!item) return;
+    const pricing = resolvePricing(item, state.nowMs);
+    state.modalItemId = id;
+    state.modalLastFocused = triggerEl || document.activeElement;
+
+    els.priceModalTitle.textContent = '手填报价 · ' + item.name;
+    els.priceModalSub.textContent = item.route + ' · 仅保存在当前浏览器';
+    els.modalSellInput.value = pricing.localSellD !== null ? String(pricing.localSellD) : '';
+    els.modalCostInput.value = pricing.localCostD !== null ? String(pricing.localCostD) : '';
+    els.modalClearBtn.disabled = !pricing.hasLocalOverride;
+    els.modalPriceError.hidden = true;
+
+    if (pricing.publicState === 'live') {
+      els.modalPriceHint.textContent = '当前公开现价：' + fmtD(pricing.publicSellD) + '（' + formatAgeShort(pricing.ageMs) + '）。填入数字将覆盖用于本机排序，0 有效。';
+    } else if (pricing.publicState === 'stale') {
+      els.modalPriceHint.textContent = '公开价已超过 2 小时且未参与排行；填入本机单件价 D 后可按自填价参与排序。';
+    } else if (pricing.publicState === 'season-expired') {
+      els.modalPriceHint.textContent = '当前数据所属赛季已失效，公开价已停用；填入本机价仅作个人记录。';
+    } else {
+      els.modalPriceHint.textContent = 'data.json 当前未提供有效报价。可手填单件卖价 D 与单轮成本 D（0 有效，留空不填）。';
+    }
+
+    els.priceModalBackdrop.hidden = false;
+    document.body.classList.add('modal-open');
+    els.modalSellInput.focus({ preventScroll: true });
+    els.modalSellInput.select();
+  }
+
+  function closePriceModal() {
+    if (els.priceModalBackdrop.hidden) return;
+    state.modalItemId = null;
+    els.priceModalBackdrop.hidden = true;
+    if (state.openItemId === null) {
+      document.body.classList.remove('modal-open');
+    }
+    if (state.modalLastFocused && typeof state.modalLastFocused.focus === 'function') {
+      state.modalLastFocused.focus({ preventScroll: true });
+    }
+    state.modalLastFocused = null;
+  }
+
+  /* ===== Events ===== */
+  els.themeToggle.addEventListener('click', function () {
+    applyTheme(document.documentElement.dataset.theme !== 'dark');
+  });
+
+  els.refreshBtn.addEventListener('click', function () {
+    loadData(true);
+  });
+
+  els.searchInput.addEventListener('input', function () {
+    state.query = els.searchInput.value.trim();
+    els.searchClear.hidden = !state.query;
+    renderAll();
+  });
+
+  els.searchClear.addEventListener('click', function () {
+    state.query = '';
+    els.searchInput.value = '';
+    els.searchClear.hidden = true;
+    renderAll();
+    els.searchInput.focus();
+  });
+
+  els.categoryTabs.addEventListener('click', function (ev) {
+    const btn = ev.target.closest('.cat-tab');
+    if (!btn) return;
+    state.category = btn.dataset.category || 'all';
+    renderAll();
+  });
+
+  els.methodGroup.addEventListener('click', function (ev) {
+    const btn = ev.target.closest('.method-btn');
+    if (!btn) return;
+    state.method = btn.dataset.method || 'all';
+    renderAll();
+  });
+
+  els.clearPinsBtn.addEventListener('click', clearAllPins);
+  els.clearLocalPricesBtn.addEventListener('click', clearAllLocalPrices);
+
+  els.drawerCloseBtn.addEventListener('click', function () {
+    navigateToCatalog(false);
+  });
+
+  els.drawerBackdrop.addEventListener('click', function (ev) {
+    if (ev.target === els.drawerBackdrop) {
+      navigateToCatalog(false);
+    }
+  });
+
+  els.drawerPinBtn.addEventListener('click', function () {
+    if (state.openItemId) togglePin(state.openItemId);
+  });
+
+  els.drawerCopyLinkBtn.addEventListener('click', function () {
+    if (!state.openItemId) return;
+    const url = new URL(location.pathname + '#/item/' + state.openItemId, location.origin).href;
+    copyText(url, '已复制详情链接');
+  });
+
+  els.priceModalClose.addEventListener('click', closePriceModal);
+  els.modalCancelBtn.addEventListener('click', closePriceModal);
+  els.priceModalBackdrop.addEventListener('click', function (ev) {
+    if (ev.target === els.priceModalBackdrop) closePriceModal();
+  });
+
+  els.modalClearBtn.addEventListener('click', function () {
+    if (!state.modalItemId) return;
+    const id = state.modalItemId;
+    closePriceModal();
+    setItemLocalPrice(id, null, null);
+  });
+
+  els.priceModalForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!state.modalItemId) return;
+    const sRes = parseOptionalAmount(els.modalSellInput.value);
+    const cRes = parseOptionalAmount(els.modalCostInput.value);
+    if (!sRes.ok) {
+      els.modalPriceError.textContent = '单件价：' + sRes.error;
+      els.modalPriceError.hidden = false;
+      return;
+    }
+    if (!cRes.ok) {
+      els.modalPriceError.textContent = '单轮成本：' + cRes.error;
+      els.modalPriceError.hidden = false;
+      return;
+    }
+    els.modalPriceError.hidden = true;
+    const id = state.modalItemId;
+    closePriceModal();
+    setItemLocalPrice(id, sRes.value, cRes.value);
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') {
+      if (!els.priceModalBackdrop.hidden) {
+        ev.preventDefault();
+        closePriceModal();
+        return;
+      }
+      if (!els.drawerBackdrop.hidden) {
+        ev.preventDefault();
+        navigateToCatalog(false);
+        return;
+      }
+    }
+    if (
+      ev.key === '/' &&
+      !ev.ctrlKey &&
+      !ev.metaKey &&
+      !ev.altKey &&
+      els.drawerBackdrop.hidden &&
+      els.priceModalBackdrop.hidden &&
+      document.activeElement !== els.searchInput &&
+      !/INPUT|TEXTAREA|SELECT/.test(document.activeElement ? document.activeElement.tagName : '')
+    ) {
+      ev.preventDefault();
+      els.searchInput.focus();
+    }
+  });
+
+  window.addEventListener('hashchange', syncRouteFromUrl);
+  window.addEventListener('popstate', syncRouteFromUrl);
+
+  // Periodic freshness re-check (2-hour TTL auto-enforcement)
+  setInterval(function () {
+    if (!state.items.length) return;
+    state.nowMs = Date.now();
+    if(els.drawerBackdrop.hidden && els.priceModalBackdrop.hidden) renderAll();
+    else if(state.openItemId && state.items.some(it=>{const stamp=parseAsOfMs(it.asOf);return Number.isFinite(stamp)&&Math.abs(state.nowMs-stamp-PRICE_TTL_MS)<FRESHNESS_TICK_MS;})) renderAll();
+  }, FRESHNESS_TICK_MS);
+
+
+  const batch = document.getElementById('batch');
+  document.getElementById('bulkOpen').onclick=()=>{batch.showModal();document.getElementById('batchText').focus()};
+  document.getElementById('bulkClose').onclick=()=>batch.close();
+  document.getElementById('bulkSave').onclick=()=>{
+    const text=document.getElementById('batchText');
+    const feedback=document.getElementById('batchFeedback');
+    const pending=new Map();
+    if(!state.seasonValid){feedback.textContent='赛季未确认，暂不写入报价。';return;}
+    const rows=text.value.trim().split(/[\r\n]+/);
+    for (const [idx,line] of rows.entries()){
+      const match=line.trim().match(/^(.+?)[ \t，,：:]+(\d+(?:\.\d{1,8})?)\s*[dD]?$/);
+      const entry=match&&state.items.find(x=>x.name===match[1].trim());
+      if(!entry||!isValidAmount(Number(match[2]))||pending.has(entry.id)){
+        feedback.textContent='请检查第 '+(idx+1)+' 行的全名、重复项或 D 单价。本次没有保存。';return;
+      }
+      pending.set(entry.id,Number(match[2]));
+    }
+    for (const [id,value] of pending) {
+      const old=state.localPrices[id];
+      state.localPrices[id]={sellD:value,costD:old?old.costD:null,updatedAt:Date.now()};
+    }
+    saveLocalPrices();text.value='';feedback.textContent='';batch.close();renderAll();showToast('已按 '+pending.size+' 条自填单价重新排序');
+  };
+  setInterval(()=>{if(!document.hidden && !state.loading && els.drawerBackdrop.hidden && els.priceModalBackdrop.hidden && !batch.open)loadData(false)},300000);
+  /* ===== Boot ===== */
+  applyTheme(document.documentElement.dataset.theme !== 'light');
+  loadData(false);
+})();

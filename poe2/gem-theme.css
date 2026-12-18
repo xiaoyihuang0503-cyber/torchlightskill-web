@@ -1,0 +1,691 @@
+/* ==========================================================================
+   流放之路 2 国服 · 血脉辅助宝石图鉴 独立覆盖样式（gem-theme.css）
+   挂载于现有 /poe2/index.html 样式表之后即可生效：
+   - 保留原有 HTML 结构、雪碧图裁剪、交互逻辑、效率面板与 #/gem|route|item 路由
+   - 消除原有紫色系与三列圆角卡矩阵，统一为炭黑 × 锻造神圣金高密度账本风格
+   ========================================================================== */
+
+html[data-theme="dark"],
+:root {
+  --bg: #0b0b0c;
+  --bg-card: #121215;
+  --bg-card-hover: #19191e;
+  --bg-elevated: #19191e;
+  --bg-input: #0d0d10;
+  --bar: rgba(11, 11, 12, 0.94);
+
+  --border: rgba(235, 224, 200, 0.11);
+  --border-strong: rgba(235, 224, 200, 0.24);
+  --border-muted: rgba(235, 224, 200, 0.08);
+
+  --text: #f3efe6;
+  --text-2: #b8b2a6;
+  --text-3: #8f897d;
+
+  --gold: #dfa944;
+  --gold-bright: #f7d88b;
+  --gold-bg: rgba(223, 169, 68, 0.13);
+  --accent: #dfa944;
+  --ink: #171208;
+
+  --exalt: #d99453;
+  --exalt-bg: rgba(217, 148, 83, 0.14);
+  --atlas: #5ea8d6;
+  --atlas-bg: rgba(94, 168, 214, 0.12);
+  --pending: #9c968b;
+  --pending-bg: rgba(156, 150, 139, 0.11);
+  --ok: #53b88e;
+  --ok-bg: rgba(83, 184, 142, 0.12);
+  --warn: #e6a23c;
+  --warn-bg: rgba(230, 162, 60, 0.12);
+
+  --radius: 6px;
+  --radius-lg: 8px;
+  --font-sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #f3f1ec;
+  --bg-card: #faf9f5;
+  --bg-card-hover: #ede9e0;
+  --bg-elevated: #ede9e0;
+  --bg-input: #ffffff;
+  --bar: rgba(243, 241, 236, 0.95);
+
+  --border: rgba(34, 29, 20, 0.12);
+  --border-strong: rgba(34, 29, 20, 0.26);
+  --border-muted: rgba(34, 29, 20, 0.08);
+
+  --text: #161513;
+  --text-2: #46433c;
+  --text-3: #6c665d;
+
+  --gold: #8f5e0c;
+  --gold-bright: #6c4505;
+  --gold-bg: rgba(143, 94, 12, 0.1);
+  --accent: #8f5e0c;
+  --ink: #ffffff;
+
+  --exalt: #9a5114;
+  --exalt-bg: rgba(154, 81, 20, 0.11);
+  --atlas: #1f648e;
+  --atlas-bg: rgba(31, 100, 142, 0.11);
+  --pending: #635d54;
+  --pending-bg: rgba(99, 93, 84, 0.1);
+  --ok: #1d7352;
+  --ok-bg: rgba(29, 115, 82, 0.1);
+  --warn: #8a5204;
+  --warn-bg: rgba(186, 114, 12, 0.12);
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+/* ===== Compact Header & Navigation ===== */
+body .topbar {
+  background: var(--bar);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+body .brandline,
+body .topbar-inner,
+body .main-wrap,
+body .footer-note {
+  max-width: 1240px;
+}
+
+body .brandline {
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--border-muted);
+}
+
+body .brand {
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  gap: 8px;
+}
+
+body .brand .mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--gold);
+  border-color: rgba(223, 169, 68, 0.36);
+}
+
+body .brand small {
+  display: none;
+}
+
+body .brandlinks {
+  gap: 12px;
+  font-size: 13px;
+}
+
+body .brandlinks a {
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+body .brandlinks a:hover {
+  background: var(--bg-elevated);
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+
+body #themeToggle {
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--bg-card);
+  border-color: var(--border-strong);
+  color: var(--text-2);
+}
+
+body #themeToggle:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+body .topbar-inner {
+  padding: 8px 18px;
+  gap: 10px;
+}
+
+body .site-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+body .meta-sub {
+  font-size: 12px;
+  margin-top: 2px;
+  color: var(--text-3);
+}
+
+/* Sharp Segmented Filter Tabs (No Pill Soup) */
+body .filter-bar {
+  gap: 2px;
+}
+
+body .filter-pill {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-2);
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+body .filter-pill:hover:not(.active) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text);
+}
+
+body .filter-pill.active {
+  background: transparent;
+  color: var(--gold-bright);
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+body .filter-pill .cnt {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-left: 4px;
+}
+
+body .filter-pill.active .cnt {
+  color: var(--gold);
+  opacity: 1;
+}
+
+/* ===== Main Container & Sub-navigation ===== */
+body .main-wrap {
+  padding: 10px 18px 36px;
+}
+
+body .guide-entry {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 12.5px;
+}
+
+body .guide-entry a {
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  background: var(--gold-bg);
+  color: var(--gold-bright);
+  border-color: rgba(223, 169, 68, 0.36);
+}
+
+body .guide-entry a:hover {
+  border-color: var(--gold);
+  text-decoration: none;
+}
+
+body .eff-switch {
+  margin: 0 0 10px;
+  gap: 4px;
+}
+
+body .eff-switch button {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+body .eff-switch button[aria-pressed="true"] {
+  color: var(--gold-bright);
+  border-bottom-color: var(--gold);
+}
+
+/* ===== Pinned Routes Tray ===== */
+body .pinned-section {
+  background: var(--bg-card);
+  border: 1px solid rgba(223, 169, 68, 0.38);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+body .pinned-head {
+  margin-bottom: 8px;
+}
+
+body .pinned-title {
+  font-size: 12.5px;
+  color: var(--gold-bright);
+}
+
+body .clear-pinned-btn {
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+body .pinned-card {
+  border-radius: 5px;
+  min-height: 0;
+  padding: 9px 10px;
+  gap: 6px;
+  background: var(--bg-input);
+  border-color: var(--border);
+}
+
+body .pinned-gem-chip {
+  border-radius: 4px;
+}
+
+body .pinned-step1 {
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-muted);
+}
+
+body .btn-sm,
+body .btn-sm-ghost {
+  border-radius: 4px;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+/* ===== High-Density Hairline Ledger Catalog (Replaces 3-Col Card Matrix) ===== */
+body .catalog-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+@media (min-width: 960px) {
+  body .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+body .gem-card {
+  min-height: 60px;
+  border: 0;
+  border-bottom: 1px solid var(--border-muted);
+  border-radius: 0;
+  padding: 7px 12px;
+  gap: 9px;
+  background: var(--bg-card);
+  transition: background 0.1s ease;
+}
+
+@media (min-width: 960px) {
+  body .gem-card:nth-child(odd) {
+    border-right: 1px solid var(--border);
+  }
+}
+
+body .gem-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-muted);
+}
+
+body .gem-card.is-pinned {
+  background: linear-gradient(90deg, var(--gold-bg), transparent 40%);
+  border-color: var(--border-muted);
+}
+
+body .gem-card.is-pinned:hover {
+  background: var(--bg-card-hover);
+}
+
+/* Convert Floating Corner Badge Rank to Crisp Inline Rank Column */
+body .gem-rank {
+  position: static;
+  width: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+/* Preserve 44x44 / 51x51 / 34x34 / 26x26 sprite geometry; refine frame only */
+body .gem-icon-wrap {
+  border-radius: 5px;
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+
+body .gem-main-btn {
+  min-height: 46px;
+  gap: 9px;
+}
+
+body .gem-info {
+  gap: 2px;
+}
+
+body .gem-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+body .gem-card:hover .gem-name {
+  color: var(--gold-bright);
+}
+
+body .gem-where {
+  font-size: 12px;
+  gap: 5px;
+  line-height: 1.35;
+}
+
+body .where-boss {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+body .where-zone {
+  color: var(--text-3);
+}
+
+/* Restrained Tags */
+body .tag {
+  border-radius: 3px;
+  padding: 0 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border-width: 1px;
+}
+
+body .tag-multi {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-3);
+}
+
+body .gem-right {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (min-width: 651px) {
+  body .gem-card:not(:has(.quick-pin-btn)) .gem-right {
+    padding-right: 64px;
+  }
+}
+
+body .price-val {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  min-width: 58px;
+  text-align: right;
+}
+
+body .price-d,
+body .gem-price,
+body .gem-price.divine {
+  color: var(--gold-bright);
+}
+
+body .price-e {
+  color: var(--exalt);
+}
+
+body .price-null {
+  border-radius: 3px;
+  font-size: 11.5px;
+  padding: 2px 5px;
+  background: transparent;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-3);
+}
+
+body .quick-pin-btn {
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 11.5px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-3);
+}
+
+body .quick-pin-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+body .quick-pin-btn.pinned {
+  background: var(--gold-bg);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+/* ===== Detail Sheet / Drawer Polish ===== */
+body .sheet-backdrop {
+  background: rgba(4, 4, 6, 0.76);
+  backdrop-filter: blur(4px);
+}
+
+html[data-theme="light"] body .sheet-backdrop {
+  background: rgba(22, 21, 19, 0.48);
+}
+
+body .sheet {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.62);
+}
+
+body .sheet-header {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 18px;
+}
+
+body .sheet-gem-name {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+body .sheet-close {
+  border-radius: 4px;
+  width: 30px;
+  height: 30px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+body .sheet-close:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+body .sheet-action-bar {
+  background: var(--bg-input);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 18px;
+}
+
+body .pin-primary-btn {
+  border-radius: 4px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  background: var(--gold-bg);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold);
+}
+
+body .pin-primary-btn.pinned {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+body .sheet-body {
+  padding: 16px 18px 24px;
+}
+
+body .section-block,
+body .access,
+body .track {
+  border-radius: 6px;
+}
+
+body .track {
+  background: var(--bg-input);
+  border-color: var(--border);
+}
+
+body .node > div {
+  border-radius: 6px;
+  background: var(--bg-card);
+  border-color: var(--border-strong);
+}
+
+body .node:hover div {
+  border-color: var(--gold);
+  background: var(--gold-bg);
+}
+
+body .itembtn,
+body .tokens button,
+body .sibling-btn,
+body .copy-btn {
+  border-radius: 5px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+body .itembtn:hover,
+body .tokens button:hover,
+body .sibling-btn:hover,
+body .copy-btn:hover {
+  border-color: var(--gold);
+  background: var(--gold-bg);
+  color: var(--gold-bright);
+}
+
+body .watch {
+  border-radius: 5px;
+  border-color: rgba(230, 162, 60, 0.36);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+body .counter {
+  border-radius: 4px;
+  background: var(--gold-bg);
+  border: 1px solid rgba(223, 169, 68, 0.36);
+  color: var(--gold-bright);
+}
+
+/* ===== Efficiency Panel & No-JS Fallback ===== */
+body #effBook,
+body .eff-row {
+  border-radius: 6px;
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+body #effModes button {
+  border-radius: 4px;
+}
+
+body #effModes button[aria-pressed="true"],
+body #effForm button[type="submit"] {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+body .sale-mark {
+  border-radius: 5px;
+  color: var(--gold-bright);
+  background: var(--gold-bg);
+  border: 1px solid rgba(223, 169, 68, 0.34);
+}
+
+body #reader details {
+  border-radius: 5px;
+}
+
+body .toast {
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border-color: rgba(223, 169, 68, 0.42);
+  color: var(--gold-bright);
+}
+
+/* ===== Mobile Refinements ===== */
+@media (max-width: 650px) {
+  body .brandline,
+  body .topbar-inner,
+  body .main-wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  body .gem-card {
+    padding: 8px 9px;
+    gap: 7px;
+  }
+
+  body .gem-rank {
+    width: 18px;
+    font-size: 11px;
+  }
+
+  body .gem-right {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  body .price-val {
+    font-size: 14.5px;
+    min-width: 0;
+  }
+
+  body .sheet {
+    border-radius: 10px 10px 0 0;
+  }
+}
+
+body .guide-entry a{white-space:nowrap}body .guide-entry span{margin-right:auto}@media(max-width:680px){body .guide-entry span{display:none}body .guide-entry a{flex:1;text-align:center;padding:9px 6px;display:block}}
