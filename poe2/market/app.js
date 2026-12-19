@@ -436,13 +436,13 @@
     }
 
     if (state.refreshing) {
-      syncStatusEl.textContent = '同步中…';
+      syncStatusEl.textContent = '刷新页面…';
     } else if (state.error && state.board) {
       syncStatusEl.textContent = '上次刷新失败';
     } else if (state.error) {
       syncStatusEl.textContent = '连接失败';
     } else if (state.lastLoadedAt) {
-      syncStatusEl.textContent = `已同步 ${formatBeijing(state.lastLoadedAt, 'time')}`;
+      syncStatusEl.textContent = `页面刷新 ${formatBeijing(state.lastLoadedAt, 'time')}`;
     } else {
       syncStatusEl.textContent = '每 5 分钟更新';
     }
@@ -771,7 +771,7 @@
 
   function renderRateStrip(quotes) {
     clearNode(rateStripEl);
-    const rates = quotes.filter((q) => normalizeKind(q.kind) === 'rate');
+    const rates = quotes.filter(q => normalizeKind(q.kind) === 'rate' && (isFiniteNum(q.bid) || isFiniteNum(q.ask)));
     if (rates.length === 0) {
       rateStripEl.hidden = true;
       return;
@@ -867,8 +867,7 @@
       primaryCell.appendChild(el('div', `quote-primary ${unitCls} num`.trim(), fmtPriceWithUnit(rawVal, unit)));
       primaryCell.appendChild(el('span', 'quote-subval', `${rawType} · 未折 D`));
     } else {
-      primaryCell.appendChild(el('div', 'quote-primary is-missing', '未手填'));
-      primaryCell.appendChild(el('span', 'quote-subval', '未折 D'));
+      primaryCell.appendChild(el('div', 'quote-primary is-missing', '—'));
     }
     row.appendChild(primaryCell);
 
@@ -882,7 +881,6 @@
       );
     } else {
       bidCell.appendChild(el('div', 'quote-price is-muted num', '—'));
-      bidCell.appendChild(el('span', 'quote-subval', '未填卖出'));
     }
     row.appendChild(bidCell);
 
@@ -896,25 +894,23 @@
       );
     } else {
       askCell.appendChild(el('div', 'quote-price is-muted num', '—'));
-      askCell.appendChild(el('span', 'quote-subval', '未填买入'));
     }
     row.appendChild(askCell);
 
     // Col 5: State, Note, Previous historical reference
     const noteCell = el('div', 'quote-note-cell');
-    const stateLine = el('div', 'quote-state-line');
-    stateLine.appendChild(el('span', `tag ${sm.cls}`, sm.label));
-    const noteText = cleanStr(q.note);
-    if (noteText) {
-      stateLine.appendChild(el('span', 'quote-note-text', noteText));
+    const hasManual = isFiniteNum(q.ask) || isFiniteNum(q.bid);
+    if (hasManual) {
+      const stateLine = el('div', 'quote-state-line');
+      stateLine.appendChild(el('span', `tag ${sm.cls}`, sm.label));
+      noteCell.appendChild(stateLine);
     }
-    noteCell.appendChild(stateLine);
 
     const prevText = cleanStr(q.previous);
     if (prevText) {
       noteCell.appendChild(el('div', 'quote-prev', `上次历史参考：${prevText}`));
     }
-    const edit=el('button','filter-pill',isFiniteNum(q.ask)||isFiniteNum(q.bid)?'改价':'填价格');
+    const edit=el('button','filter-pill',hasManual ? '改价' : '填价格');
     edit.type='button';
     edit.dataset.priceIndex=String(q.priceIndex);
     edit.setAttribute('aria-label',edit.textContent+' '+q.name);
@@ -932,6 +928,13 @@
     } else if (aHasD !== bHasD) {
       return aHasD ? -1 : 1;
     }
+
+    if (isFiniteNum(a.bid) !== isFiniteNum(b.bid)) return isFiniteNum(a.bid) ? -1 : 1;
+    const lookup = q => window.Poe2BoardReferences.value(normalizeKind(q.kind), q.name, q.id)?.amount;
+    const aReference = lookup(a);
+    const bReference = lookup(b);
+    if (isFiniteNum(aReference) && isFiniteNum(bReference) && aReference !== bReference) return bReference - aReference;
+    if (isFiniteNum(aReference) !== isFiniteNum(bReference)) return isFiniteNum(aReference) ? -1 : 1;
 
     // Missing sellD placed after; items with any raw quote slightly ahead of completely missing
     const aRaw = isFiniteNum(a.bid) || isFiniteNum(a.ask);
