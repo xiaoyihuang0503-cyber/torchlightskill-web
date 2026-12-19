@@ -80,6 +80,19 @@
   .mosquito .suggestion-tile p { font-size: .86rem; line-height: 1.5; margin: 6px 0 4px; }
   .mosquito .skill-count > span { display: inline-block; }
   .mosquito #skills .gem-unbroken { white-space: nowrap; }
+
+  .mosquito .anoint-slots, .mosquito .anoint-craft { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 12px 0 0; }
+  .mosquito .guide .anoint-slots > li, .mosquito .guide .anoint-craft > li { min-width: 0; margin: 0; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius); }
+  .mosquito .anoint-slots > li, .mosquito .anoint-craft > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 6px; }
+  .mosquito .anoint-slot, .mosquito .anoint-craft li > p, .mosquito .anoint-slots li > [role="status"], .mosquito .anoint-craft li > [role="status"] { grid-column: 1 / -1; }
+  .mosquito .anoint-slot { display: block; color: var(--text-2); font-size: .85rem; }
+  .mosquito .anoint-material { display: flex; align-items: center; gap: 7px; }
+  .mosquito .anoint-material img { object-fit: contain; flex-shrink: 0; }
+  .mosquito .copy-material { min-height: 44px; padding: 4px 11px; border: 1px solid var(--border-strong); border-radius: var(--radius); color: var(--text); background: var(--bg-elevated); font: inherit; cursor: pointer; }
+  .mosquito .anoint-warning { border-inline-start: 3px solid var(--gold); padding-inline-start: 10px; }
+  @media (max-width: 620px) {
+    .mosquito .anoint-slots, .mosquito .anoint-craft { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
 <meta name="robots" content="noindex, follow">
 <link rel="stylesheet" href="/poe2/site-nav.css?v=417b5fd2e8">
@@ -108,7 +121,7 @@
   <p class="credit">驱炎使 · 国服 1.0 赛季 · FIDISTI 六灵体版</p>
   <p>先用马拉克斯神射手过渡。当前武器组开得出六只灾疫收割者，而且虫群和功能召唤都能一起开，再换成穿刺版。大蚊子打穿刺，饕餮虫群负责提取，打首领额外按苦痛奉献。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=191s">原片 03:11</a></p>
   <p class="credit">根据 <a href="https://www.youtube.com/watch?v=eZG2C1NV4bw">FIDISTI 原视频</a>与<a href="https://pobb.in/xFi29cR8bdMc">随片 93 级 PoB</a>整理，参照 <a href="https://kami-labs.fr/en/path-of-exile-2/builds-path-of-exile-2/build-sorciere-demon-magus-impale-infernalist-saison-1-0/">Kami Labs 12 月 18 日更新</a>。本站仅做整理分享。</p>
-  <nav class="jump" aria-label="章节"><a href="#start">抓灵体与过渡</a><a href="#capture">捕捉指南</a><a href="#keth">克斯驯兽</a><a href="#skills">完整连法</a><a href="#gear">装备</a><a href="#jewels">珠宝</a><a href="#tree">升华和天赋</a><a href="#boss">实战操作</a><a href="#spirit">精魂试算</a><a href="#sources">来源</a></nav>
+  <nav class="jump" aria-label="章节"><a href="#start">抓灵体与过渡</a><a href="#capture">捕捉指南</a><a href="#keth">克斯驯兽</a><a href="#skills">完整连法</a><a href="#gear">装备</a><a href="#anoint">项链涂油</a><a href="#jewels">珠宝</a><a href="#tree">升华和天赋</a><a href="#boss">实战操作</a><a href="#spirit">精魂试算</a><a href="#sources">来源</a></nav>
   <section id="start">
     <h2>能抓到就先存，能开六只再换</h2>
     <ol>
@@ -532,12 +545,111 @@
       <li><strong>手套</strong><p>生命、护盾、智慧、火抗或混沌抗。先用智慧补齐宝石和装备需求。</p></li>
       <li><strong><span class="item"><img src="./bones-of-ullr.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Bones_of_Ullr">灵骸之履</a></span></strong><p>作者实装的鞋使创建亡灵召唤生物的技能保留效能提高 26%。鞋孔可选<a href="https://poe2db.tw/cn/Amanamus_Gaze">埃曼纳姆的凝视</a>，移速按精魂计算，并受该雕像的移速限制。</p></li>
       <li><strong>稀有腰带</strong><p>选带生命、抗性和召唤生物词缀的腰带，作者用召唤物生命及移速。词缀带召唤标签就能参与宝钻计数。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=107s">原片 01:47</a></p></li>
-      <li><strong>太阳项链</strong><p>作者项链底子 +15 精魂，另有 +33 精魂词缀。选购时同时看 +2 所有召唤生物技能等级、护盾上限和抗性，空余可补稀有度。作者涂<a href="https://poe2db.tw/cn/Warlord_Leader">督军领袖</a>，配方为浓缩的液化恐惧 ×2、液化偏执 ×1。</p></li>
+      <li><strong>太阳项链</strong><p>作者项链底子 +15 精魂，另有 +33 精魂词缀。选购时同时看 +2 所有召唤生物技能等级、护盾上限和抗性，空余可补稀有度。作者涂<a href="https://poe2db.tw/cn/Warlord_Leader">督军领袖</a>，配方为浓缩的液化恐惧 ×2、液化偏执 ×1。<a href="#anoint">看三格顺序及解锁步骤</a>。</p></li>
       <li><strong>裂隙戒指</strong><p>作者戒指带召唤物元素抗性、攻施速，另有临时召唤生物上限 +1，配合胸甲。兼顾生命和自身缺项。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=140s">原片 02:20</a></p></li>
       <li><strong>紫晶戒指</strong><p>作者用混沌抗底，补生命、抗性、召唤物生命及伤害。两枚戒指各至少有一条召唤生物词缀。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=395s">原片 06:35</a></p></li>
       <li><strong>咒符</strong><p>PoB 列<a href="https://poe2db.tw/cn/Nascent_Hope">新生希望</a>、<a href="https://poe2db.tw/cn/Beiras_Anguish">贝拉的苦楚</a>、<a href="https://poe2db.tw/cn/Sanguis_Heroum">英雄血液</a>。作者腰带面板为两格，需要第三格时可通过第二章泰坦山谷的<a href="https://www.poe2wiki.net/wiki/Ancient_Vows">远古誓言</a>任务奖励补一格。槽位不足时先带当前缺的异常应对。</p></li>
       <li><strong>药剂与备用武器组</strong><p>作者带快速回复生命药剂，魔力药剂用<a href="https://poe2db.tw/cn/Laviangas_Spirits">拉维安加之灵</a>，备用武器组列有<a href="https://poe2db.tw/cn/Amor_Mandragora">爱神曼陀罗</a>。本页灵体保留按主权杖与盾的武器组检查。</p></li>
     </ul>
+  </section>
+
+  <section id="anoint">
+    <h2>项链涂油</h2>
+    <p>FIDISTI 的 93 级随片 PoB 实装<strong>太阳项链 + 督军领袖</strong>。照原配就买浓缩的液化恐惧两份、液化偏执一份，按下图从第 1 格放到第 3 格。<a href="https://pobb.in/xFi29cR8bdMc">作者配装</a></p>
+    <article class="card anoint-recipe" data-recipe="Warlord_Leader">
+      <h3><a href="https://poe2db.tw/cn/Warlord_Leader">督军领袖</a></h3>
+      <p>在场的友军造成的伤害提高 40%，在场范围提高 40%。</p>
+      <p class="credit">购买 浓缩的液化恐惧 ×2、液化偏执 ×1</p>
+      <ol class="anoint-slots" aria-label="督军领袖的材料顺序" role="list">
+          <li><span class="anoint-slot">第 1 格 · 1 份</span><span class="anoint-material"><img src="./anoint-concentrated-liquid-fear.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Concentrated_Liquid_Fear">浓缩的液化恐惧</a></span><button type="button" class="copy-material" hidden aria-label="复制浓缩的液化恐惧">复制</button></li>
+          <li><span class="anoint-slot">第 2 格 · 1 份</span><span class="anoint-material"><img src="./anoint-concentrated-liquid-fear.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Concentrated_Liquid_Fear">浓缩的液化恐惧</a></span><button type="button" class="copy-material" hidden aria-label="复制浓缩的液化恐惧">复制</button></li>
+          <li><span class="anoint-slot">第 3 格 · 1 份</span><span class="anoint-material"><img src="./anoint-liquid-paranoia.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Liquid_Paranoia">液化偏执</a></span><button type="button" class="copy-material" hidden aria-label="复制液化偏执">复制</button></li>
+      </ol>
+    </article>
+    <nav class="jump" aria-label="项链涂油导航"><a href="#anoint-use">已有疯魔之瓶</a><a href="#anoint-unlock">第一次解锁</a><a href="#anoint-alternatives">六套备选</a><a href="#jewel-craft">蓝玉工艺</a></nav>
+    <div class="card" id="anoint-use">
+      <h3>已有疯魔之瓶，直接涂</h3>
+      <ol>
+        <li>按 <kbd>P</kbd> 打开天赋树，搜索要涂的大点，鼠标停在大点上按 <kbd>Alt</kbd> 核对三格配方。</li>
+        <li>去游戏内通货兑换按全名买足数量。「稀释的」「浓缩的」与无前缀的材料要区分，这里的配方用普通液化情感，别买「远古」版本。</li>
+        <li>打开疯魔之瓶，放入可灌注的项链，按第 1、2、3 格放材料。预览显示「督军领袖」再确认；浓缩的液化恐惧 → 液化偏执 → 浓缩的液化恐惧会变成<a href="https://poe2db.tw/cn/Breaking_Point">断裂点</a>。</li>
+      </ol>
+      <p>普通项链一次保留一个涂油大点，重涂会覆盖旧效果。树上已分配的同一大点不会叠加。已腐化、已镜像或已奉圣的项链按不可灌注处理，买坯子前先看物品状态。</p>
+    </div>
+    <div class="card" id="anoint-unlock">
+      <h3>第一次解锁疯魔之瓶</h3>
+      <ol>
+        <li>国服 1.0 进入异界后跟踪<a href="https://poe2db.tw/cn/Strange_Reflection">「奇异的倒影」</a>，按任务提示解救长老马多克斯、激活惊悸迷雾之镜并完成这段遭遇。</li>
+        <li>往舆图起点西南找「萎败细柳」，与长老交谈领惊悸迷雾石板。</li>
+        <li>用石板开受迷雾影响的地图。进图开镜，趁首领还在雾中击败它，按任务计数累计到 5 次。逐张看计数有没有涨。</li>
+        <li>回萎败细柳找长老领取项链和液化情感。在疯魔之瓶放入任务赠品，按预览完成第一次灌注，再用自己的太阳项链做正式配方。</li>
+      </ol>
+    </div>
+    <div id="anoint-alternatives">
+      <h3>六套备选</h3>
+      <p class="credit">本站可选配方。作者实装是督军领袖，按缺的精魂、防御或覆盖取舍。</p>
+    <article class="card anoint-recipe" data-recipe="Lord_of_Horrors">
+      <h3><a href="https://poe2db.tw/cn/Lord_of_Horrors">惊怖主宰</a></h3>
+      <p>召唤生物技能的保留效能提高 12%。作者天赋树已经点了惊怖主宰，照抄时无需重复涂。</p>
+      <p class="credit">购买 浓缩的液化孤独 ×2、稀释的液化愤怒 ×1</p>
+      <ol class="anoint-slots" aria-label="惊怖主宰的材料顺序" role="list">
+          <li><span class="anoint-slot">第 1 格 · 1 份</span><span class="anoint-material"><img src="./anoint-concentrated-liquid-isolation.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Concentrated_Liquid_Isolation">浓缩的液化孤独</a></span><button type="button" class="copy-material" hidden aria-label="复制浓缩的液化孤独">复制</button></li>
+          <li><span class="anoint-slot">第 2 格 · 1 份</span><span class="anoint-material"><img src="./anoint-concentrated-liquid-isolation.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Concentrated_Liquid_Isolation">浓缩的液化孤独</a></span><button type="button" class="copy-material" hidden aria-label="复制浓缩的液化孤独">复制</button></li>
+          <li><span class="anoint-slot">第 3 格 · 1 份</span><span class="anoint-material"><img src="./anoint-diluted-liquid-ire.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Diluted_Liquid_Ire">稀释的液化愤怒</a></span><button type="button" class="copy-material" hidden aria-label="复制稀释的液化愤怒">复制</button></li>
+      </ol>
+    </article>
+    <article class="card anoint-recipe" data-recipe="The_Noble_Wolf">
+      <h3><a href="https://poe2db.tw/cn/The_Noble_Wolf">显贵头狼</a></h3>
+      <p>技能精魂保留效能提高 5%、+10 敏捷。对被标记敌人施加的异常状态强度提高 25%。</p>
+      <p class="credit">购买 浓缩的液化恐惧 ×1、稀释的液化贪婪 ×1、稀释的液化内疚 ×1</p>
+      <ol class="anoint-slots" aria-label="显贵头狼的材料顺序" role="list">
+          <li><span class="anoint-slot">第 1 格 · 1 份</span><span class="anoint-material"><img src="./anoint-concentrated-liquid-fear.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Concentrated_Liquid_Fear">浓缩的液化恐惧</a></span><button type="button" class="copy-material" hidden aria-label="复制浓缩的液化恐惧">复制</button></li>
+          <li><span class="anoint-slot">第 2 格 · 1 份</span><span class="anoint-material"><img src="./anoint-diluted-liquid-greed.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Diluted_Liquid_Greed">稀释的液化贪婪</a></span><button type="button" class="copy-material" hidden aria-label="复制稀释的液化贪婪">复制</button></li>
+          <li><span class="anoint-slot">第 3 格 · 1 份</span><span class="anoint-material"><img src="./anoint-diluted-liquid-guilt.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Diluted_Liquid_Guilt">稀释的液化内疚</a></span><button type="button" class="copy-material" hidden aria-label="复制稀释的液化内疚">复制</button></li>
+      </ol>
+    </article>
+    <article class="card anoint-recipe" data-recipe="Ancient_Aegis">
+      <h3><a href="https://poe2db.tw/cn/Ancient_Aegis">上古神盾</a></h3>
+      <p>所装备胸甲提供的护甲和能量护盾各提高 60%。</p>
+      <p class="credit">购买 液化绝望 ×1、液化偏执 ×1、液化嫉妒 ×1</p>
+      <ol class="anoint-slots" aria-label="上古神盾的材料顺序" role="list">
+          <li><span class="anoint-slot">第 1 格 · 1 份</span><span class="anoint-material"><img src="./anoint-liquid-despair.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Liquid_Despair">液化绝望</a></span><button type="button" class="copy-material" hidden aria-label="复制液化绝望">复制</button></li>
+          <li><span class="anoint-slot">第 2 格 · 1 份</span><span class="anoint-material"><img src="./anoint-liquid-paranoia.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Liquid_Paranoia">液化偏执</a></span><button type="button" class="copy-material" hidden aria-label="复制液化偏执">复制</button></li>
+          <li><span class="anoint-slot">第 3 格 · 1 份</span><span class="anoint-material"><img src="./anoint-liquid-envy.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Liquid_Envy">液化嫉妒</a></span><button type="button" class="copy-material" hidden aria-label="复制液化嫉妒">复制</button></li>
+      </ol>
+    </article>
+    <article class="card anoint-recipe" data-recipe="Long_Distance_Relationship">
+      <h3><a href="https://poe2db.tw/cn/Long_Distance_Relationship">长距离关系</a></h3>
+      <p>在场范围提高 30%，召唤生物效果区域提高 15%。</p>
+      <p class="credit">购买 稀释的液化内疚 ×1、液化嫉妒 ×1、液化偏执 ×1</p>
+      <ol class="anoint-slots" aria-label="长距离关系的材料顺序" role="list">
+          <li><span class="anoint-slot">第 1 格 · 1 份</span><span class="anoint-material"><img src="./anoint-diluted-liquid-guilt.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Diluted_Liquid_Guilt">稀释的液化内疚</a></span><button type="button" class="copy-material" hidden aria-label="复制稀释的液化内疚">复制</button></li>
+          <li><span class="anoint-slot">第 2 格 · 1 份</span><span class="anoint-material"><img src="./anoint-liquid-envy.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Liquid_Envy">液化嫉妒</a></span><button type="button" class="copy-material" hidden aria-label="复制液化嫉妒">复制</button></li>
+          <li><span class="anoint-slot">第 3 格 · 1 份</span><span class="anoint-material"><img src="./anoint-liquid-paranoia.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Liquid_Paranoia">液化偏执</a></span><button type="button" class="copy-material" hidden aria-label="复制液化偏执">复制</button></li>
+      </ol>
+    </article>
+    <article class="card anoint-recipe" data-recipe="Essence_Infusion">
+      <h3><a href="https://poe2db.tw/cn/Essence_Infusion">精华灌注</a></h3>
+      <p>能量护盾充能时间提前 12%，+12 智慧。</p>
+      <p class="credit">购买 液化嫉妒 ×2、稀释的液化贪婪 ×1</p>
+      <ol class="anoint-slots" aria-label="精华灌注的材料顺序" role="list">
+          <li><span class="anoint-slot">第 1 格 · 1 份</span><span class="anoint-material"><img src="./anoint-liquid-envy.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Liquid_Envy">液化嫉妒</a></span><button type="button" class="copy-material" hidden aria-label="复制液化嫉妒">复制</button></li>
+          <li><span class="anoint-slot">第 2 格 · 1 份</span><span class="anoint-material"><img src="./anoint-liquid-envy.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Liquid_Envy">液化嫉妒</a></span><button type="button" class="copy-material" hidden aria-label="复制液化嫉妒">复制</button></li>
+          <li><span class="anoint-slot">第 3 格 · 1 份</span><span class="anoint-material"><img src="./anoint-diluted-liquid-greed.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Diluted_Liquid_Greed">稀释的液化贪婪</a></span><button type="button" class="copy-material" hidden aria-label="复制稀释的液化贪婪">复制</button></li>
+      </ol>
+    </article>
+    <article class="card anoint-recipe" data-recipe="Regenerative_Flesh">
+      <h3><a href="https://poe2db.tw/cn/Regenerative_Flesh">再生躯体</a></h3>
+      <p>自身所受伤害的 8% 吸纳为生命，召唤生物所受伤害的 15% 吸纳为生命。</p>
+      <p class="credit">购买 稀释的液化贪婪 ×2、液化憎恶 ×1</p>
+      <ol class="anoint-slots" aria-label="再生躯体的材料顺序" role="list">
+          <li><span class="anoint-slot">第 1 格 · 1 份</span><span class="anoint-material"><img src="./anoint-diluted-liquid-greed.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Diluted_Liquid_Greed">稀释的液化贪婪</a></span><button type="button" class="copy-material" hidden aria-label="复制稀释的液化贪婪">复制</button></li>
+          <li><span class="anoint-slot">第 2 格 · 1 份</span><span class="anoint-material"><img src="./anoint-liquid-disgust.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Liquid_Disgust">液化憎恶</a></span><button type="button" class="copy-material" hidden aria-label="复制液化憎恶">复制</button></li>
+          <li><span class="anoint-slot">第 3 格 · 1 份</span><span class="anoint-material"><img src="./anoint-diluted-liquid-greed.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Diluted_Liquid_Greed">稀释的液化贪婪</a></span><button type="button" class="copy-material" hidden aria-label="复制稀释的液化贪婪">复制</button></li>
+      </ol>
+    </article>
+    </div>
+    <p class="credit">任务和材料参照<a href="https://poe2db.tw/cn/Strange_Reflection">编年史任务资料</a>、<a href="https://poe2db.tw/cn/Liquid_Emotions">液化情感图鉴</a>与<a href="https://wap.gamersky.com/gl/Content-2268886.html">国服 1.0 路线说明</a>。小图来自编年史。</p>
   </section>
   <section id="jewels">
     <h2>珠宝怎样核七件和种子</h2>
@@ -551,6 +663,18 @@
       <p>照随片 PoB 放到下方图 A 的珠宝孔。种子、世系和插孔位置都对上后，进游戏看范围内有没有两颗<a href="https://poe2db.tw/cn/Fight_as_One">合力奋战</a>。按作者示范，在相同珠宝孔插入同种子、同世系的珠宝，并点出这两颗合力奋战。每颗使召唤生物伤害提高 40%，两项相加为提高 80%。搜珠宝时别只对名字。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=417s">原片 06:57</a></p>
     </article>
     <p>图 B 还有一颗稀有蓝玉。作者选能量护盾上限、施法速度、在场范围和召唤物元素抗性，用各自缺项补齐即可。</p>
+    <div class="card" id="jewel-craft">
+      <h3>蓝玉可选工艺</h3>
+      <p>图 A 的<strong>英雄的悲歌</strong>用沃拉娜世系、种子 1626，图 C 的暗金<strong>苍白王谕</strong>也直接插珠宝孔。下列做法针对图 B 同类的可工艺稀有基础蓝玉。</p>
+      <p class="anoint-warning"><strong>会随机移除一条原词缀。成品蓝玉别拿来试。</strong></p>
+      <p>选下列任意一种，右键一份材料，再左键可工艺的稀有基础蓝玉。每项是独立工艺，每次都要承担随机移除的风险。项链的三格配方另走<a href="#anoint">疯魔之瓶</a>。</p>
+      <ul class="anoint-craft" role="list">
+        <li><span class="anoint-material"><img src="./anoint-diluted-liquid-ire.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Diluted_Liquid_Ire">稀释的液化愤怒</a></span><button type="button" class="copy-material" hidden aria-label="复制稀释的液化愤怒">复制</button><p>前缀 · 能量护盾上限提高 12–18%</p></li>
+        <li><span class="anoint-material"><img src="./anoint-liquid-paranoia.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Liquid_Paranoia">液化偏执</a></span><button type="button" class="copy-material" hidden aria-label="复制液化偏执">复制</button><p>后缀 · 施法速度提高 2–4%</p></li>
+        <li><span class="anoint-material"><img src="./anoint-liquid-despair.webp" width="32" height="32" alt=""><a class="material-name" href="https://poe2db.tw/cn/Liquid_Despair">液化绝望</a></span><button type="button" class="copy-material" hidden aria-label="复制液化绝望">复制</button><p>后缀 · 技能效果持续时间延长 6–9%</p></li>
+      </ul>
+      <p class="credit"><a href="https://poe2db.tw/cn/Liquid_Emotions">蓝玉工艺数值与材料来源</a></p>
+    </div>
   </section>
   <section id="tree">
     <h2>升华和 93 级天赋</h2>
@@ -641,5 +765,6 @@
   update();
 })();
 </script>
+<script src="./anoint-copy.js" defer></script>
 </body>
 </html>
