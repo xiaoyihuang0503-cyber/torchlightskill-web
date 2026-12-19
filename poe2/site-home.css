@@ -1,0 +1,93 @@
+.poe-home {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 42px) clamp(12px, 3vw, 30px) 55px;
+  color: var(--pn-text);
+  font: 400 16px/1.6 system-ui, "Microsoft YaHei", sans-serif;
+}
+.poe-home a { color: var(--pn-gold); text-underline-offset: 3px; }
+.poe-home [hidden] { display: none !important; }
+.poe-home h1, .poe-home h2, .poe-home h3, .poe-home p, .poe-home figure { margin: 0; }
+.poe-home h2 { font-size: clamp(20px, 2.5vw, 27px); line-height: 1.25; }
+.poe-home h3 { font-size: 17px; line-height: 1.35; }
+.poe-home p, .poe-home figcaption, .poe-home .guide-progress { color: var(--pn-muted); }
+.guide-picker, .guide-modes { display: flex; flex-wrap: wrap; gap: 7px; }
+.guide-picker { align-items: center; margin-bottom: 16px; }
+.guide-picker > span { font-size: 14px; color: var(--pn-muted); margin-inline-end: 3px; }
+.poe-home button {
+  min-height: 44px;
+  color: var(--pn-text);
+  background: var(--pn-panel);
+  border: 1px solid var(--pn-line);
+  padding: 6px 13px;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.poe-home button[aria-pressed="true"], .poe-home button:hover {
+  color: var(--pn-gold);
+  border-color: var(--pn-focus);
+  background: var(--pn-selected);
+}
+.guide-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.guide-main, .guide-side { display: grid; gap: 18px; min-width: 0; }
+.guide-intro, .guide-panel, .guide-figure { border: 1px solid var(--pn-line); background: var(--pn-panel); border-radius: 12px; }
+.guide-intro, .guide-panel { padding: clamp(14px, 2.3vw, 24px); }
+.guide-intro { border-top: 2px solid var(--pn-focus); }
+.guide-intro h1 { font-size: clamp(33px, 5vw, 61px); line-height: 1.1; letter-spacing: -.035em; margin: 3px 0 10px; }
+.guide-intro .guide-season { color: var(--pn-gold); font-weight: 650; font-size: 13px; }
+.guide-intro .guide-drop { color: var(--pn-text); margin: 0 0 6px; }
+.guide-intro .guide-modes { margin-top: 14px; }
+.guide-progress { margin-top: 6px; font-size: 13px; }
+.guide-panel > * + * { margin-top: 11px; }
+.guide-figure { padding: 9px; }
+.guide-figure a, .guide-figure img { display: block; width: 100%; border-radius: 6px; }
+.guide-figure img { height: auto; }
+.guide-figure figcaption { padding: 7px 4px 1px; font-size: 13px; }
+.guide-steps { padding: 0; list-style: none; margin-bottom: 0; }
+.guide-steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr) 42px; gap: 8px; padding: 11px 0; border-top: 1px solid var(--pn-line); }
+.guide-steps p { margin-top: 3px; }
+.guide-steps input { inline-size: 19px; block-size: 19px; margin: 4px 0 0 3px; accent-color: var(--pn-focus); cursor: pointer; }
+.guide-steps label { cursor: pointer; }
+.guide-steps img, .guide-kit img { width: 42px; height: 42px; object-fit: contain; background: #191714; border: 1px solid var(--pn-line); border-radius: 6px; }
+.guide-kit { display: grid; gap: 8px; }
+.guide-kit p { display: flex; align-items: center; gap: 8px; }
+.guide-price { padding-top: 9px; border-top: 1px solid var(--pn-line); font-size: 14px; }
+.guide-outcomes a { display: inline-block; padding-block: 6px; margin-inline-end: 9px; }
+@media (max-width: 780px) {
+  .guide-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .guide-side { gap: 16px; }
+  .guide-main { gap: 12px; }
+}
+@media (max-width: 425px) {
+  .guide-picker > span { flex-basis: 100%; }
+  .guide-picker button { flex: 1; white-space: nowrap; padding-inline: 5px; }
+  .poe-home { font-size: 15px; }
+}
+.guide-intro .guide-drop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; margin-bottom: 7px; }
+.guide-gem-link { display: flex; align-items: center; gap: 8px; min-height: 50px; text-decoration: none; }
+.guide-gem-link:hover strong { text-decoration: underline; }
+.guide-gem-art {
+  flex: 0 0 51px;
+  width: 51px;
+  height: 51px;
+  border-radius: 8px;
+  background: #191714 url("/poe2/gems.png") no-repeat;
+  background-size: 915px 1077px;
+}
+.guide-gem-label, .guide-gem-value span { display: block; font-size: 12px; color: var(--pn-muted); }
+.guide-gem-value { text-align: start; }
+.guide-gem-value strong, .guide-price strong { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--pn-gold); }
+.guide-price [data-ticket-total] { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
+.guide-price [data-ticket-price] { font-size: 19px; }
+.guide-price-stamp { margin-top: 5px; color: var(--pn-muted); font-size: 13px; }
+.guide-price-stamp time { margin-left: 6px; }
+@media (max-width: 780px) {
+  .guide-main, .guide-side { display: contents; }
+  .guide-intro .guide-drop { justify-content: space-between; gap: 6px 10px; }
+  .guide-gem-value { text-align: end; }
+  .guide-outcomes { order: 1; }
+  .guide-intro h1 { margin-bottom: 4px; }
+  .guide-intro .guide-modes { margin-top: 9px; }
+}

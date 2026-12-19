@@ -1,3 +1,4 @@
+// Shared POE2 navigation
 /* 流放之路 2 国服 · 「刷什么」快捷功能区独立脚本（shelf.js）
    暴露 window.renderShelf(container, items, onSelect)
    纯 DOM 构建、零联网、零假报价/营销标签、未匹配目标自动跳过 */
@@ -161,7 +162,6 @@
   const EXPECTED_SEASON = '瓦尔克拉斯征服者';
   const DATA_URL = './data.json?v=6ad45b424c';
   const PULSE_URL = '../market/pulse.json';
-  const THEME_KEY = 'poe.theme';
   const PIN_PREFIX = 'poe2.currency.pins.v1:';
   const LOCAL_PRICE_PREFIX = 'poe2.currency.local.v1:';
   const PRICE_TTL_MS = 4 * 60 * 60 * 1000;
@@ -179,7 +179,6 @@
     seasonTag: document.getElementById('seasonTag'),
     checkedMeta: document.getElementById('checkedMeta'),
     refreshBtn: document.getElementById('refreshBtn'),
-    themeToggle: document.getElementById('themeToggle'),
     searchInput: document.getElementById('searchInput'),
     searchClear: document.getElementById('searchClear'),
     categoryTabs: document.getElementById('categoryTabs'),
@@ -389,19 +388,6 @@
       onDone();
     } catch (_) {
       showToast('复制失败，请手动复制');
-    }
-  }
-
-  /* ===== Theme ===== */
-  function applyTheme(dark) {
-    const theme = dark ? 'dark' : 'light';
-    document.documentElement.dataset.theme = theme;
-    els.themeToggle.textContent = dark ? '☀ 浅色' : '☾ 深色';
-    els.themeToggle.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch (_) {
-      // ignore
     }
   }
 
@@ -2884,10 +2870,6 @@
   }
 
   /* ===== Events ===== */
-  els.themeToggle.addEventListener('click', function () {
-    applyTheme(document.documentElement.dataset.theme !== 'dark');
-  });
-
   els.refreshBtn.addEventListener('click', function () {
     loadData(true);
   });
@@ -3212,6 +3194,5 @@
   };
   setInterval(()=>{if(!document.hidden && !state.loading && els.drawerBackdrop.hidden && els.priceModalBackdrop.hidden && !batch.open && !runeDialog.open && !usageDialog.open)loadData(false)},300000);
   /* ===== Boot ===== */
-  applyTheme(document.documentElement.dataset.theme !== 'light');
   loadData(false);
 })();

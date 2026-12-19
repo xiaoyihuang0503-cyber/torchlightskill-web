@@ -4,35 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="流放之路 2 国服刷法攻略与收益试算看板：查看最近大家在刷什么、填写宝石与门票价格，以及路线成本收益参考。" />
-  <link rel="icon" href="/poe2/favicon.svg" type="image/svg+xml" />
-  <script>
-    try {
-      document.documentElement.dataset.theme = localStorage.getItem('poe.theme') || 'dark';
-    } catch (e) {
-      document.documentElement.dataset.theme = 'dark';
-    }
-  </script>
+  <link rel="icon" href="/poe2/favicon.svg?v=gold" type="image/svg+xml">
   <title>最近大家在刷什么 · 国服刷法攻略与收益试算</title>
   <link rel="stylesheet" href="./style.css" />
   <link rel="stylesheet" href="./guide.css" />
-<style>@media(max-width:680px){.brandline{flex-wrap:wrap!important}.brandlinks{width:100%;justify-content:space-between;gap:7px!important;flex-wrap:wrap}}</style></head>
-<body>
+<link rel="stylesheet" href="/poe2/site-nav.css?v=ff92e5b0c1">
+<script src="/poe2/site-nav.js?v=56d1f6f42c"></script>
+</head>
+<body class="poe-market">
+<!-- poe2:shared-nav -->
+<header class="poe-nav">
+  <div class="poe-nav__inner">
+    <a class="poe-nav__brand" href="/poe2/"><img src="/poe2/favicon.svg?v=gold" alt="" width="29" height="29">流放刷宝玩法攻略</a>
+    <nav class="poe-nav__links" aria-label="流放刷宝站内导航">
+      <a data-poe-tab="home" href="/poe2/">首页</a>
+      <a data-poe-tab="gems" href="/poe2/?view=gems">宝石</a>
+      <a data-poe-tab="currency" href="/poe2/currency/">通货</a>
+      <a data-poe-tab="community" href="/poe2/market/?view=community" aria-current="page">刷法</a>
+      <a data-poe-tab="market" href="/poe2/market/?view=market">行情</a>
+      <a data-poe-tab="routes" href="/poe2/market/?view=routes">收益</a>
+    </nav>
+    <button type="button" id="themeToggle" class="poe-nav__theme" hidden>☀ 浅色</button>
+  </div>
+</header>
   <header class="topbar">
-    <div class="brandline">
-      <a class="brand" href="/poe2/">
-        <span class="mark" aria-hidden="true">✦</span>
-        <span>
-          流放 2 刷图研究
-          <small>POE2 FARM GUIDE</small>
-        </span>
-      </a>
-      <div class="brandlinks">
-        <a href="/poe2/" class="back-link">← 宝石图鉴</a>
-        <a href="/poe2/currency/" class="back-link">高价值通货</a>
-        <button id="themeToggle" type="button" aria-label="切换明暗主题">☀ 浅色</button>
-      </div>
-    </div>
-
     <div class="topbar-inner">
       <div class="title-group">
         <div class="title-row">
@@ -144,7 +139,6 @@
   <footer class="footer-note">
     <div>国服刷法研究 · 时间统一为北京时间（UTC+8）· D 神圣石 / E 崇高石 · 赛季与热度每 6 小时检查一次，页面每 5 分钟刷新</div>
     <div class="footer-links">
-      <a href="/poe2/">返回血脉辅助宝石图鉴</a>
       <span id="footerSource"></span>
     </div>
   </footer>
@@ -152,6 +146,6 @@
   <script src="./edition.js" defer></script>
   <script src="./personal-prices.js" defer></script>
   <script src="./guide.js" defer></script>
-  <script src="./app.js?v=20261218-2" defer></script>
+  <script src="./app.js?v=12f6d5cdbf" defer></script>
 </body>
 </html>

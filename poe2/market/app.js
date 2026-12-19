@@ -1,3 +1,4 @@
+// Shared POE2 navigation
 (() => {
   'use strict';
 
@@ -5,7 +6,6 @@
   let verifiedBoard = null;
   const AUTO_REFRESH_MS = 5 * 60 * 1000;
   const FETCH_TIMEOUT_MS = 15000;
-  const THEME_STORAGE_KEY = 'poe.theme';
   const VALID_VIEWS = ['community', 'market', 'routes'];
 
   const STATE_META = Object.freeze({
@@ -26,7 +26,6 @@
   const SAFE_SITE_ROUTE_RE = /^\/poe2\/(?:#\/(?:gem\/[1-9]\d*|route\/[a-z0-9-]+|item\/[a-z0-9-]+))?$/;
 
   /* ===== DOM Refs ===== */
-  const themeToggleBtn = document.getElementById('themeToggle');
   const leaguePillEl = document.getElementById('leaguePill');
   const boardMetaEl = document.getElementById('boardMeta');
   const syncStatusEl = document.getElementById('syncStatus');
@@ -208,24 +207,6 @@
     return Object.prototype.hasOwnProperty.call(STATE_META, s) ? s : 'missing';
   }
 
-  /* ===== Theme Toggle ===== */
-  function applyTheme(dark) {
-    const theme = dark ? 'dark' : 'light';
-    document.documentElement.dataset.theme = theme;
-    themeToggleBtn.textContent = dark ? '☀ 浅色' : '☾ 深色';
-    themeToggleBtn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // ignore storage failure in restricted environments
-    }
-  }
-
-  applyTheme(document.documentElement.dataset.theme !== 'light');
-  themeToggleBtn.addEventListener('click', () => {
-    applyTheme(document.documentElement.dataset.theme !== 'dark');
-  });
-
   /* ===== View Routing (?view=community|market|routes) ===== */
   function readViewFromLocation() {
     try {
@@ -252,6 +233,7 @@
   function setView(view, opts = {}) {
     const next = VALID_VIEWS.includes(view) ? view : 'community';
     state.view = next;
+    window.Poe2Nav.marketView(next);
     if (document.querySelector('.gd-dialog[open]')) document.querySelector('.gd-dialog-close')?.click();
 
     for (const btn of tabButtons) {
