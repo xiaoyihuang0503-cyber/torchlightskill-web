@@ -45,7 +45,10 @@
   .build-switch a:hover { color: var(--gold); border-color: var(--gold); }
   .build-switch a[aria-current=page] { border: 2px solid var(--gold); color: var(--gold); font-weight: 750; }
   .build-switch a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  .subservant #impale { scroll-margin-top: 96px; }
+  .subservant #impale, .subservant #impale-subservant, .subservant #impale-swarm { scroll-margin-top: 112px; }
+  .subservant .primary-guide { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--gold); border: 1px solid currentColor; border-radius: var(--radius); font-weight: 700; }
+  .subservant .primary-guide:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .subservant .compact-list li { margin-block: .55em; }
   .subservant .impale-flow { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 0; list-style: none; }
   .subservant .guide .impale-flow li { margin: 0; padding: 9px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
   .subservant .impale-flow strong { display: block; color: var(--gold); }
@@ -78,32 +81,49 @@
   <p class="credit"><a href="/poe2/builds/">流派攻略目录</a></p>
   <nav class="build-switch" aria-label="召唤攻略"><a href="/poe2/builds/subservant/" aria-current="page">贱仆穿刺</a><a href="/poe2/builds/minions/">电球狂热者</a></nav>
   <h1>贱仆召唤</h1>
-  <p class="credit">驱炎使 · 国服 1.0 · 第五章可抓</p>
-  <p>从<strong>堕落庄园走岔路进极乐之巢</strong>，找长臂跳扑的贱仆，击杀后用束缚灵体。想用贱仆挂穿刺，先看<a href="#impale">贱仆穿刺连法</a>，提取交给另一个能命中的攻击。想让虫群挂穿刺，照<a href="#impale-swarm">JacobGPT 的两组技能</a>分工，贱仆靠普攻提取。</p>
-  <nav class="jump" aria-label="章节"><a href="#impale">穿刺连法与换孔</a><a href="#capture">抓贱仆</a><a href="#links">图鉴与玩家连法</a><a href="#magus">恶魔术士</a><a href="#gear">装备、天赋与升华</a><a href="#play">实战手法</a><a href="#spirit">精魂试算</a><a href="#sources">来源</a></nav>
+  <p class="credit">国服 1.0 操作指南 · 参照国际服 96 级公开实装</p>
+  <p><strong>打王先看 EliciusCoW 这套。</strong>贱仆挂穿刺，魔侍蛮兵的近战攻击可提取。实装未带饕餮虫群。需要找灵体时，从第五章堕落庄园进极乐之巢。</p>
+  <p><a class="primary-guide" href="#impale">直达 96 级打王技能与操作</a></p>
+  <nav class="jump" aria-label="章节"><a href="#impale">96 级打王连法</a><a href="#capture">抓贱仆</a><a href="#links">图鉴与玩家连法</a><a href="#magus">恶魔术士</a><a href="#gear">装备、天赋与升华</a><a href="#play">实战手法</a><a href="#spirit">精魂试算</a><a href="#sources">来源</a></nav>
   <section id="impale">
-    <h2>贱仆穿刺连法</h2>
-    <p><strong>贱仆连穿刺，虫群负责提取。</strong>挂穿刺和提取由两组攻击分工。能施加穿刺的那次击中无法提取，两边别都装穿刺。贱仆跳扑只用来贴近，靠近战普攻挂层。</p>
-    <ol class="impale-flow" aria-label="穿刺实战流程">
-      <li><strong>1 · 贱仆挂层</strong>让贱仆跳近，随后用近战普攻施加穿刺。</li>
-      <li><strong>2 · 近身养虫</strong>站到虫群能打中的距离，让它们攻击、中毒和粉碎护甲。</li>
-      <li><strong>3 · 虫群提取</strong>虫群攻击命中有穿刺的敌人就能提取。目标已中毒时还有额外爆发。</li>
-    </ol>
-    <article class="card" id="impale-subservant">
-      <h3>贱仆施加穿刺 · Kappa_Conqueror 实装</h3>
-      <p>国际服 1.0 的 91 级驱炎使公开快照。以下只引用他的贱仆五颗辅助，按实装顺序列出。<a href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/KappaJP-4287/Kappa_Conqueror">查看样本</a></p>
-      <a class="gem" href="https://poe2db.tw/cn/Bind_Spectre"><img src="./bind-spectre.webp" width="40" height="40" alt=""><span>灵体：贱仆</span></a>
-      <ol class="gems" role="list">
-        <li><a class="gem" href="https://poe2db.tw/cn/Impale"><img src="./impale.webp" width="40" height="40" alt=""><span>穿刺</span></a></li>
-        <li><a class="gem" href="https://poe2db.tw/cn/Rapid_Attacks_II"><img src="./rapid-attacks-ii.webp" width="40" height="40" alt=""><span>快速攻击 II</span></a></li>
-        <li><a class="gem" href="https://poe2db.tw/cn/Feeding_Frenzy_II"><img src="./feeding-frenzy-ii.webp" width="40" height="40" alt=""><span>狂噬 II</span></a></li>
-        <li><a class="gem" href="https://poe2db.tw/cn/Brutality_II"><img src="./brutality-ii.webp" width="40" height="40" alt=""><span>野性残暴 II</span></a></li>
+    <h2>96 级首选打王 · EliciusCoW</h2>
+    <p class="credit">国际服 1.0 · 北京时间 2026 年 12 月 19 日晚公开快照 · <a href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/Eliciius-5044/EliciusCoW">角色实装与天赋</a></p>
+    <article class="card" id="elicius-links">
+      <h3><a class="gem" href="https://poe2db.tw/cn/Bind_Spectre"><img src="./bind-spectre.webp" width="40" height="40" alt=""><span>灵体：贱仆</span></a> · 宝石 20 级／20% 品质</h3>
+      <ol class="gems" role="list" aria-label="EliciusCoW 贱仆辅助顺序">
         <li><a class="gem" href="https://poe2db.tw/cn/Rage_III"><img src="./rage-iii.webp" width="40" height="40" alt=""><span>狂怒 III</span></a></li>
-</ol>
+        <li><a class="gem" href="https://poe2db.tw/cn/Brutality_II"><img src="./brutality-ii.webp" width="40" height="40" alt=""><span>野性残暴 II</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Muster"><img src="./muster.webp" width="40" height="40" alt=""><span>海纳百川</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Feeding_Frenzy_II"><img src="./feeding-frenzy-ii.webp" width="40" height="40" alt=""><span>狂噬 II</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Impale"><img src="./impale.webp" width="40" height="40" alt=""><span>穿刺</span></a></li>
+      </ol>
+      <p>按上面的五孔配。野性残暴 II 给等同于伤害 30% 的额外物理伤害，元素伤害总降 50%。海纳百川按实际召出的每种不同可复活亡灵，让受辅助亡灵伤害总增 7%。同种只算一类，临时愤怒狂灵、开掘构造体和可选虫群不计入。合格种类少，可试用快速攻击 II 替换海纳百川。</p>
+      <p>该快照没有饕餮虫群；特克罗的复仇配在魔侍蛮兵。公开导出确认分组，实战开关和上阵数量需在游戏里确认。</p>
     </article>
+    <ol class="impale-flow" aria-label="首领开打顺序">
+      <li><strong>1 · 上脆弱</strong>首领能命中后手动上脆弱，挪出诅咒之地就补到新位置。</li>
+      <li><strong>2 · 放奉献</strong>让苦痛奉献的骨刺覆盖接敌区，贱仆贴身后靠近战普攻挂穿刺。</li>
+      <li><strong>3 · 让蛮兵提取</strong>蛮兵不用连穿刺，近战攻击命中就能取层。寒霜爆、活动炸弹和蛮兵战吼都不负责提取。</li>
+    </ol>
+    <p><strong>清图：</strong>先让蛮兵和贱仆接怪，怪群倒下后再向下一群移动。开掘可用尸体生临时构造体，构造体近战能提取，法术本体不行。愤怒狂灵由火焰法术触发，出现后其攻击也能提取；这份快照无法确认术士施法能替你触发。</p>
+    <details class="card" id="elicius-support">
+      <summary><strong>照配：其余技能逐组对照</strong></summary>
+      <p class="credit">等级／品质取公开导出的宝石本身。恶魔术士见<a href="#magus">术士分组</a>。</p>
+      <ul class="compact-list">
+        <li><strong><a href="https://poe2db.tw/cn/Skeletal_Brute">魔侍蛮兵</a> 19／20：</strong>范围扩大 II、阿曼娜姆的奉纳、特克罗的复仇、终结 II。奉纳在辅助技能终结敌人时给一个深渊怪物词缀，持续 20 秒且限一个；特克罗仍要满足濒死条件。</li>
+        <li><strong>苦痛奉献 19／20：</strong>持续时间延长 II、范围扩大 II、肉盾 II、效能 II。</li>
+        <li><strong>脆弱 19／20：</strong>诅咒之地、仪祭诅咒、强效诅咒、效能 II。</li>
+        <li><strong>魔侍风暴法师 20／20：</strong>海纳百川、过度增幅、感电、狂噬 II、闪电协调。雷电法术帮助感电，不能提取穿刺。</li>
+        <li><strong>魔侍祭司 19／20：</strong>快速施法 II、肉盾 II、亡命之息、元素大军、替罪羔羊 I。</li>
+        <li><strong>开掘 20／20：</strong>野性残暴 II、狂噬 II、狂怒 III、快速攻击 II、沉重挥舞。</li>
+        <li><strong>愤怒狂灵 20／20：</strong>火焰协调、狂噬 II、海纳百川、狂怒 III、元素军械 II。</li>
+        <li><strong>康复 18／20：</strong>助力之风 III、冷却回复 II、快速施法 II、持续时间延长 II。</li>
+        <li><strong>装备技能：</strong>握扣权杖附 18 级冰雪之心，盾附架盾。架盾用来格挡。</li>
+      </ul>
+    </details>
     <article class="card">
-      <h3>饕餮虫群提取 · 本站建议，未实测</h3>
-      <p>饕餮虫群是保留技能。宝石本体负责生成虫群，快速攻击和狂怒作用在虫群的附属攻击上。剜除作用在能击中的攻击上，提取时额外移除 1 层，有足够层数时可一次取两层。腐蚀让虫群施加的中毒同时粉碎护甲。</p>
+      <h3>可选加虫群提取 · 本站建议，未实测</h3>
+      <p>原配没有虫群。加前先在同一武器组确认还有精魂，并能安全靠近目标。基础保留 30 精魂，以实扣为准。宝石本体负责生成虫群，快速攻击和狂怒作用在虫群的附属攻击上。剜除作用在能击中的攻击上，提取时额外移除 1 层，有足够层数时可一次取两层。腐蚀让虫群施加的中毒同时粉碎护甲。</p>
       <a class="gem" href="https://poe2db.tw/cn/Ravenous_Swarm"><img src="./ravenous-swarm.webp" width="40" height="40" alt=""><span>饕餮虫群</span></a>
       <ol class="gems" role="list">
         <li><a class="gem" href="https://poe2db.tw/cn/Excision"><img src="./excision.webp" width="40" height="40" alt=""><span>剜除</span></a></li>
@@ -118,7 +138,7 @@
     <article class="card swap-list">
       <h3>贱仆换孔 · 本站建议，未实测</h3>
       <ul>
-        <li><strong>打首领：</strong>可把快速攻击 II 换成<a class="gem" href="https://poe2db.tw/cn/Heavy_Swing"><img src="./heavy-swing.webp" width="40" height="40" alt=""><span>沉重挥舞</span></a>。近战物理伤害总增 35%，攻速总降 10%。原来的快速攻击 II 也有攻速收益，不能把这两项直接折算成对原配的提伤。</li>
+        <li><strong>打首领：</strong>用了快速攻击 II 时，可再试换成<a class="gem" href="https://poe2db.tw/cn/Heavy_Swing"><img src="./heavy-swing.webp" width="40" height="40" alt=""><span>沉重挥舞</span></a>。近战物理伤害总增 35%，攻速总降 10%。原来的快速攻击 II 也有攻速收益，不能把这两项直接折算成对原配的提伤。</li>
         <li><strong>清图缺范围：</strong>可拿<a class="gem" href="https://poe2db.tw/cn/Minion_Splash_II"><img src="./minion-splash-ii.webp" width="40" height="40" alt=""><span>召唤生物溅射伤害 II</span></a>试一个非穿刺孔，作用在近战打击，不按跳扑触发。</li>
         <li><strong>换海纳百川：</strong><a class="gem" href="https://poe2db.tw/cn/Muster"><img src="./muster.webp" width="40" height="40" alt=""><span>海纳百川</span></a>按你已召唤的不同可复活亡灵种类增伤。同种开多只仍只算一类，先看实际阵容再换。</li>
       </ul>
@@ -154,10 +174,21 @@
         <li><a class="gem" href="https://poe2db.tw/cn/Impale"><img src="./impale.webp" width="40" height="40" alt=""><span>穿刺</span></a></li>
 </ol>
     </article>
-    <p><a href="#impale-subservant">回看 Kappa 的贱仆穿刺五孔</a>，虫群挂穿刺是下方 JacobGPT 的另一套。</p>
+    <article class="card" id="impale-subservant">
+      <h3>贱仆施加穿刺 · Kappa_Conqueror 的旧实装</h3>
+      <p>下方五孔来自国际服 1.0 的旧 91 级快照。当前角色为 93 级，旧连法留作历史对照。<a href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/KappaJP-4287/Kappa_Conqueror">查看样本</a></p>
+      <a class="gem" href="https://poe2db.tw/cn/Bind_Spectre"><img src="./bind-spectre.webp" width="40" height="40" alt=""><span>灵体：贱仆</span></a>
+      <ol class="gems" role="list">
+        <li><a class="gem" href="https://poe2db.tw/cn/Impale"><img src="./impale.webp" width="40" height="40" alt=""><span>穿刺</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Rapid_Attacks_II"><img src="./rapid-attacks-ii.webp" width="40" height="40" alt=""><span>快速攻击 II</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Feeding_Frenzy_II"><img src="./feeding-frenzy-ii.webp" width="40" height="40" alt=""><span>狂噬 II</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Brutality_II"><img src="./brutality-ii.webp" width="40" height="40" alt=""><span>野性残暴 II</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Rage_III"><img src="./rage-iii.webp" width="40" height="40" alt=""><span>狂怒 III</span></a></li>
+</ol>
+    </article>
     <article class="card" id="impale-swarm">
-      <h3>虫群挂穿刺 · JacobGPT</h3>
-      <p>国际服 1.0 检索快照，97 级驱炎使。饕餮虫群连穿刺，先近身让虫群挂上，贱仆未连穿刺，近战普攻可提取。<a href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/Jgiga-1805/JacobGPT">查看样本</a></p>
+      <h3>历史对照：虫群挂穿刺 · JacobGPT</h3>
+      <p>当前 97 级公开样本是贱仆穿刺、虫群剜除。下方保留旧快照的相反分工：虫群挂穿刺，贱仆靠近战普攻提取。<a href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/Jgiga-1805/JacobGPT">查看样本</a></p>
       <a class="gem" href="https://poe2db.tw/cn/Bind_Spectre"><img src="./bind-spectre.webp" width="40" height="40" alt=""><span>灵体：贱仆</span></a>
       <ol class="gems" role="list">
         <li><a class="gem" href="https://poe2db.tw/cn/Heft"><img src="./heft.webp" width="40" height="40" alt=""><span>势大力沉</span></a></li>
@@ -192,7 +223,13 @@
 
   <section id="magus">
     <h2>恶魔术士怎么配</h2>
-    <p>四份国际服 1.0 快照供对照。斜杠前是宝石等级，后是品质。术士的法术和辅助分行列出，样本等级和实战释放顺序按各自角色与场景看。</p>
+    <p>先列主方案，后面四份国际服 1.0 旧快照供对照。斜杠前是宝石等级，后是品质。术士的法术和辅助分行列出，样本等级和实战释放顺序按各自角色与场景看。</p>
+    <article class="card magus-sample" id="elicius-magus">
+      <h3><a href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/Eliciius-5044/EliciusCoW">EliciusCoW</a> · 恶魔术士</h3>
+      <p><strong>法术</strong>　寒霜爆 18／20、活动炸弹 6／0。脆弱在外面手动放。</p>
+      <p><strong>辅助</strong>　罗米拉的报复、强力曝露、范围扩大 II。原孔序：罗米拉的报复 → 寒霜爆 → 强力曝露 → 范围扩大 II → 活动炸弹。</p>
+      <p>罗米拉的报复让可受伤的伙伴分担击中伤害，会降低伙伴生命上限。这两颗法术都不负责提取穿刺。</p>
+    </article>
     <article class="card magus-sample">
       <h3><a href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/Heykan17-1754/Eleesha">Eleesha</a> · 术士 30 级</h3>
       <p><strong>法术</strong>　<a href="https://poe2db.tw/cn/Vulnerability">脆弱</a> <span class="magus-level">19</span>、<a href="https://poe2db.tw/cn/Lightning_Warp">闪电传送</a> <span class="magus-level">19</span>、<a href="https://poe2db.tw/cn/Thunderstorm">雷霆风暴</a> <span class="magus-level">19</span></p>
@@ -216,6 +253,17 @@
   </section>
   <section id="gear">
     <h2>装备、天赋与升华</h2>
+    <article class="card">
+      <h3>EliciusCoW · 96 级实装重点</h3>
+      <ul class="compact-list">
+        <li><strong>主副手：</strong>握扣权杖实装 100 精魂、召唤技能 +4、友军在场伤害与攻击速度。元素的庇护给 50 精魂和元素抗性，可主动架盾。</li>
+        <li><strong>头胸鞋：</strong>卡马萨冠冕召唤技能 +2、召唤保留效能 8%；灵鸦斗篷 +43 精魂、+165 生命和临时召唤上限 +2。临时上限不增加贱仆。灵骸之履为 28% 亡灵保留效能。</li>
+        <li><strong>手腰首饰：</strong>手套补生命、电抗和混抗；腰带 5% 击中伤害先由灵体生命承担；翠玉项链召唤技能 +2、+72 能盾，涂戒备反射。双戒补召唤伤害，其中一枚另有召唤攻施速。</li>
+        <li><strong>珠宝：</strong>苍白王谕带高阶召唤亲和，按匹配装备数判定档位；两颗稀有蓝玉都有召唤伤害、召唤攻施速与能盾上限。样本公开面板 391 精魂，仅供对照，不倒算灵体数量。</li>
+        <li><strong>升华：</strong>科塔席家臣、重塑身躯、贝达特之手、贝达特的意志。两项贝达特各保留 33% 生命，分别按生命上限提供能盾、精魂。</li>
+        <li><strong>树上已点：</strong>惊怖主宰（保留）、渎神指挥官（精魂与在场范围）、武装力量（召唤物理）、无宁之众（复活）、上古神盾和宽广屏障（防御）。<a href="#spirit">换装后重算保留</a>。</li>
+      </ul>
+    </article>
     <div class="pair">
       <article class="card">
         <h3>站内配装建议</h3>
@@ -226,7 +274,7 @@
         </ul>
       </article>
       <article class="card">
-        <h3>JacobGPT 样本升华</h3>
+        <h3>JacobGPT 旧样本升华</h3>
         <ul>
           <li><a href="https://poe2db.tw/cn/Vassal_of_KTash">科塔席家臣</a>：解锁恶魔术士。</li>
           <li><a href="https://poe2db.tw/cn/Loyal_Hellhound">忠诚的炽焰猎犬</a>：解锁炽焰猎犬。</li>
@@ -241,8 +289,8 @@
     <h2>刷图与首领怎么操作</h2>
     <ol>
       <li><strong>清图。</strong> 保持召唤队伍能跟上，看到贱仆跳入第一群后再往下一群走。用了召唤生物溅射伤害 II 时，看近战打击是否扫到旁边的敌人。</li>
-      <li><strong>打首领。</strong> 先摆<a class="gem" href="https://poe2db.tw/cn/Pain_Offering"><img src="./pain-offering.webp" width="40" height="40" alt=""><span>苦痛奉献</span></a>的骨刺覆盖接敌区，再按选的连法让挂穿刺与提取攻击都打到目标。使用虫群时，站到虫群能接敌的位置，危险机制优先躲。</li>
-      <li><strong>伤害突然掉下来。</strong> 看贱仆有没有倒下、复活等待有没有变长、奉献骨刺是否还在，以及虫群进战后是否实际出现。先确认这几项，再比较换宝石或堆数量。</li>
+      <li><strong>打首领。</strong> 主配按<a href="#impale">96 级开打顺序</a>操作。先摆<a class="gem" href="https://poe2db.tw/cn/Pain_Offering"><img src="./pain-offering.webp" width="40" height="40" alt=""><span>苦痛奉献</span></a>的骨刺覆盖接敌区，再按选的连法让挂穿刺与提取攻击都打到目标。使用虫群时，站到虫群能接敌的位置，危险机制优先躲。</li>
+      <li><strong>伤害突然掉下来。</strong> 看贱仆有没有倒下、复活等待有没有变长、奉献骨刺是否还在；如果额外开了虫群，再看进战后是否实际出现。先确认这几项，再比较换宝石或堆数量。</li>
     </ol>
     <p>中毒目标上的穿刺提取才会触发 1.0 的相关爆炸。测试时固定装备、武器组和场景，再比较两套分工。<a href="https://poe2db.tw/cn/Hit_Damage">击中与穿刺</a></p>
   </section>
@@ -262,7 +310,7 @@
   <footer id="sources">
     <h2>作者与资料</h2>
     <p>Truditoru 的<a href="https://www.youtube.com/watch?v=av1mAp_6jmw">原视频</a>与<a href="https://poe2spectrewiki.com/subservant-details/">贱仆灵体图鉴</a>提供召唤资料。Recoil Mojo 的<a href="https://www.youtube.com/watch?v=BUGXzipkNO4">捕捉原视频</a>提供岔路、辨认和绑定步骤。国服名词与技能图标据<a href="https://poe2db.tw/cn/Subservant">流放 2 编年史</a>，路线图与流程图为本站重绘。</p>
-    <p>玩家角色链接用于查看当次国际服 1.0 配置，后续可能变化。本站仅做整理分享。</p>
+    <p>打王主配来自<a href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/Eliciius-5044/EliciusCoW">EliciusCoW 的 poe.ninja 公开实装</a>（北京时间 12 月 19 日晚核对），角色链接后续可能变化。本站仅做整理分享。</p>
   </footer>
 </main>
 <script>
