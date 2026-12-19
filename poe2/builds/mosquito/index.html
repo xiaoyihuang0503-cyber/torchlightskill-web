@@ -42,6 +42,13 @@
     .mosquito .node-list { columns: 1; }
     .mosquito .slots .item img { width: 30px; height: 30px; }
   }
+
+  .mosquito .capture-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .mosquito .capture-figure { margin-block: 10px; }
+  .mosquito .capture-figure img { width: 100%; max-width: 400px; }
+  @media (max-width: 690px) {
+    .mosquito .capture-maps { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
 <meta name="robots" content="noindex, follow">
 <link rel="stylesheet" href="/poe2/site-nav.css?v=417b5fd2e8">
@@ -70,7 +77,7 @@
   <p class="credit">驱炎使 · 国服 1.0 赛季 · FIDISTI 六灵体版</p>
   <p>先用马拉克斯神射手过渡。当前武器组开得出六只灾疫收割者，而且虫群和功能召唤都能一起开，再换成穿刺版。大蚊子打穿刺，饕餮虫群负责提取，打首领额外按苦痛奉献。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=191s">原片 03:11</a></p>
   <p class="credit">根据 <a href="https://www.youtube.com/watch?v=eZG2C1NV4bw">FIDISTI 原视频</a>与<a href="https://pobb.in/xFi29cR8bdMc">随片 93 级 PoB</a>整理，参照 <a href="https://kami-labs.fr/en/path-of-exile-2/builds-path-of-exile-2/build-sorciere-demon-magus-impale-infernalist-saison-1-0/">Kami Labs 12 月 18 日更新</a>。本站仅做整理分享。</p>
-  <nav class="jump" aria-label="章节"><a href="#start">抓灵体与过渡</a><a href="#skills">完整连法</a><a href="#gear">装备</a><a href="#jewels">珠宝</a><a href="#tree">升华和天赋</a><a href="#boss">实战操作</a><a href="#spirit">精魂试算</a><a href="#sources">来源</a></nav>
+  <nav class="jump" aria-label="章节"><a href="#start">抓灵体与过渡</a><a href="#capture">捕捉指南</a><a href="#keth">克斯驯兽</a><a href="#skills">完整连法</a><a href="#gear">装备</a><a href="#jewels">珠宝</a><a href="#tree">升华和天赋</a><a href="#boss">实战操作</a><a href="#spirit">精魂试算</a><a href="#sources">来源</a></nav>
   <section id="start">
     <h2>能抓到就先存，能开六只再换</h2>
     <ol>
@@ -82,6 +89,45 @@
       <p>用<a href="https://poe2db.tw/cn/Contagion">瘟疫</a>清群、<a href="https://poe2db.tw/cn/Unearth">开掘</a>召小怪，转<a href="https://poe2db.tw/cn/Skeletal_Sniper">魔侍神射手</a>配<a href="https://poe2db.tw/cn/Multishot_I">多重射击 I</a>和<a href="https://poe2db.tw/cn/Fire_Attunement">火焰协调</a>。<a href="https://poe2db.tw/cn/Flame_Wall">烈焰之墙</a>先留在 1 级省蓝。能用<a href="https://poe2db.tw/cn/Skeletal_Arsonist">魔侍焚焰使</a>后换上，配<a href="https://poe2db.tw/cn/Frost_Bomb">寒霜爆</a>。打完弗雷索恩的首领，把精魂宝石给<a href="https://poe2db.tw/cn/Raging_Spirits">愤怒狂灵</a>，开荒配火焰协调和<a href="https://poe2db.tw/cn/Last_Gasp">亡命之息</a>，用焚焰使的命令引爆。</p>
       <p>升级时常看商店，优先找 +2 召唤生物技能等级的权杖和移速鞋。第二章可加<a href="https://poe2db.tw/cn/Elemental_Weakness">元素要害</a>支援开荒元素伤，第三章到乌特扎找会扔榴弹的<a href="https://poe2db.tw/cn/Vaal_Guard">瓦尔军卫</a>，留等级 10 技能宝石绑定。作者的<a href="https://pobb.in/-Jy_kyumiJt-">分章开荒 PoB</a>制作于 1.0 上线前，后两章请按当前任务走。</p>
     </details>
+  </section>
+
+  <section id="capture">
+    <h2>蚊子捕捉指南</h2>
+    <p>跟 FIDISTI 配六只灾疫收割者，走莫丹采石场的<strong>尸体绑定</strong>。想另外养一只带词缀的伙伴，才走<a href="#keth">克斯的活体驯服</a>。</p>
+    <div class="capture-maps">
+      <article class="card">
+        <h3>六灵体 · 莫丹采石场</h3>
+        <figure class="capture-figure"><a href="./capture-quarry-map.svg" aria-label="放大莫丹采石场寻怪地图"><img src="./capture-quarry-map.svg" alt="莫丹采石场寻怪地图" width="400" height="373"></a><figcaption>从第二章阿杜拉的商队进入莫丹采石场。沿弯路、开阔地或桥找虫群，留在采石场即可。地形随实例变化。点图可放大。</figcaption></figure>
+        <ol>
+          <li>用等级 7 或以上的未切割技能宝石刻<a href="https://poe2db.tw/cn/Bind_Spectre">束缚灵体</a>。起步需求是角色 22 级、41 智慧，刚进采石场时可能还差等级。</li>
+          <li>找普通<a href="https://poe2db.tw/cn/Plague_Harvester">灾疫收割者</a>。大蚊子和小只「灾疫虫群」可以混在同一群，选尸体时看名字。</li>
+          <li>打死大蚊子，对它的尸体施放束缚灵体。黄名怪的随机词缀不会带进灵体，普通怪就够。按<a href="#spirit">精魂试算</a>核对能否同时开足六只和其余技能。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=200s">FIDISTI 03:20</a></li>
+        </ol>
+      </article>
+      <article id="keth" class="card">
+        <h3>补充玩法 · 克斯驯兽伙伴</h3>
+        <figure class="capture-figure"><a href="./capture-keth-map.svg" aria-label="放大克斯传送点至遇险商人的地标地图"><img src="./capture-keth-map.svg" alt="克斯传送点至遇险商人的地标地图" width="400" height="373"></a><figcaption>1.0 第二章克斯。按存档点和商车认位置，每次地图的朝向和走法可能不同。点图可放大。</figcaption></figure>
+        <ol>
+          <li>从阿杜拉的商队进<a href="https://poe2db.tw/cn/Keth">克斯</a>。从传送点沿没堵住的一侧往前，找存档点旁的商车和它边上的两只黄名大蚊子。跟着 1.0 的「遇险商人」地标，旧版间歇的卡莉渡口不适用于这条路线。<a class="timecode" href="https://www.youtube.com/watch?v=K4jnuFVdtFs&amp;t=9s">原片 00:09</a></li>
+          <li>用等级 7 或以上的未切割技能宝石刻<a href="https://poe2db.tw/cn/Tame_Beast">驯服野兽</a>，起步要求角色 22 级、41 敏捷。先停掉会抢杀的召唤或自动伤害，确认目标还活着、黄名、类别为野兽。</li>
+          <li>先读词缀，再对选中的活怪施放驯服野兽。在鬼灵环绕的窗口内击杀，回技能面板确认伙伴宝石和实际保留下来的词缀。这只伙伴独立于 FIDISTI 的六灵体，不能计入那六只。</li>
+        </ol>
+      </article>
+    </div>
+    <div class="capture-maps capture-choices">
+      <figure class="capture-figure"><a href="./capture-flow.svg" aria-label="放大两种抓法与克斯选词重刷流程图"><img src="./capture-flow.svg" alt="两种抓法与克斯选词重刷流程图" width="400" height="697"></a><figcaption>先看目标是灵体还是伙伴，再按目标活着、已击杀或已捕获来选择下一步。点图可放大。</figcaption></figure>
+      <article class="card">
+        <h3>克斯怎么选词、怎么重刷</h3>
+        <ul>
+          <li><strong>先看有用词，再数条数。</strong> 视频这轮两只各有 3 条。驯兽最多保留 4 条普通怪物词缀，超过 4 条时随机留下 4 条，不能点名保留，也不保证热门光环留下。精华或阿兹莫里鬼灵附加的机制词缀不计作可保留的普通词缀。<a class="timecode" href="https://www.youtube.com/watch?v=K4jnuFVdtFs&amp;t=45s">原片 00:45–01:10</a> · <a href="https://www.poe2wiki.net/wiki/Tame_Beast">Wiki 保留规则</a></li>
+          <li><strong>迅捷光环给附近友军提速。</strong> 核对完整名称「<a href="https://poe2db.tw/cn/Haste_Aura">迅捷光环</a>」，在伙伴附近才吃到移速、攻速和施法速度。只写「迅捷」的自身加速词缀作用在野兽自己。片中 01:17 捕到「迅捷光环＋闪电之路＋周期性闪电爆炸」，要必感电则看独立词缀「所有伤害造成感电」。<a class="timecode" href="https://www.youtube.com/watch?v=K4jnuFVdtFs&amp;t=77s">原片 01:17</a></li>
+          <li><strong>额外物理伤害光环给物理输出用。</strong> 这是范围内<a href="https://poe2db.tw/cn/Allies">友军</a>的物理伤害提高，近距离带物理召唤物时可选。这条<a href="https://poe2db.tw/cn/Extra_Physical_Damage_Aura">光环</a>的名称虽然带「额外」，词条效果写的是物理伤害提高。两类光环都以捕获后的词缀和实战覆盖为准。</li>
+          <li><strong>两只都活着，词缀不满意。</strong> 可试从存档点重新开始，再看词缀是否变化。这是<a href="https://www.reddit.com/r/PathOfExile2/comments/1yj4ius/quick_psa_you_can_get_a_garanteed_haste_aura_in/">玩家实测</a>，重开未必重掷，也不保证出指定光环组合。</li>
+          <li><strong>没变化、误杀或已经抓走。</strong> 回城，在传送界面按住 Ctrl 并左键点克斯传送点，选择「新建」整个区域实例，再找商车。<a class="timecode" href="https://www.youtube.com/watch?v=K4jnuFVdtFs&amp;t=122s">原片 02:02</a></li>
+        </ul>
+      </article>
+    </div>
+    <p class="credit">克斯补充路线依据 <a href="https://www.youtube.com/watch?v=K4jnuFVdtFs&amp;t=9s">토리센세的示范视频</a>整理。两张地图按<a href="https://poe2db.tw/cn/Mawdun_Quarry">莫丹采石场</a>、<a href="https://poe2db.tw/cn/Keth">克斯</a>的区域资料和视频地标绘制，区域与事件标记参考编年史，采石场地貌参考 <a href="https://mobalytics.gg/poe-2/guides/campaign-layout-act-2">Mobalytics 第二章示例</a>。本站仅做整理分享。</p>
   </section>
   <section id="skills">
     <h2>终局技能栏</h2>

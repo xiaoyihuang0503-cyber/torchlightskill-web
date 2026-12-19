@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 373" role="img" aria-labelledby="title desc">
+<title id="title">capture-quarry-map</title><desc id="desc">莫丹采石场传送点、示意岔路、大只灾疫收割者与小只灾疫虫群；地图随机。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="#eac587"/></marker>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#d7c4a2" stroke-opacity=".08"/></pattern></defs>
+<style>
+text{font-family:"PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif;fill:#f5e7cc;font-size:18px}
+.head{font-size:24px;font-weight:700}.dim{fill:#cfbea0;font-size:15px}.green{fill:#a8e0cc}.red{fill:#f0aa9a}
+.road{stroke:#eac587;stroke-width:3;fill:none;stroke-linecap:round;marker-end:url(#arrow)}
+.stone{fill:#2d2922;stroke:#695b48;stroke-width:1.6}.node{fill:#222720;stroke:#92ad99;stroke-width:1.3}.warn{fill:#322520;stroke:#a77b67;stroke-width:1.3}
+</style>
+<rect x="0" y="0" width="400" height="373" rx="12" fill="#181611"/><rect x="12" y="93" width="376" height="268" rx="10" fill="url(#grid)"/>
+<text x="20" y="39" text-anchor="start" class="head">莫丹采石场</text><text x="20" y="69" text-anchor="start" class="dim">第二章 · 阿杜拉的商队 → 莫丹采石场 · 17 级区域</text><path d="M20 84H380" stroke="#736047"/>
+<path class="stone" d="M22 203L52 175 129 161 151 180 225 138 295 147 357 104 377 131 374 201 338 232 342 276 288 315 181 304 149 336 49 326 25 285Z"/>
+<path fill="none" stroke="#76634e" d="M31 215L78 186 127 179 154 198 225 157 285 170 352 129M38 309L104 315 149 307 175 285 272 297 319 266M232 187L262 189 286 214 320 215"/>
+<path d="M181 159Q162 195 172 215L180 231Q187 250 174 284L191 298 215 286Q223 254 211 229L202 209Q192 194 213 151Z" fill="#192824" stroke="#496257"/>
+<path d="M150 225L204 204 223 215 166 241Z" fill="#6c5338" stroke="#d4b478"/>
+<path d="M161 220l14 16m-2-21l14 16m-3-21l13 16m0-21l13 16" stroke="#b79461"/>
+<path class="road" d="M68 255Q99 231 137 239T208 211L243 188"/>
+<text x="179" y="191" text-anchor="middle" class="dim">桥</text>
+<image href="data:image/webp;base64,UklGRp4DAABXRUJQVlA4WAoAAAAQAAAAHgAAIwAAQUxQSE4BAAABkGvbtmlL87msyGb0WoUO7TplhbYRV2bzD24rWx9gm9ENy8a87Y1g73OeXxwRE6Amd5JLMjWrVmJ7RZaeU3tWw7Y5kGGh3TUT8RMpIx0buuPhw4cnppM+PfbM9kLpPNWPjPxju6uoyRVSaekpgMFfMlXZC4I/AcDNNcDPNLygXV+gkKh0ZrAT+OkMnG6nA0BOpaeA/E74b/P67PbrjwO3kwBLH4AbNwhXKDz/B1gqnQD6RTZE5iv+DDgrTQcmRAYFZ1qljASextZmaVVDeaBVNU4At6V9xlsjlUeBMynTib2KHAOOVhJ2DE4Q7pHsKk/VOIBW7wPe3b1LfI762AUPlILjPSPptjQWQNJ1gOPZCp4qHQauSBoRVNNbFRsjSdert1Wxt4rahUj+js3bA30VJvaSWGI76KAO/fsqPckpNYlMV80nhhOq1W1b1QgDVlA4ICoCAAAwDACdASofACQAPm0skkYokVCVVgBABsSxAFxtmX4I4DbX3Zf6AHSmVwF9N8AfAv5nPtvu1cCgBDJ/Gh9DewB+qnpAeuD9gPYa/VU9VhRl9XiXsVfMBCL4nyCoEphlNz8noJNh0uQtpFgAAP7/Kuk2JLKQ5uMtzNIvYzql0P3/ff/tH+yMLqb/mWO17MrWF/HoYVUpnej7vAJ5DH8O3MVfpKr1hqtU4VzrJUl7+r8bbxw/hrTTNRRh+TW2jYDYB8oufPG4kI5EbMTdVRCL9YEa+bqf3IYb3+0P8atBNdfZ5J3XtQz3gC17CJ3AF3YznLv3oeRGGJNNi3OsACWzGE2d+HNy+v4UOrxBvL8tUCLif9aRrvL3yU2iUCTXFPMoAeQ7YZE8e21OBEH/LEkXwJG2IeMCJYam3yzfWJVj2f99ER5d5kJ66tFerORad66tULJ4fMW1dHPBS9g2iDpUcnb3H33RLqst/iMMV0EbRUz+ykSwJSpd20vwkd2yFOj1OQ22Wy20+wBA+lUNYF3RYnMLsIIWD1j6qGt1rR5wzzxzzhA4YAycgem4QWPq1T9btycUesBfhv7+Qx/kdyUsFHU0K1xHfzdPH209xYX2V+EgDzHfqpRBX6MX0f7Gm1SMK3bHb3/s9NlZfSNZ7Sfa7t3GWDX/asPVMhIE5P/9ZK4/0ZHNcM85k1R+BauoUD6GUSsnJXT8gnpoPF8fd6bI+Whjr8njIkQIGqkAAA==" x="40" y="247" width="32" height="32"/><text x="45" y="299" text-anchor="start" class="">传送点</text>
+<g transform="translate(282 180) scale(1.45)" fill="none" stroke="#efce91" stroke-width="2.2"><path d="M0 10V-8M0 -3Q-23 -25 -17 -6Q-12 5 0 1Q12 5 17 -6Q23 -25 0 -3M0 4L-10 12M0 4L10 12M0 -7L8 -17"/><circle cy="-8" r="3" fill="#efce91"/></g><g transform="translate(327 221) scale(0.65)" fill="none" stroke="#c6b398" stroke-width="2.2"><path d="M0 10V-8M0 -3Q-23 -25 -17 -6Q-12 5 0 1Q12 5 17 -6Q23 -25 0 -3M0 4L-10 12M0 4L10 12M0 -7L8 -17"/><circle cy="-8" r="3" fill="#c6b398"/></g><g transform="translate(314 239) scale(0.54)" fill="none" stroke="#c6b398" stroke-width="2.2"><path d="M0 10V-8M0 -3Q-23 -25 -17 -6Q-12 5 0 1Q12 5 17 -6Q23 -25 0 -3M0 4L-10 12M0 4L10 12M0 -7L8 -17"/><circle cy="-8" r="3" fill="#c6b398"/></g>
+<text x="284" y="141" text-anchor="middle" class="green">灾疫收割者</text><text x="302" y="266" text-anchor="middle" class="dim">小虫：灾疫虫群</text>
+<text x="20" y="353" text-anchor="start" class="dim">路线示意 · 地形与怪群位置随实例变化</text>
+</svg>
