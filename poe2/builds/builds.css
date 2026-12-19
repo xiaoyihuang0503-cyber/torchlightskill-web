@@ -1,0 +1,49 @@
+.builds { margin:0; font-size:16px; line-height:1.7; overflow-wrap:break-word; }
+.builds *, .builds *::before, .builds *::after { box-sizing:border-box; }
+.builds a { color:var(--gold); text-underline-offset:.2em; }
+.builds a:focus-visible, .builds button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.builds .buildbar, .builds .guide { width:min(100% - 32px, 1040px); margin-inline:auto; }
+.builds .buildbar { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:8px 24px; padding-block:12px; }
+.builds .buildbrand { font-weight:700; text-decoration:none; }
+.builds .buildnav, .builds .jump { position:static; display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-start; gap:8px 18px; border:0; background:none; white-space:normal; }
+.builds .buildnav a, .builds .jump a { min-width:0; color:var(--gold); font-size:inherit; padding:5px 0; text-align:start; }
+.builds #themeToggle { display:inline-block; border:1px solid var(--border-strong); background:var(--bg-card); color:var(--text); padding:5px 10px; font:inherit; cursor:pointer; }
+.builds .guide { padding-block:24px 42px; }
+.builds .guide h1 { font-size:clamp(1.8rem,5vw,3rem); line-height:1.25; margin:0 0 14px; }
+.builds .guide h2 { font-size:clamp(1.25rem,3vw,1.7rem); line-height:1.4; }
+.builds .guide h3 { font-size:1.1rem; }
+.builds .guide p { margin:.55em 0 .9em; }
+.builds .guide li + li { margin-top:.5em; }
+.builds .guide .credit { color:var(--text-2); }
+.builds .guide .jump { border-block:1px solid var(--border); padding-block:10px; margin-block:20px; }
+.builds .guide footer { margin-top:28px; }
+.build-list { display:grid; gap:12px; }
+.build-list article { padding:16px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-card); display:flex; align-items:center; gap:18px; }
+.build-list article img { width:78px; height:78px; object-fit:contain; }
+.build-list article h2, .build-list article p { margin:0; }
+.builds.minions .guide section, .builds.monk .guide article { padding-block:20px; border-bottom:1px solid var(--border); }
+.builds.minions h2 img { width:40px; height:40px; object-fit:contain; vertical-align:middle; margin-inline-end:8px; }
+.builds .guide-icons { display:flex; gap:10px; }
+.builds .guide-icons img { width:52px; height:52px; object-fit:contain; }
+.builds.monk .hero, .builds.monk .equip, .builds.monk .item { display:flex; align-items:flex-start; gap:12px; }
+.builds.monk .hero .art img { width:70px; height:70px; }
+.builds.monk .art img, .builds.monk .jewel img { width:44px; height:44px; object-fit:contain; }
+.builds.monk .slot .art img { width:30px; height:30px; }
+.builds.monk .slots { display:flex; flex-wrap:wrap; gap:8px; }
+.builds.monk .slot { display:flex; gap:6px; align-items:center; flex-wrap:wrap; padding:4px 8px; border:1px solid var(--border); border-radius:var(--radius); }
+.builds.monk .slot.blank { display:none; }
+.builds.monk .deck, .builds.monk .box, .builds.monk .call { padding:12px 16px; margin-block:12px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-card); }
+.builds.monk .pair, .builds.monk .duo, .builds.monk .set { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.builds.monk .links { display:flex; flex-wrap:wrap; gap:8px 18px; }
+.builds.monk .diagram, .builds.monk .table-scroll { overflow-x:auto; }
+.builds.monk .diagram svg { display:block; width:100%; min-width:660px; height:auto; }
+.builds.monk table { width:100%; min-width:450px; border-collapse:collapse; margin-block:10px 18px; }
+.builds.monk th, .builds.monk td { text-align:start; vertical-align:top; border-bottom:1px solid var(--border); padding:7px 9px; }
+.builds.monk .lead { color:var(--text-2); }
+.builds.ice .hero h1 { font-size:clamp(2.4rem,6.6vw,5rem); }
+@media (max-width:600px) {
+  .builds .buildbar, .builds .guide { width:calc(100% - 24px); }
+  .builds .buildnav { gap:3px 12px; font-size:.86rem; }
+  .builds.monk .pair, .builds.monk .duo, .builds.monk .set { grid-template-columns:1fr; }
+  .build-list article img { width:58px; height:58px; }
+}
