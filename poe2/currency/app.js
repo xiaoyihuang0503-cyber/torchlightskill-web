@@ -159,7 +159,7 @@
   'use strict';
 
   const EXPECTED_SEASON = '瓦尔克拉斯征服者';
-  const DATA_URL = './data.json?v=e66b1924bc';
+  const DATA_URL = './data.json?v=6ad45b424c';
   const PULSE_URL = '../market/pulse.json';
   const THEME_KEY = 'poe.theme';
   const PIN_PREFIX = 'poe2.currency.pins.v1:';
