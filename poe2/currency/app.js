@@ -154,7 +154,7 @@
 
 ;
 /* 流放之路 2 国服 · 高价值通货图鉴页运行时
-   静态无依赖、零内嵌模拟数据、DOM API 防 XSS、公开价 2 小时与赛季失效防护 */
+   静态无依赖、零内嵌模拟数据、DOM API 防 XSS、报价时效与赛季失效防护 */
 (function () {
   'use strict';
 
@@ -164,7 +164,7 @@
   const THEME_KEY = 'poe.theme';
   const PIN_PREFIX = 'poe2.currency.pins.v1:';
   const LOCAL_PRICE_PREFIX = 'poe2.currency.local.v1:';
-  const PRICE_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
+  const PRICE_TTL_MS = 4 * 60 * 60 * 1000;
   const FUTURE_SKEW_MS = 10 * 60 * 1000; // 10 minutes tolerance
   const PULSE_TTL_MS = 48 * 60 * 60 * 1000;
   const FRESHNESS_TICK_MS = 60 * 1000;
@@ -1290,6 +1290,15 @@
       state.nowMs = Date.now();
       state.checkedAt = cleanStr(data.checkedAt);
       state.cacheStatus = cleanStr(data.privateState);
+      if (!state.cacheStatus && window.Poe2ReferencePrices) {
+        const prices = await window.Poe2ReferencePrices.load(data.season);
+        if (seq !== loadSeq) return;
+        if (prices) for (const item of data.items) {
+          item.sellD = window.Poe2ReferencePrices.value(prices, 'currency', item.id);
+          item.costD = null;
+          item.asOf = item.sellD === null ? null : prices.asOf;
+        }
+      }
       state.conversion = state.cacheStatus==='ready' && data.conversion ? {
         value:data.conversion.exaltedPerDivine, at:parseAsOfMs(data.conversion.asOf)
       } : null;
@@ -1447,7 +1456,7 @@
         const bar = el('div', 'alert-bar is-warn');
         const text = el('div');
         const parts = [];
-        if (staleCount > 0) parts.push(staleCount + ' 件公开价已超过 2 小时');
+        if (staleCount > 0) parts.push(staleCount + ' 件估价已超过 4 小时');
         if (missingTsCount > 0) parts.push(missingTsCount + ' 件公开价缺少时间戳');
         text.append(
           el('strong', '', '公开价过期提示：'),
@@ -1584,8 +1593,8 @@
         meta.textContent = parts.join(' · ');
         meta.classList.add('is-local');
       } else {
-        const parts = ['现价'];
-        const ageText = formatAgeShort(pricing.ageMs);
+        const parts = ['参考估价'];
+        const ageText = window.Poe2ReferencePrices?.time(pricing.asOfMs) || formatAgeShort(pricing.ageMs);
         if (ageText) parts.push(ageText);
         if (pricing.effectiveCostD !== null) {
           parts.push((pricing.costSource === 'materials' ? '备料 ' : '成本 ') + fmtD(pricing.effectiveCostD));
@@ -1603,7 +1612,7 @@
     } else if (pricing.publicState === 'stale') {
       fig.textContent = '公开价过期';
       fig.classList.add('is-stale');
-      meta.textContent = '超 2 小时 · 不排行';
+      meta.textContent = '超 4 小时 · 不排行';
       meta.classList.add('is-warn');
     } else if (pricing.publicState === 'missing-time') {
       fig.textContent = '时效未明';
@@ -2412,7 +2421,7 @@
     const s1 = el('span', 'metric-sub');
     if (pricing.effectiveSellD !== null) {
       v1.textContent = fmtD(pricing.effectiveSellD);
-      s1.textContent = pricing.sellSource === 'local' ? '本机自填' : '公开现价 · ' + formatAgeShort(pricing.ageMs);
+      s1.textContent = pricing.sellSource === 'local' ? '本机自填' : '参考估价 · ' + (window.Poe2ReferencePrices?.time(pricing.asOfMs) || formatAgeShort(pricing.ageMs));
     } else if (pricing.publicState === 'unconfirmed') {
       v1.textContent = '赛季待核';
       s1.textContent = '暂停比价';
@@ -2423,7 +2432,7 @@
     } else if (pricing.publicState === 'stale') {
       v1.textContent = '已过期';
       v1.classList.add('is-warn');
-      s1.textContent = '超过 2 小时未排行';
+      s1.textContent = '超过 4 小时未排行';
     } else if (pricing.publicState === 'missing-time') {
       v1.textContent = '缺时间戳';
       v1.classList.add('is-warn');
@@ -2535,7 +2544,7 @@
       note.textContent = '提示：当前数据所属赛季已失效，公开报价已退出排行；手填本机价仅作个人记录。';
     } else if (pricing.publicState === 'stale') {
       note.classList.add('is-warn');
-      note.textContent = '提示：公开价已超过 2 小时（' + formatAgeShort(pricing.ageMs) + '），已退出排行；填本机价可恢复个人排序。';
+      note.textContent = '提示：估价已超过 4 小时（' + formatAgeShort(pricing.ageMs) + '），已退出排行；填本机价可恢复个人排序。';
     } else if (pricing.publicState === 'missing-time') {
       note.classList.add('is-warn');
       note.textContent = '提示：公开价缺少有效时间戳，未参与排行；可在此手填本机报价。';
@@ -2843,7 +2852,7 @@
     if (pricing.publicState === 'live') {
       els.modalPriceHint.textContent = '当前公开现价：' + fmtD(pricing.publicSellD) + '（' + formatAgeShort(pricing.ageMs) + '）。填入数字将覆盖用于本机排序，0 有效。';
     } else if (pricing.publicState === 'stale') {
-      els.modalPriceHint.textContent = '公开价已超过 2 小时且未参与排行；填入本机单件价 D 后可按自填价参与排序。';
+      els.modalPriceHint.textContent = '估价已超过 4 小时且未参与排行；填入本机单件价 D 后可按自填价参与排序。';
     } else if (pricing.publicState === 'season-expired') {
       els.modalPriceHint.textContent = '当前数据所属赛季已失效，公开价已停用；填入本机价仅作个人记录。';
     } else {
