@@ -93,6 +93,16 @@
   @media (max-width: 620px) {
     .mosquito .anoint-slots, .mosquito .anoint-craft { grid-template-columns: minmax(0, 1fr); }
   }
+
+  .mosquito .spirit-sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .mosquito .spirit-sources div { padding: 7px 9px; border: 1px solid var(--border); border-radius: var(--radius); }
+  .mosquito .spirit-sources dt { color: var(--text-2); }
+  .mosquito .spirit-sources dd { margin: 0; color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mosquito .damage-warning { padding: 8px 12px; border-inline-start: 3px solid var(--gold); background: var(--bg-elevated); }
+  .mosquito .damage-steps { padding-inline-start: 1.5em; }
+  @media (max-width: 600px) {
+    .mosquito .spirit-sources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>
 <meta name="robots" content="noindex, follow">
 <link rel="stylesheet" href="/poe2/site-nav.css?v=417b5fd2e8">
@@ -121,7 +131,7 @@
   <p class="credit">驱炎使 · 国服 1.0 赛季 · FIDISTI 六灵体版</p>
   <p>先用马拉克斯神射手过渡。当前武器组开得出六只灾疫收割者，而且虫群和功能召唤都能一起开，再换成穿刺版。大蚊子打穿刺，饕餮虫群负责提取，打首领额外按苦痛奉献。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=191s">原片 03:11</a></p>
   <p class="credit">根据 <a href="https://www.youtube.com/watch?v=eZG2C1NV4bw">FIDISTI 原视频</a>与<a href="https://pobb.in/xFi29cR8bdMc">随片 93 级 PoB</a>整理，参照 <a href="https://kami-labs.fr/en/path-of-exile-2/builds-path-of-exile-2/build-sorciere-demon-magus-impale-infernalist-saison-1-0/">Kami Labs 12 月 18 日更新</a>。本站仅做整理分享。</p>
-  <nav class="jump" aria-label="章节"><a href="#start">抓灵体与过渡</a><a href="#capture">捕捉指南</a><a href="#keth">克斯驯兽</a><a href="#skills">完整连法</a><a href="#gear">装备</a><a href="#anoint">项链涂油</a><a href="#jewels">珠宝</a><a href="#tree">升华和天赋</a><a href="#boss">实战操作</a><a href="#spirit">精魂试算</a><a href="#sources">来源</a></nav>
+  <nav class="jump" aria-label="章节"><a href="#start">抓灵体与过渡</a><a href="#capture">捕捉指南</a><a href="#keth">克斯驯兽</a><a href="#skills">完整连法</a><a href="#gear">装备</a><a href="#anoint">项链涂油</a><a href="#jewels">珠宝</a><a href="#tree">升华和天赋</a><a href="#boss">实战操作</a><a href="#damage">提伤顺序</a><a href="#spirit">精魂配置与试算</a><a href="#sources">来源</a></nav>
   <section id="start">
     <h2>能抓到就先存，能开六只再换</h2>
     <ol>
@@ -536,7 +546,7 @@
 
   <section id="gear">
     <h2>装备逐部位对照</h2>
-    <p>换装先保六只和七件计数，再补生命、抗性和护盾。标出的 +4／+2 是作者配装目标，逐件替换后都回技能栏试开。各卡的精魂和保留效能数值是作者随片 PoB 的本次实装，仅供对照。</p>
+    <p>换装先保六只、虫群和功能召唤，再补生命、抗性和护盾。想按原配做七件计数前，先看<a href="#swarm-check">苍白王谕的作者提醒</a>。标出的 +4／+2 是作者配装目标，逐件替换后都回技能栏试开。各卡的精魂和保留效能数值是作者随片 PoB 的本次实装，仅供对照。</p>
     <ul class="gear">
       <li><strong><span class="item"><img src="./chronal-sceptre.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Chronal_Sceptre">时序权杖</a></span></strong><p>作者实装为 140 精魂。找高精魂和 +4 所有召唤生物技能等级，兼顾在场范围、友军附加闪电攻击、施法速度和生命再生。作者插<a href="https://poe2db.tw/cn/Primate_Idol">狂猿雕像</a>补在场友军伤害。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=32s">原片 00:32</a></p></li>
       <li><strong><span class="item"><img src="./prism-guardian.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Prism_Guardian">元素的庇护</a></span></strong><p>作者盾牌实装 +50 精魂。盾牌的增益技能保留效能随生命上限增长，饕餮虫群也受益。作者盾孔用<a href="https://poe2db.tw/cn/Soul_Core_of_Tacati">塔卡提的灵核</a>补混沌抗。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=32s">原片 00:32</a></p></li>
@@ -656,6 +666,7 @@
     <article class="card">
       <h3><span class="item"><img src="./pale-sovereigns-demand.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Pale_Sovereigns_Demand">苍白王谕</a></span></h3>
       <p>挑出作者同款的三项亲和：Lesser Vitae、Moderate Hunger、Greater Leadership。前两项看生命类词缀，核心是第三项的召唤生物档位。前几档补召唤物抗性、生命、伤害、复活与濒死存活；第六件解锁 6% 召唤生物技能保留效能，第七件解锁庞然大物。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=279s">原片 04:39</a> <a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=329s">原片 05:29</a></p>
+      <p class="damage-warning" id="swarm-check"><strong>购买前留意虫群。</strong> FIDISTI 在<a href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;lc=Ugznf39Y8jsiyfdZDhJ4AaABAg">视频置顶评论</a>报告，装备苍白王谕后饕餮虫群可能不生成。国服未实测，换装后换图接战，目视确认虫群实际出现和出手。</p>
       <p><strong>逐件数七件。</strong> 权杖、头盔、胸甲、项链、裂隙戒指、紫晶戒指、腰带。装备上按 Alt 查词缀标签，一件有多条也只算一件。这套的鞋、手套和盾不占这七个名额。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=353s">原片 05:53</a></p>
     </article>
     <article class="card">
@@ -700,8 +711,48 @@
     </ol>
     <p class="credit">补充核对：作者把穿刺提取后的清怪效果称为爆炸。<a href="https://poe2db.tw/cn/Version_1.0.0">1.0 版本说明</a>注明爆炸涉及目标中毒，别把每次提取都当成必定爆炸。连法和打法依据作者演示与配装整理，站内未做国服服务器实战复演。</p>
   </section>
+
+  <section id="damage">
+    <h2>提伤顺序</h2>
+    <p>先让六只大蚊子、饕餮虫群和功能召唤一起运转，再花钱追伤害。打首领优先修站位和奉献覆盖，接着补灵体等级。</p>
+    <h3>作者原配怎么打</h3>
+    <ol class="damage-steps">
+      <li><strong>先让虫群接到穿刺。</strong> 灾疫收割者用物理攻击施加穿刺，角色走到虫群能接近首领的位置，让饕餮虫群近身提取。换图后进战看虫群有没有出现。<a href="#boss">首领开怪与站位</a></li>
+      <li><strong>苦痛奉献先放到打得到的位置。</strong> 首领开怪时落骨刺，让骨刺光环覆盖大蚊子，刺被打掉再续。作者宝石 19 级，加召唤技能等级 8 级后为 27 级，此级图鉴基础值为召唤生物伤害提高 72%、攻击和施法速度提高 33%。品质与辅助的额外效果另计。<a href="https://poe2db.tw/cn/Pain_Offering">苦痛奉献图鉴</a> · <a href="#skills">原配连法</a></li>
+      <li><strong>四种魔侍先各开一只。</strong> 风暴法师、掠夺者、神射手、祭司各一只。<a href="https://poe2db.tw/us/Muster">海纳百川</a>给受辅助的亡灵召唤物按不同可复活亡灵种类每种 7% 更多伤害，这四种贡献 28%，同种多开不多计。奉献牺牲后留意存活种类和光环覆盖。</li>
+      <li><strong>把作者现有倍率吃齐。</strong> 灾疫收割者灵体宝石 19 级、20% 品质，权杖 +4、头盔 +2、项链 +2，实际 27 级。权杖的狂猿雕像使在场友军伤害提高 40%，<a href="#anoint">督军领袖</a>再加 40% 在场友军伤害和 40% 在场范围。<a href="#jewels">英雄的悲歌</a>用沃拉娜世系 1626、同孔位并点出两颗合力奋战，每颗提高 40% 召唤物伤害。同类「提高」加成相加。</li>
+    </ol>
+    <h3>后续升级建议</h3>
+    <p class="damage-warning"><strong>苍白王谕购买前先看作者提醒。</strong> FIDISTI 在<a href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;lc=Ugznf39Y8jsiyfdZDhJ4AaABAg">视频置顶评论</a>报告，装备它后饕餮虫群可能不生成。国服未实测。换装后进图接战，确认虫群实际出现和出手，技能图标亮着还不能确认。<a href="#jewels">作者宝钻配置</a></p>
+    <ol class="damage-steps">
+      <li><strong>先升灵体宝石。</strong> 原配 19 级升到 20 级时，相同装备下实际从 27 升到 28。后续再考虑 21 级宝石，并核对需求和实耗。</li>
+      <li><strong>缺伤害再挑词缀。</strong> 原配裂隙戒是召唤生物攻击和施法速度提高 8%，紫晶戒是召唤生物伤害提高 16%；图 B 蓝玉的 4% 施法速度给角色。替换蓝玉或戒指时可查「召唤生物伤害」或「召唤生物攻击和施法速度」，按底子能出的词缀挑，保住精魂和当前覆盖。<a href="https://poe2db.tw/Sapphire">蓝玉词缀</a> · <a href="#jewel-craft">蓝玉工艺</a> · <a href="#anoint">项链涂油</a></li>
+      <li><strong>功能技能都开着，才考虑加数量。</strong> 假设单只大蚊子伤害相同，其他条件不变，4→5 约 +25%、5→6 约 +20%、6→7 约 +16.7%，这些都只算大蚊子本体。别为多一只关虫群或功能召唤。<a href="#spirit">精魂拆账与试算</a></li>
+    </ol>
+  </section>
   <section id="spirit">
-    <h2>六只灾疫收割者精魂试算</h2>
+    <h2>六只灾疫收割者的精魂配置</h2>
+    <div class="card spirit-budget">
+      <h3>作者的 383 精魂从哪来</h3>
+      <p>FIDISTI 的 93 级随片 PoB 显示总精魂 <strong>383</strong>。原片实装六只灾疫收割者，饕餮虫群另算。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=434s">原片 07:14</a> · <a href="https://pobb.in/xFi29cR8bdMc">原始 PoB</a> · <a href="https://poe.ninja/poe2/pob/2f1fb">同版预览</a></p>
+      <dl class="spirit-sources">
+        <div><dt>时序权杖</dt><dd>140</dd></div>
+        <div><dt>元素的庇护</dt><dd>50</dd></div>
+        <div><dt>胸甲</dt><dd>49</dd></div>
+        <div><dt>太阳项链</dt><dd>15 + 33</dd></div>
+        <div><dt>装备小计</dt><dd>287</dd></div>
+        <div><dt>贝达特的意志</dt><dd>96</dd></div>
+      </dl>
+      <p>PoB 记录生命上限 2403，贝达特的意志每满 25 点增加 1 精魂，向下取整得 96。装备 287 ＋ 升华 96 ＝ 383。</p>
+      <p>导出的三项剧情精魂开关都关着。国服 1.0 可去第一章茂棘深林击败迷雾之王（+30）、第三章阿扎卡泥沼击败伊格纳杜克（+30）、第五章菌潮地穴击败菌潮憎恶（+40），<strong>使用掉落的徽记才计入</strong>。只补这三项且生命装备保持不变，算术估算为 483，未实测，也不构成六只门槛。死境探险的乌崔德的恩典可额外给 10 精魂，未确认作者领取，483 没算它。<a href="https://poe2db.tw/cn/Quest">国服分章与死境探险奖励</a></p>
+    </div>
+    <div class="card spirit-budget">
+      <h3>实际保留按当前武器组查</h3>
+      <p>原配灵骸之履有 26% 创建亡灵召唤物的技能保留效能，惊怖主宰有 12% 召唤生物技能保留效能，苍白王谕的召唤亲和到六件再解锁 6%。宝钻的虫群异常先看<a href="#swarm-check">作者提示</a>。</p>
+      <p><strong>预算至少覆盖：其他常驻的实际占用 ＋ 6 × 每只灾疫收割者的实际扣除。</strong> 在同一武器组开着虫群和功能召唤，读游戏面板。别拿基础 84 直接乘，也别从总精魂扣保留效能百分比。PoB 另列 177 未保留精魂，这个数不能代表六只和其余技能实开后的可用余量。</p>
+      <p><a href="#calculator">直接去空白试算</a></p>
+    </div>
+    <h3>空白精魂试算</h3>
     <p>所有数值都从当前主武器组面板抄。先开虫群、怒灵和功能召唤，再填除灾疫收割者外的已占精魂；每只灵体费用填各项保留效能生效后的实值。开满后在游戏里确认数量。</p>
     <form id="calculator" class="card" novalidate autocomplete="off">
       <div class="inputs">
