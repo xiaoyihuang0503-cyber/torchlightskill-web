@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>灾疫收割者与饕餮虫群 · 流放之路 2</title>
+<title>灾疫收割者与饕餮虫群 · FIDISTI 六灵体版</title>
 <link rel="icon" href="/poe2/favicon.svg?v=gold" type="image/svg+xml">
 
 <link rel="stylesheet" href="/poe2/gem-theme.css">
@@ -12,49 +12,35 @@
 
 <style>
   .mosquito .guide section { padding-block: 20px; border-bottom: 1px solid var(--border); }
-  .mosquito .hero, .mosquito .duo, .mosquito .node-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .mosquito .hero { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-  .mosquito .hero-art { display: flex; gap: 10px; }
-  .mosquito .icon { display: inline-flex; flex: none; vertical-align: middle; }
-  .mosquito .icon img { width: 42px; height: 42px; object-fit: contain; }
-  .mosquito .hero-art img { width: 64px; height: 64px; }
-  .mosquito .tile, .mosquito .gem-grid details, .mosquito aside, .mosquito .steps > li {
-    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px;
-  }
-  .mosquito aside, .mosquito .trial { margin-top: 14px; }
-  .mosquito .tile h3 { margin-top: 0; }
-  .mosquito .tile ol { margin: 0; padding-inline-start: 1.4em; }
-  .mosquito .gem-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .mosquito .gem-title > span:last-child, .mosquito .small-name { color: var(--text-2); font-size: .85rem; font-weight: normal; }
-  .mosquito .gem-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; gap: 8px; }
-  .mosquito .gem-grid details { padding: 0; }
-  .mosquito .gem-grid summary { display: grid; align-content: start; gap: 5px; position: relative; min-height: 132px; padding: 10px; cursor: pointer; list-style: none; line-height: 1.4; }
-  .mosquito .gem-grid summary::-webkit-details-marker { display: none; }
-  .mosquito .gem-grid summary::after { content: '+'; position: absolute; right: 10px; top: 10px; color: var(--gold); }
-  .mosquito details[open] summary::after { content: '−'; }
-  .mosquito .gem-body { padding: 0 10px 12px; font-size: .9rem; overflow-wrap: anywhere; }
-  .mosquito .inline-art { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; max-width: 100%; }
-  .mosquito .inline-art img { width: 25px; height: 25px; }
-  .mosquito .steps { padding-inline-start: 1.6em; }
-  .mosquito .node-list { list-style: none; padding: 0; }
-  .mosquito .node-list li { margin: 0; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-  .mosquito .inputs, .mosquito .readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
-  .mosquito .inputs label, .mosquito .readout span { color: var(--text-2); font-size: .9rem; }
-  .mosquito .inputs input, .mosquito .readout div { background: var(--bg-input); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 6px 8px; }
-  .mosquito .inputs input { display: block; width: 100%; min-width: 0; margin-top: 4px; font: inherit; color: var(--text); }
-  .mosquito .readout { margin-top: 12px; }
-  .mosquito .readout strong { display: block; color: var(--gold); font-size: 1.25rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-  .mosquito #error { color: var(--warn); font-weight: 700; }
+  .mosquito .card, .mosquito details { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-block: 10px; }
+  .mosquito .card h3 { margin: 0; }
+  .mosquito .item { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; vertical-align: middle; }
+  .mosquito .item img { width: 40px; height: 40px; object-fit: contain; flex: none; }
+  .mosquito .slots, .mosquito .gear { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0; list-style: none; }
+  .mosquito .slots { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; }
+  .mosquito .slots li, .mosquito .gear li { margin: 0; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius); }
+  .mosquito .slots li { font-size: .9rem; }
+  .mosquito .timecode { display: inline-block; white-space: nowrap; font-size: .86em; }
+  .mosquito .node-list { columns: 2; }
+  .mosquito .node-list li { break-inside: avoid; }
+  .mosquito figure { margin-inline: 0; }
+  .mosquito figure img { display: block; max-width: 100%; height: auto; width: auto; border-radius: var(--radius); }
+  .mosquito figcaption { color: var(--text-2); font-size: .9rem; }
+  .mosquito .inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .mosquito input, .mosquito #calculator button { border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 7px 9px; background: var(--bg-input); color: var(--text); font: inherit; }
+  .mosquito input { display: block; width: 100%; min-width: 0; }
   .mosquito input[aria-invalid="true"] { border-color: var(--warn); }
-  .mosquito #reset { background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 5px 10px; font: inherit; color: var(--text); cursor: pointer; }
-  .mosquito summary:focus-visible, .mosquito input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @media (max-width: 690px) {
-    .mosquito .hero h1 span { display: block; }
-    .mosquito .hero-art { flex-direction: column; gap: 3px; }
-    .mosquito .hero-art img { width: 44px; height: 44px; }
-    .mosquito .duo, .mosquito .node-list { grid-template-columns: 1fr; }
-    .mosquito .gem-grid, .mosquito .inputs, .mosquito .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .mosquito .gem-grid summary { min-height: 110px; }
+  .mosquito summary { cursor: pointer; }
+  .mosquito input:focus-visible, .mosquito summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 780px) {
+    .mosquito .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 580px) {
+    .mosquito .guide h1 span { display: block; }
+    .mosquito .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mosquito .gear, .mosquito .inputs { grid-template-columns: minmax(0, 1fr); }
+    .mosquito .node-list { columns: 1; }
+    .mosquito .slots .item img { width: 30px; height: 30px; }
   }
 </style>
 <meta name="robots" content="noindex, follow">
@@ -77,147 +63,160 @@
     <button type="button" id="themeToggle" class="poe-nav__theme" hidden>☀ 浅色</button>
   </div>
 </header>
+
 <main class="guide">
-<p class="credit"><a href="/poe2/builds/">流派攻略目录</a></p>
-<div class="hero">
-  <div class="hero-copy"><h1><span>灾疫收割者</span><span>与饕餮虫群</span></h1><p class="credit">女巫 · 驱炎使 · 国服 1.0 赛季</p><p>大蚊子施加穿刺，小虫靠近后提取。先绑出灵体、开启虫群，再用技能面板的实际精魂算能开几只。</p></div>
-  <div class="hero-art" aria-hidden="true"><span class="icon"><img width="48" height="48" src="./bind-spectre.webp" alt=""></span><span class="icon"><img width="48" height="48" src="./ravenous-swarm.webp" alt=""></span></div>
-</div>
-<nav class="jump" aria-label="章节"><a href="#start">开打</a><a href="#gems">辅助图鉴</a><a href="#spirit">精魂计算器</a><a href="#tree">升华与天赋</a><a href="#gear">装备</a><a href="#boss">首领</a><a href="#sources">资料出处</a></nav>
-<section id="start">
-  <div class="sectionhead"><div><h2>先把两种召唤开起来</h2></div></div>
-  <div class="duo">
-    <article class="tile">
-      <h3>大蚊子 · 灵体：灾疫收割者</h3>
-      <ol><li>第二章优先去<a href="https://poe2db.tw/cn/Plague_Harvester">无畏战车找大飞虫「灾疫收割者」</a>。莫丹采石场、无畏战车之痕也刷新，注意别选同群的小「灾疫虫群」。</li><li>用等级 7 或以上的未切割技能宝石刻<a href="https://poe2db.tw/cn/Bind_Spectre">束缚灵体</a>。击败目标，选中尸体绑定一次，再到技能面板调数量、开启保留。</li><li>灵体绑定看怪物种类。驯服野兽是另一套技能，别为了绑定灵体去蹲黄色稀有怪词缀。</li></ol>
+  <p class="credit"><a href="/poe2/builds/">流派攻略目录</a></p>
+  <h1><span>灾疫收割者</span><span>与饕餮虫群</span></h1>
+  <p class="credit">驱炎使 · 国服 1.0 赛季 · FIDISTI 六灵体版</p>
+  <p>先用马拉克斯神射手过渡。当前武器组开得出六只灾疫收割者，而且虫群和功能召唤都能一起开，再换成穿刺版。大蚊子打穿刺，饕餮虫群负责提取，打首领额外按苦痛奉献。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=191s">原片 03:11</a></p>
+  <p class="credit">根据 <a href="https://www.youtube.com/watch?v=eZG2C1NV4bw">FIDISTI 原视频</a>与<a href="https://pobb.in/xFi29cR8bdMc">随片 93 级 PoB</a>整理，参照 <a href="https://kami-labs.fr/en/path-of-exile-2/builds-path-of-exile-2/build-sorciere-demon-magus-impale-infernalist-saison-1-0/">Kami Labs 12 月 18 日更新</a>。本站仅做整理分享。</p>
+  <nav class="jump" aria-label="章节"><a href="#start">抓灵体与过渡</a><a href="#skills">完整连法</a><a href="#gear">装备</a><a href="#jewels">珠宝</a><a href="#tree">升华和天赋</a><a href="#boss">实战操作</a><a href="#spirit">精魂试算</a><a href="#sources">来源</a></nav>
+  <section id="start">
+    <h2>能抓到就先存，能开六只再换</h2>
+    <ol>
+      <li>第二章到<a href="https://poe2db.tw/cn/Mawdun_Quarry">莫丹采石场</a>找<a href="https://poe2db.tw/cn/Plague_Harvester">灾疫收割者</a>。用等级 7 或以上的未切割技能宝石刻出<a href="https://poe2db.tw/cn/Bind_Spectre">束缚灵体</a>，打倒后选中大飞虫尸体绑定。采石场同群会有小虫，绑定前先看尸体名。编年史还列出无畏战车和无畏战车之痕。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=200s">原片 03:20</a></li>
+      <li>用等级 4 或以上的未切割精魂宝石刻<a href="https://poe2db.tw/cn/Ravenous_Swarm">饕餮虫群</a>。先在技能栏开虫群和功能召唤，再查看还有多少精魂能分给灵体。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=184s">原片 03:04</a></li>
+      <li>六只配不齐时，继续用<a href="https://poe2db.tw/cn/Maraketh_Marksman">马拉克斯神射手</a>。作者等到能开六只才切灾疫收割者。分开留两颗灵体宝石，方便换回过渡配置。</li>
+    </ol>
+    <details><summary>从第一章开始的过渡</summary>
+      <p>用<a href="https://poe2db.tw/cn/Contagion">瘟疫</a>清群、<a href="https://poe2db.tw/cn/Unearth">开掘</a>召小怪，转<a href="https://poe2db.tw/cn/Skeletal_Sniper">魔侍神射手</a>配<a href="https://poe2db.tw/cn/Multishot_I">多重射击 I</a>和<a href="https://poe2db.tw/cn/Fire_Attunement">火焰协调</a>。<a href="https://poe2db.tw/cn/Flame_Wall">烈焰之墙</a>先留在 1 级省蓝。能用<a href="https://poe2db.tw/cn/Skeletal_Arsonist">魔侍焚焰使</a>后换上，配<a href="https://poe2db.tw/cn/Frost_Bomb">寒霜爆</a>。打完弗雷索恩的首领，把精魂宝石给<a href="https://poe2db.tw/cn/Raging_Spirits">愤怒狂灵</a>，开荒配火焰协调和<a href="https://poe2db.tw/cn/Last_Gasp">亡命之息</a>，用焚焰使的命令引爆。</p>
+      <p>升级时常看商店，优先找 +2 召唤生物技能等级的权杖和移速鞋。第二章可加<a href="https://poe2db.tw/cn/Elemental_Weakness">元素要害</a>支援开荒元素伤，第三章到乌特扎找会扔榴弹的<a href="https://poe2db.tw/cn/Vaal_Guard">瓦尔军卫</a>，留等级 10 技能宝石绑定。作者的<a href="https://pobb.in/-Jy_kyumiJt-">分章开荒 PoB</a>制作于 1.0 上线前，后两章请按当前任务走。</p>
+    </details>
+  </section>
+  <section id="skills">
+    <h2>终局技能栏</h2>
+    <p>下列孔位照随片 PoB。只给支援用途的魔侍通常各开一只，增加海纳百川可利用的召唤种类。虫群由独立技能召出，技能面板里的虫群数量和六只大蚊子分开看。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=443s">原片 07:23</a></p>
+    <article class="card"><h3><span class="item"><img src="./bind-spectre.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Bind_Spectre">灵体：灾疫收割者</a></span></h3><p>开六只。大蚊子施加穿刺，溅射负责清群，快速攻击让施加更频繁。 <a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=214s">原片 03:34</a></p><ul class="slots"><li><span class="item"><img src="./minion-splash-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Minion_Splash_II">召唤生物溅射伤害 II</a></span></li><li><span class="item"><img src="./impale.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Impale">穿刺</a></span></li><li><span class="item"><img src="./muster.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Muster">海纳百川</a></span></li><li><span class="item"><img src="./feeding-frenzy-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Feeding_Frenzy_II">狂噬 II</a></span></li><li><span class="item"><img src="./rapid-attacks-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Rapid_Attacks_II">快速攻击 II</a></span></li></ul></article>
+    <article class="card"><h3><span class="item"><img src="./ravenous-swarm.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Ravenous_Swarm">饕餮虫群</a></span></h3><p>虫群接手提取穿刺。作者这里用厄罗克的熔炼术做粉碎护甲，五个孔照配装。 <a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=184s">原片 03:04</a></p><ul class="slots"><li><span class="item"><img src="./rage-iii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Rage_III">狂怒 III</a></span></li><li><span class="item"><img src="./uruks-smelting.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Uruks_Smelting">厄罗克的熔炼术</a></span></li><li><span class="item"><img src="./heavy-swing.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Heavy_Swing">沉重挥舞</a></span></li><li><span class="item"><img src="./brutality-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Brutality_II">野性残暴 II</a></span></li><li><span class="item"><img src="./feeding-frenzy-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Feeding_Frenzy_II">狂噬 II</a></span></li></ul></article>
+    <article class="card"><h3><span class="item"><img src="./demon-magus.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Demon_Magus">恶魔术士</a></span></h3><p>前两颗是辅助，后三颗是术士施放的法术。寒霜爆提供曝露与灌注，活动炸弹补延迟火伤，烈炎风暴消耗灌注。 <a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=155s">原片 02:35</a></p><ul class="slots"><li><span class="item"><img src="./romiras-requital.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Romiras_Requital">罗米拉的报复</a></span></li><li><span class="item"><img src="./efficiency-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Efficiency_II">效能 II</a></span></li><li><span class="item"><img src="./frost-bomb.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Frost_Bomb">寒霜爆</a></span></li><li><span class="item"><img src="./living-bomb.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Living_Bomb">活动炸弹</a></span></li><li><span class="item"><img src="./firestorm.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Firestorm">烈炎风暴</a></span></li></ul></article>
+    <article class="card"><h3><span class="item"><img src="./raging-spirits.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Raging_Spirits">愤怒狂灵</a></span></h3><p>另开的临时召唤。胸甲和作者的裂隙戒提高上限。 <a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=177s">原片 02:57</a></p><ul class="slots"><li><span class="item"><img src="./feeding-frenzy-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Feeding_Frenzy_II">狂噬 II</a></span></li><li><span class="item"><img src="./muster.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Muster">海纳百川</a></span></li><li><span class="item"><img src="./heft.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Heft">势大力沉</a></span></li><li><span class="item"><img src="./minion-splash-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Minion_Splash_II">召唤生物溅射伤害 II</a></span></li><li><span class="item"><img src="./rapid-attacks-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Rapid_Attacks_II">快速攻击 II</a></span></li></ul></article>
+    <article class="card"><h3><span class="item"><img src="./pain-offering.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Pain_Offering">苦痛奉献</a></span></h3><p>首领开打时按，献祭魔侍。把骨刺放在大蚊子够得到效果的位置。 <a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=239s">原片 03:59</a></p><ul class="slots"><li><span class="item"><img src="./sacrificial-offering.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Sacrificial_Offering">牺牲供奉</a></span></li><li><span class="item"><img src="./danse-macabre.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Danse_Macabre">死亡之舞</a></span></li><li><span class="item"><img src="./prolonged-duration-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Prolonged_Duration_II">持续时间延长 II</a></span></li><li><span class="item"><img src="./meat-shield-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Meat_Shield_II">肉盾 II</a></span></li></ul></article>
+    <article class="card"><h3><span class="item"><img src="./convalescence.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Convalescence">康复</a></span></h3><p>护盾吃紧时开，给自己争取回复窗口。 <a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=230s">原片 03:50</a></p><ul class="slots"><li><span class="item"><img src="./cooldown-recovery-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Cooldown_Recovery_II">冷却回复 II</a></span></li><li><span class="item"><img src="./rapid-casting-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Rapid_Casting_II">快速施法 II</a></span></li><li><span class="item"><img src="./prolonged-duration-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Prolonged_Duration_II">持续时间延长 II</a></span></li><li><span class="item"><img src="./second-wind-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Second_Wind_II">助力之风 II</a></span></li></ul></article>
+    <article class="card"><h3><span class="item"><img src="./skeletal-storm-mage.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Skeletal_Storm_Mage">魔侍风暴法师</a></span></h3><p>主要负责给目标挂感电，给其他召唤物创造输出窗口。 <a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=246s">原片 04:06</a></p><ul class="slots"><li><span class="item"><img src="./rapid-casting-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Rapid_Casting_II">快速施法 II</a></span></li><li><span class="item"><img src="./muster.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Muster">海纳百川</a></span></li><li><span class="item"><img src="./lightning-attunement.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Lightning_Attunement">闪电协调</a></span></li><li><span class="item"><img src="./shock.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Shock">感电</a></span></li></ul></article>
+    <article class="card"><h3><span class="item"><img src="./skeletal-reaver.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Skeletal_Reaver">魔侍掠夺者</a></span></h3><p>补近战种类。 </p><ul class="slots"><li><span class="item"><img src="./brutality-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Brutality_II">野性残暴 II</a></span></li><li><span class="item"><img src="./feeding-frenzy-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Feeding_Frenzy_II">狂噬 II</a></span></li><li><span class="item"><img src="./muster.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Muster">海纳百川</a></span></li></ul></article>
+    <article class="card"><h3><span class="item"><img src="./skeletal-sniper.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Skeletal_Sniper">魔侍神射手</a></span></h3><p>补远程种类。 </p><ul class="slots"><li><span class="item"><img src="./muster.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Muster">海纳百川</a></span></li><li><span class="item"><img src="./feeding-frenzy-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Feeding_Frenzy_II">狂噬 II</a></span></li></ul></article>
+    <article class="card"><h3><span class="item"><img src="./skeletal-cleric.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Skeletal_Cleric">魔侍祭司</a></span></h3><p>补支援种类，连法侧重存活与支援。 </p><ul class="slots"><li><span class="item"><img src="./rapid-casting-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Rapid_Casting_II">快速施法 II</a></span></li><li><span class="item"><img src="./meat-shield-ii.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Meat_Shield_II">肉盾 II</a></span></li><li><span class="item"><img src="./minion-mastery.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Minion_Mastery">召唤生物专精</a></span></li><li><span class="item"><img src="./elemental-army.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Elemental_Army">元素大军</a></span></li></ul></article>
+    <p>装备还会提供<a href="https://poe2db.tw/cn/Transience">刹那</a>（时序权杖）和<a href="https://poe2db.tw/cn/Raise_Shield">架盾</a>（元素的庇护）。PoB 同时列出装备和升华提供的条目，按这里的分组留一套连法即可。</p>
+  </section>
+
+  <section id="gear">
+    <h2>装备逐部位对照</h2>
+    <p>换装先保六只和七件计数，再补生命、抗性和护盾。标出的 +4／+2 是作者配装目标，穷配时逐件替换后都回技能栏试开。</p>
+    <ul class="gear">
+      <li><strong><span class="item"><img src="./chronal-sceptre.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Chronal_Sceptre">时序权杖</a></span></strong><p>找精魂和 +4 所有召唤生物技能等级，兼顾在场范围、友军附加闪电攻击、施法速度和生命再生。作者插<a href="https://poe2db.tw/cn/Primate_Idol">狂猿雕像</a>补在场友军伤害。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=32s">原片 00:32</a></p></li>
+      <li><strong><span class="item"><img src="./prism-guardian.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Prism_Guardian">元素的庇护</a></span></strong><p>精魂与随生命上限增长的增益技能保留效能，饕餮虫群受益。作者盾孔用<a href="https://poe2db.tw/cn/Soul_Core_of_Tacati">塔卡提的灵核</a>补混沌抗。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=32s">原片 00:32</a></p></li>
+      <li><strong><span class="item"><img src="./magus-tiara.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Magus_Tiara">术士冠冕</a></span></strong><p>头盔要 +2 所有召唤生物技能等级，再找生命、能量护盾、抗性；富余词缀可补稀有度。</p></li>
+      <li><strong><span class="item"><img src="./corvus-mantle.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Corvus_Mantle">灵鸦斗篷</a></span></strong><p>选稀有灵鸦斗篷，并核对词条明确是<strong>临时召唤生物上限 +2</strong>。再看生命、精魂和元素抗性。这个上限主要给愤怒狂灵。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=70s">原片 01:10</a></p></li>
+      <li><strong>手套</strong><p>生命、护盾、智慧、火抗或混沌抗。先用智慧补齐宝石和装备需求。</p></li>
+      <li><strong><span class="item"><img src="./bones-of-ullr.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Bones_of_Ullr">灵骸之履</a></span></strong><p>为了亡灵召唤技能的保留效能。鞋孔可选<a href="https://poe2db.tw/cn/Amanamus_Gaze">埃曼纳姆的凝视</a>，移速按精魂计算，并受该雕像的移速限制。</p></li>
+      <li><strong>稀有腰带</strong><p>选带生命、抗性和召唤生物词缀的腰带，作者用召唤物生命及移速。词缀带召唤标签就能参与宝钻计数。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=107s">原片 01:47</a></p></li>
+      <li><strong>太阳项链</strong><p>找精魂、+2 所有召唤生物技能等级、能量护盾上限、抗性，空余可补稀有度。作者涂<a href="https://poe2db.tw/cn/Warlord_Leader">督军领袖</a>，配方为浓缩的液化恐惧 ×2、液化偏执 ×1。</p></li>
+      <li><strong>裂隙戒指</strong><p>作者戒指带召唤物元素抗性、攻施速，另有临时召唤生物上限 +1，配合胸甲。兼顾生命和自身缺项。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=140s">原片 02:20</a></p></li>
+      <li><strong>紫晶戒指</strong><p>作者用混沌抗底，补生命、抗性、召唤物生命及伤害。两枚戒指各至少有一条召唤生物词缀。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=395s">原片 06:35</a></p></li>
+      <li><strong>咒符</strong><p>PoB 列<a href="https://poe2db.tw/cn/Nascent_Hope">新生希望</a>、<a href="https://poe2db.tw/cn/Beiras_Anguish">贝拉的苦楚</a>、<a href="https://poe2db.tw/cn/Sanguis_Heroum">英雄血液</a>。作者腰带面板为两格，需要第三格时可通过第二章泰坦山谷的<a href="https://www.poe2wiki.net/wiki/Ancient_Vows">远古誓言</a>任务奖励补一格。槽位不足时先带当前缺的异常应对。</p></li>
+      <li><strong>药剂与备用武器组</strong><p>作者带快速回复生命药剂，魔力药剂用<a href="https://poe2db.tw/cn/Laviangas_Spirits">拉维安加之灵</a>，备用武器组列有<a href="https://poe2db.tw/cn/Amor_Mandragora">爱神曼陀罗</a>。本页灵体保留按主权杖与盾的武器组检查。</p></li>
+    </ul>
+  </section>
+  <section id="jewels">
+    <h2>珠宝怎样核七件和种子</h2>
+    <article class="card">
+      <h3><span class="item"><img src="./pale-sovereigns-demand.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Pale_Sovereigns_Demand">苍白王谕</a></span></h3>
+      <p>挑出作者同款的三项亲和：Lesser Vitae、Moderate Hunger、Greater Leadership。前两项看生命类词缀，核心是第三项的召唤生物档位。前几档补召唤物抗性、生命、伤害、复活与濒死存活；第六件解锁 6% 召唤生物技能保留效能，第七件解锁庞然大物。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=279s">原片 04:39</a> <a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=329s">原片 05:29</a></p>
+      <p><strong>逐件数七件。</strong> 权杖、头盔、胸甲、项链、裂隙戒指、紫晶戒指、腰带。装备上按 Alt 查词缀标签，一件有多条也只算一件。这套的鞋、手套和盾不占这七个名额。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=353s">原片 05:53</a></p>
     </article>
-    <article class="tile">
-      <h3>小虫 · 饕餮虫群</h3>
-      <p>另用等级 4 或以上的未切割<strong>精魂</strong>宝石刻出<a href="https://poe2db.tw/cn/Ravenous_Swarm">饕餮虫群</a>，进面板激活。基础保留 30 精魂，攻击你 4 米内的敌人。技能实际等级 17–24 基础召唤 5 群，25 级起 6 群。</p>
-      <p>虫群数量随技能等级变化。大蚊子每加一只都要核对独立保留，两个数量分别看。</p>
+    <article class="card">
+      <h3><span class="item"><img src="./heroic-tragedy.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Heroic_Tragedy">英雄的悲歌</a></span> · 沃拉娜世系 · 种子 1626</h3>
+      <p>照随片 PoB 放到下方图 A 的珠宝孔。种子、世系和插孔位置都对上后，进游戏看范围内有没有两颗<a href="https://poe2db.tw/cn/Fight_as_One">合力奋战</a>。作者展示两颗各有 40% 召唤生物伤害提高，合计 80% 提高。搜珠宝时别只对名字。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=417s">原片 06:57</a></p>
     </article>
-  </div>
-  <aside><strong>先按角色等级和智慧选宝石。</strong> 17 级灾疫收割者灵体和饕餮虫群均要求角色 72 级、126 智慧。装备加成后的实际技能等级可在面板核对。</aside>
-  <p>普通灵体品质给召唤物伤害。保留效能属于另一种品质效果。以手上那颗的提示为准，只把实际存在的效果计入精魂预算。<a href="https://poe2db.tw/cn/Bind_Spectre">束缚灵体资料</a></p>
-</section>
-<section id="gems">
-  <div class="sectionhead"><div><h2>两排辅助图鉴</h2><p>展开卡片查看作用、共用图标的候选与推荐档位。</p></div></div>
-  <aside class="starter"><strong>建议先照这两行配</strong><br>大蚊子：溅射 II、穿刺、狂噬 II、野性残暴 II、召唤生物专精。<br>小虫：护甲破坏者 II、腐蚀、狂怒 III、剜除。</aside>
-  <h3 class="gem-title"><span class="icon"><img width="48" height="48" src="./bind-spectre.webp" alt=""></span> 灵体：灾疫收割者 <span>五个辅助位</span></h3><div class="gem-grid">
-<details><summary><span class="icon"><img width="48" height="48" src="./minion-splash.webp" alt=""></span><strong>召唤生物溅射伤害</strong><span class="small-name">I／II 同图</span></summary><div class="gem-body"><p>让合格的召唤物近战打击溅射。两档共图。</p><p><strong>推荐</strong> 优先试 II，确认面板启用且近战动作有溅射。通用灵体图鉴可辅助列表未列此组。</p><small><a href="https://poe2db.tw/cn/Minion_Splash_I">I · 等阶 2</a> · <a href="https://poe2db.tw/cn/Minion_Splash_II">II · 等阶 5</a></small></div></details>
-<details><summary><span class="icon"><img width="48" height="48" src="./impale.webp" alt=""></span><strong>穿刺</strong><span class="small-name">已核对图鉴</span></summary><div class="gem-body"><p>大蚊子命中施加穿刺，但该辅助使它不能自己提取穿刺。</p><p><strong>推荐</strong> 选等阶 4 的穿刺。提取交给小虫。</p><small><a href="https://poe2db.tw/cn/Impale">穿刺 · 等阶 4</a></small></div></details>
-<details><summary><span class="icon"><img width="48" height="48" src="./feeding-frenzy.webp" alt=""></span><strong>狂噬</strong><span class="small-name">I／II 同图</span></summary><div class="gem-body"><p>I 使召唤物造成的伤害总增 30%、所受伤害总增 20%。II 使召唤物造成的伤害总增 35%、所受伤害总增 30%。</p><p><strong>推荐</strong> 灵体站得住就选 II。频繁死亡时换快速攻击 II，再核对面板实际效果。</p><small><a href="https://poe2db.tw/cn/Feeding_Frenzy_I">I · 等阶 3</a> · <a href="https://poe2db.tw/cn/Feeding_Frenzy_II">II · 等阶 4</a> · <a href="https://poe2db.tw/cn/Rapid_Attacks_II">替代：快速攻击 II</a></small></div></details>
-<details><summary><span class="icon"><img width="48" height="48" src="./brutality.webp" alt=""></span><strong>野性残暴／纯粹残暴</strong><span class="small-name">三款同图</span></summary><div class="gem-body"><p>野性残暴 I／II 获得额外物理伤害并降低元素伤害。纯粹残暴提高物理伤害，但无法造成元素或混沌伤害。</p><p><strong>推荐</strong> 先用野性残暴 II。</p><small><a href="https://poe2db.tw/cn/Brutality_I">野性残暴 I</a> · <a href="https://poe2db.tw/cn/Brutality_II">野性残暴 II</a> · <a href="https://poe2db.tw/cn/Pure_Brutality">纯粹残暴 · 等阶 5</a></small></div></details>
-<details><summary><span class="icon"><img width="48" height="48" src="./minion-mastery.webp" alt=""></span><strong>召唤生物专精</strong><span class="small-name">与物理专精同图</span></summary><div class="gem-body"><p>与物理专精共用图标。通用灵体资料列召唤生物专精，灵体技能标签也符合。</p><p><strong>推荐</strong> 选召唤生物专精，受辅助召唤生物技能等级 +1。</p><small><a href="https://poe2db.tw/cn/Minion_Mastery">召唤生物专精 · 等阶 5</a> · <a href="https://poe2db.tw/cn/Physical_Mastery">同图：物理专精</a></small></div></details>
-</div><h3 class="gem-title"><span class="icon"><img width="48" height="48" src="./ravenous-swarm.webp" alt=""></span> 饕餮虫群 <span>四个辅助位</span></h3><div class="gem-grid">
-<details><summary><span class="icon"><img width="48" height="48" src="./uruks-smelting.webp" alt=""></span><strong>厄罗克的熔炼术</strong><span class="small-name">血脉 · 生效待验证</span></summary><div class="gem-body"><p>提供更强护甲粉碎，完全粉碎时提高目标受到的物理伤害。当前虫群图鉴未列此宝石，实际生效情况待验证。</p><p><strong>推荐</strong> 护甲破坏者 II 过渡，熔炼确认生效后替换。</p><small><a href="https://poe2db.tw/cn/Uruks_Smelting">厄罗克的熔炼术</a> · <a href="https://poe2db.tw/cn/Armour_Demolisher_II">过渡：护甲破坏者 II</a></small></div></details>
-<details><summary><span class="icon"><img width="48" height="48" src="./corrosion.webp" alt=""></span><strong>腐蚀</strong><span class="small-name">已核对图鉴</span></summary><div class="gem-body"><p>让中毒附带护甲粉碎。</p><p><strong>推荐</strong> 用等阶 1 腐蚀。</p><small><a href="https://poe2db.tw/cn/Corrosion">腐蚀 · 等阶 1</a></small></div></details>
-<details><summary><span class="icon"><img width="48" height="48" src="./rage.webp" alt=""></span><strong>狂怒</strong><span class="small-name">I／II／III 同图</span></summary><div class="gem-body"><p>近战击中产生怒火。III 另有未达怒火上限时的攻击速度收益。</p><p><strong>推荐</strong> 虫群图鉴推荐 III。I／II／III 共用图标，镶嵌前查看档位。</p><small><a href="https://poe2db.tw/cn/Rage_I">I · 等阶 1</a> · <a href="https://poe2db.tw/cn/Rage_II">II · 等阶 4</a> · <a href="https://poe2db.tw/cn/Rage_III">III · 等阶 5</a></small></div></details>
-<details><summary><span class="icon"><img width="48" height="48" src="./excision.webp" alt=""></span><strong>剜除</strong><span class="small-name">已核对图鉴</span></summary><div class="gem-body"><p>受辅助的攻击命中时额外提取 1 层穿刺。</p><p><strong>推荐</strong> 选等阶 3 的剜除，让小虫接大蚊子的穿刺。</p><small><a href="https://poe2db.tw/cn/Excision">剜除 · 等阶 3</a></small></div></details>
-</div>
-  <aside><strong>小虫首孔先用 <span class="inline-art"><span class="icon"><img width="48" height="48" src="./armour-demolisher.webp" alt=""></span><a href="https://poe2db.tw/cn/Armour_Demolisher_II">护甲破坏者 II</a></span>。</strong> 编年史把护甲破坏者 II 列为虫群推荐。厄罗克的熔炼术作为候选，实际生效情况待验证。熔炼到手后，先在面板确认挂得上，再实战确认能触发。不生效就留护甲破坏者 II。两者同属护甲破坏者类，同一主技能不能同时镶嵌。</aside>
-</section>
-<section id="spirit">
-  <div class="sectionhead"><div><h2>精魂计算器</h2><p>匿名试算示例使用 393 精魂。虫群 30、大蚊子每只 84 都是基础假定。换装后以当前武器组面板的实值为准。</p></div></div>
-  <form id="calculator" class="tile" novalidate>
-  <div class="inputs">
-    <label>总精魂<input id="total" type="number" min="0" step="1" value="393" required inputmode="numeric"></label>
-    <label>虫群实际保留<input id="swarm" type="number" min="0" step="1" value="30" required inputmode="numeric"></label>
-    <label>其他已占精魂<input id="other" type="number" min="0" step="1" value="0" required inputmode="numeric"></label>
-    <label>每只大蚊子实际保留<input id="each" type="number" min="1" step="1" value="84" required inputmode="numeric"></label>
-  </div>
-  <div class="readout" id="readout" aria-live="polite">
-    <div><span>精魂最多支持</span><strong id="count">4 只</strong></div>
-    <div><span>剩余精魂</span><strong id="rest">27</strong></div>
-    <div><span>凑 5 只缺额</span><strong id="short">57</strong></div>
-    <div><span>灵体保留额度</span><strong id="budget">363</strong></div>
-  </div>
-  <p id="math">精魂总保留上限 393。扣除虫群 30、其他 0 后，灵体可用 363。想开 5 只，每只实际保留最多 72。</p>
-  <p id="error" role="status" hidden></p>
-  <button id="reset" type="reset">恢复试算值</button>
-  </form>
-</section>
-<section id="tree">
-  <div class="sectionhead"><div><h2>驱炎使升华与普通天赋</h2><p>先把火抗、护盾和精魂凑齐，再决定要不要改洗。</p></div></div>
-  <div class="duo">
-    <article class="tile"><h3>已有科塔席家臣＋炼狱之契</h3><p>可以暂留。第三次先补好火抗再点重塑身躯，第四次点贝达特的意志。重塑身躯把部分物理、冰霜、闪电承伤转成火焰，火抗没补好前先缓一缓。</p></article>
-    <article class="tile"><h3>从头配点的升华顺序</h3><p class="route"><a href="https://poe2db.tw/cn/Vassal_of_KTash">科塔席家臣</a> → <a href="https://poe2db.tw/cn/Altered_Flesh">重塑身躯</a> → <a href="https://poe2db.tw/cn/Beidats_Will">贝达特的意志</a> → <a href="https://poe2db.tw/cn/Beidats_Hand">贝达特之手</a></p><p>贝达特的意志每 25 点生命上限给 1 精魂。贝达特之手每 8 点生命上限给 1 基础能量护盾。各保留 33% 生命，一起点共保留 66%。护盾和抗性还没成型时先保留可用的配置。</p></article>
-  </div>
-  <h3 class="subhead">普通天赋在游戏里按名称搜</h3>
-  <p><strong>优先顺序</strong>　惊怖主宰 → 无情陨落 → 武装力量 → 秩序使者。已经点出的天赋可跳过。灵体容易倒时，可提前补结晶之躯、无宁之众或腐烂肉身，按实际缺项挑。</p>
-  <ul class="node-list"><li><strong><a href="https://poe2db.tw/cn/Lord_of_Horrors">惊怖主宰</a></strong><br>召唤生物保留效能 +12%</li><li><strong><a href="https://poe2db.tw/cn/Relentless_Fallen">无情陨落</a></strong><br>召唤生物移速 +20%、攻施速 +8%，角色移速 +3%</li><li><strong><a href="https://poe2db.tw/cn/Armed_Force">武装力量</a></strong><br>召唤生物物理伤害 +30%</li><li><strong><a href="https://poe2db.tw/cn/Bringer_of_Order">秩序使者</a></strong><br>角色及召唤生物伤害各提高 20%</li><li><strong><a href="https://poe2db.tw/cn/Crystalline_Flesh">结晶之躯</a></strong><br>召唤物元素抗性 +20%、上限 +5%</li><li><strong><a href="https://poe2db.tw/cn/Restless_Dead">无宁之众</a></strong><br>召唤生物复活速度加快 25%</li><li><strong><a href="https://poe2db.tw/cn/Necrotised_Flesh">腐烂肉身</a></strong><br>召唤生物生命 +40%、生命回复率降低 10%</li></ul>
-  <aside>玩家本人近期没击中敌人时，<a href="https://poe2db.tw/cn/Emboldening_Lead">鼓舞先导</a>没有加成。召唤物的击中不能代替玩家触发。</aside>
-</section>
-<section id="gear">
-  <div class="sectionhead"><div><h2>装备先看精魂，再看等级</h2><p>下面是换装建议。检查当前装备词缀，再用精魂计算器对比换装前后。</p></div></div>
-  <div class="duo">
-    <article class="tile"><h3>权杖与盾</h3><p>权杖先找高精魂和召唤生物技能等级，再看在场友军物理攻击伤害、攻击速度。盾和胸甲优先补能量护盾、元素抗性。点重塑身躯前先补火抗。</p></article>
-    <article class="tile"><h3>头、项链、鞋</h3><p>头盔找 +2 召唤生物技能等级。项链找带精魂、并有适用的 +2 技能等级词缀，逐项看词缀是否对目标技能生效。鞋保留 <span class="inline-art"><span class="icon"><img width="48" height="48" src="./bones-of-ullr.webp" alt=""></span><a href="https://poe2db.tw/cn/Bones_of_Ullr">灵骸之履</a></span>，用面板确认灵体实际保留。</p></article>
-  </div>
-  <aside>从电球狂热者转来时，保留原有灵体宝石，另用一颗绑定大蚊子，方便随时切回。技能宝石等级、装备加成后的实际等级、辅助宝石的切割等阶分开看。虫群换装后核对实际等级是否到 25、能否召唤 6 群。同图辅助的 I／II／III 看宝石提示。</aside>
-</section>
-<section id="boss">
-  <div class="sectionhead"><div><h2>首领先让小虫够得到</h2></div></div>
-  <ol class="steps">
-    <li><strong>靠近首领。</strong> 等大蚊子打出穿刺，让首领进入角色约 4 米内，小虫才有机会用剜除提取。进出危险圈优先躲机制。</li>
-    <li><strong>用魔侍开 <span class="inline-art"><span class="icon"><img width="48" height="48" src="./pain-offering.webp" alt=""></span><a href="https://poe2db.tw/cn/Pain_Offering">苦痛奉献</a></span>。</strong> <a href="https://poe2db.tw/cn/Rattling_Sceptre">罪孽权杖</a>自带<a href="https://poe2db.tw/cn/Skeletal_Warrior">魔侍武士</a>，前两只无基础精魂保留，可供奉献。把奉献骨刺放在大蚊子能吃到光环的位置。光环以尖刺为中心，范围 6 米，尖刺被打掉或超时后重放。</li>
-    <li><strong>减抗和增伤看伤害类型。</strong> 主轴是物理攻击、粉碎护甲与穿刺，元素要害降低的是元素抗性，别把它当这套物理主轴的增伤。</li>
-  </ol>
-  <article class="tile trial">
-    <h3>用已有装备免费对打一轮</h3>
-    <ol><li>先开 4 只大蚊子和虫群，记面板剩余精魂，再核对开到 5 只的实际费用。精魂不够就用 4 只测。</li><li>用现有装备，在同阶、同首领、词缀尽量一致的图里，分别用这套大蚊子加虫群和现有召唤配置各打一轮。从接战到击杀统一计时。</li><li>分别记击杀时间、复活等待或重召动作、角色与召唤物存活情况。看完再决定要不要花通货换装。</li></ol>
-  </article>
-</section>
-<footer id="sources">
-  <h2>查证来源</h2>
-  <ul>
-    <li><a href="https://poe2db.tw/cn/">流放 2 编年史简中站</a>。技能、辅助和装备配图来自编年史图鉴。逐项链接在对应卡片。</li>
-    <li><a href="https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide">PoE Vault · Lollash 与 GhazzyTV 的灵体驱炎使指南</a>。玩法参考。</li>
-    <li><a href="https://kami-labs.fr/en/path-of-exile-2/builds-path-of-exile-2/build-sorciere-demon-magus-impale-infernalist-saison-1-0/">Kami Labs · FIDISTI 12 月 18 日六灵体版</a>。参考穿刺和剜除用法。</li>
-  </ul>
-  <p>本站整理分享。技能、天赋和图标已对照列出的资料，推荐连法、换装收益和首领表现仍待国服实战验证。</p>
-</footer>
+    <p>图 B 还有一颗稀有蓝玉。作者选能量护盾上限、施法速度、在场范围和召唤物元素抗性，用各自缺项补齐即可。</p>
+  </section>
+  <section id="tree">
+    <h2>升华和 93 级天赋</h2>
+    <ul class="gear">
+      <li><strong><a href="https://poe2db.tw/cn/Vassal_of_KTash">科塔席家臣</a></strong><p>取得恶魔术士。</p></li>
+      <li><strong><a href="https://poe2db.tw/cn/Altered_Flesh">重塑身躯</a></strong><p>改变部分承伤去向，检查火抗与混沌抗。</p></li>
+      <li><strong><a href="https://poe2db.tw/cn/Beidats_Will">贝达特的意志</a></strong><p>用部分生命换精魂，帮助开足灵体。</p></li>
+      <li><strong><a href="https://poe2db.tw/cn/Beidats_Hand">贝达特之手</a></strong><p>用部分生命换能量护盾，和康复配合。12 月 18 日版放弃地狱猎犬。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=255s">原片 04:15</a></p></li>
+    </ul>
+    <figure>
+      <a href="./passive-tree.webp"><img src="./passive-tree.webp" alt="随片 PoB 的 93 级女巫普通天赋连线图，金色编号对应下方大点，青色 A、B、C 对应珠宝孔。" width="885" height="830"></a>
+      <figcaption>依据随片 PoB 与 Kami 同版天赋坐标重绘。点图可放大。A 英雄的悲歌，B 稀有蓝玉，C 苍白王谕。图中标出原始天赋名称，永恒珠宝变换结果按游戏提示核对。</figcaption>
+    </figure>
+    <details><summary>查看图中 22 个大点的国服名称</summary><ol class="node-list"><li><a href="https://poe2db.tw/cn/Insightfulness">洞察万物</a> <small>· Insightfulness</small></li><li><a href="https://poe2db.tw/cn/Illuminated_Crown">明光冠冕</a> <small>· Illuminated Crown</small></li><li><a href="https://poe2db.tw/cn/Melding">融合</a> <small>· Melding</small></li><li><a href="https://poe2db.tw/cn/Elemental_Force">元素之力</a> <small>· Elemental Force</small></li><li><a href="https://poe2db.tw/cn/Right_Hand_of_Darkness">黑暗的右臂</a> <small>· Right Hand of Darkness</small></li><li><a href="https://poe2db.tw/cn/Dampening_Shield">抑能护盾</a> <small>· Dampening Shield</small></li><li><a href="https://poe2db.tw/cn/Growing_Swarm">成群结队</a> <small>· Growing Swarm</small></li><li><a href="https://poe2db.tw/cn/Silent_Guardian">沉默卫士</a> <small>· Silent Guardian</small></li><li><a href="https://poe2db.tw/cn/Holy_Protector">神圣捍卫者</a> <small>· Holy Protector</small></li><li><a href="https://poe2db.tw/cn/Entropic_Incarnation">熵能化身</a> <small>· Entropic Incarnation</small></li><li><a href="https://poe2db.tw/cn/Lord_of_Horrors">惊怖主宰</a> <small>· Lord of Horrors</small></li><li><a href="https://poe2db.tw/cn/Vile_Mending">邪恶愈合</a> <small>· Vile Mending</small></li><li><a href="https://poe2db.tw/cn/Restless_Dead">无宁之众</a> <small>· Restless Dead</small></li><li><a href="https://poe2db.tw/cn/Enhanced_Barrier">强化圣盾</a> <small>· Enhanced Barrier</small></li><li><a href="https://poe2db.tw/cn/Expendable_Army">敢死大军</a> <small>· Expendable Army</small></li><li><a href="https://poe2db.tw/cn/Bringer_of_Order">秩序使者</a> <small>· Bringer of Order</small></li><li><a href="https://poe2db.tw/cn/Armed_Force">武装力量</a> <small>· Armed Force</small></li><li><a href="https://poe2db.tw/cn/Raw_Power">原始力量</a> <small>· Raw Power</small></li><li><a href="https://poe2db.tw/cn/Firestarter">引火</a> <small>· Firestarter</small></li><li><a href="https://poe2db.tw/cn/Relentless_Fallen">无情陨落</a> <small>· Relentless Fallen</small></li><li><a href="https://poe2db.tw/cn/Crystalline_Flesh">结晶之躯</a> <small>· Crystalline Flesh</small></li><li><a href="https://poe2db.tw/cn/Patient_Barrier">坚忍屏障</a> <small>· Patient Barrier</small></li></ol></details>
+    <p>优先核对惊怖主宰的保留效能和珠宝孔是否正确。图是终局分配，升华先后与过渡点法可按当前装备调整。<a href="https://kami-labs.fr/wp-content/uploads/poe2-builds/BUILD-1369/tree-viewer.html?embed=1&amp;lang=en">打开 Kami 同版交互天赋</a>。</p>
+  </section>
+  <section id="boss">
+    <h2>刷图走位，打首领先放奉献</h2>
+    <ol>
+      <li><strong>普通怪群。</strong> 维持主武器组，走进召唤物能接敌的位置，再继续走向下一群；让恶魔术士和召唤军队出手。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=450s">原片 07:30</a></li>
+      <li><strong>首领开怪。</strong> 先用苦痛奉献，让灵体叠穿刺。站到虫群能接近首领的位置，危险地面和高伤技能优先躲；靠近后由虫群提取穿刺。奉献结束或骨刺被打掉时找安全位置续上。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=239s">原片 03:59</a> <a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=450s">原片 07:30</a></li>
+      <li><strong>护盾掉下去。</strong> 拉开并用康复，等能量护盾恢复再回去。魔侍风暴法师会参与挂感电。</li>
+    </ol>
+    <p class="credit">补充核对：作者把穿刺提取后的清怪效果称为爆炸。<a href="https://poe2db.tw/cn/Version_1.0.0">1.0 版本说明</a>注明爆炸涉及目标中毒，别把每次提取都当成必定爆炸。连法和打法依据作者演示与配装整理，站内未做国服服务器实战复演。</p>
+  </section>
+  <section id="spirit">
+    <h2>六只灾疫收割者精魂试算</h2>
+    <p>所有数值都从当前主武器组面板抄。先开虫群、怒灵和功能召唤，再填除灾疫收割者外的已占精魂；每只灵体费用填各项保留效能生效后的实值。开满后在游戏里确认数量。</p>
+    <form id="calculator" class="card" novalidate autocomplete="off">
+      <div class="inputs">
+        <label>总精魂<input id="total" type="number" min="0" step="1" required inputmode="numeric"></label>
+        <label>其他技能已占精魂<input id="reserved" type="number" min="0" step="1" required inputmode="numeric"></label>
+        <label>每只灾疫收割者实耗<input id="each" type="number" min="1" step="1" required inputmode="numeric"></label>
+      </div>
+      <p id="result" role="status">目标 6 只。填完三项后显示结果。</p>
+      <button type="reset">清空</button>
+    </form>
+  </section>
+  <footer id="sources">
+    <h2>作者与查证来源</h2>
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=eZG2C1NV4bw">FIDISTI 原视频</a> · <a href="https://pobb.in/xFi29cR8bdMc">随片 93 级 PoB</a> · <a href="https://poe.ninja/poe2/pob/2f1fb">同版 poe.ninja 预览</a>。</li>
+      <li><a href="https://kami-labs.fr/en/path-of-exile-2/builds-path-of-exile-2/build-sorciere-demon-magus-impale-infernalist-saison-1-0/">Kami Labs 12 月 18 日更新</a> · <a href="https://kami-labs.fr/wp-content/uploads/poe2-builds/BUILD-1369/equipment-grid.html?embed=1&amp;lang=en">装备表</a> · <a href="https://kami-labs.fr/wp-content/uploads/poe2-builds/BUILD-1369/tree-viewer.html?embed=1&amp;lang=en">天赋图</a>。PoB 原始导出补足了文章未列的重塑身躯、戒指 +1 上限和珠宝种子。</li>
+      <li><a href="https://poe2db.tw/cn/">流放 2 编年史简中图鉴</a>用于对照国服名、机制和图标。游戏图标来自编年史；天赋图按公开配置重绘。</li>
+    </ul>
+    <p>原流派与视频归 FIDISTI，原文章和公开配装展示归 Kami Labs。本站仅做整理分享。</p>
+  </footer>
 </main>
 <script>
 (() => {
-  const ids = ['total', 'swarm', 'other', 'each'];
   const form = document.getElementById('calculator');
-  const input = ids.map(id => document.getElementById(id));
-  const put = (id, value) => { document.getElementById(id).textContent = value; };
-  const error = document.getElementById('error');
-  const fmt = (n) => n.toLocaleString('zh-CN');
-  function calculate() {
-    const values = input.map(field => field.valueAsNumber);
-    const badField = input.findIndex((field, i) =>
-      !field.value.trim() || !Number.isSafeInteger(values[i]) || values[i] < (i === 3 ? 1 : 0));
-    input.forEach((field, i) => field.setAttribute('aria-invalid', String(i === badField)));
-    if (badField !== -1 || !Number.isSafeInteger(values[1] + values[2] + 5 * values[3])) {
-      error.hidden = false;
-      error.textContent = badField === 3 ? '每只实际保留请填大于 0 的整数。' : badField < 0 ? '数字过大，请按游戏面板填写。' : '总精魂、虫群和其他占用请填 0 或正整数。';
-      for (const id of ['count', 'rest', 'short', 'budget']) put(id, '—');
-      put('math', '填写完整后会重新计算。');
+  const fields = ['total', 'reserved', 'each'].map(id => document.getElementById(id));
+  const result = document.getElementById('result');
+  const target = 6;
+  function update() {
+    const values = fields.map(input => input.valueAsNumber);
+    const invalid = values.map((number, index) =>
+      !Number.isSafeInteger(number) || number < (index === 2 ? 1 : 0));
+    fields.forEach((input, index) => input.setAttribute('aria-invalid',
+      String(input.validity.badInput || (input.value !== '' && invalid[index]))));
+    if (fields.some(input => input.getAttribute('aria-invalid') === 'true')) {
+      result.textContent = '请填有效整数，每只灵体实耗至少为 1。';
       return;
     }
-    const [total, swarm, other, each] = values;
-    const remaining = total - swarm - other;
-    const fifth = 5 * each - remaining;
-    const budget = Math.max(0, remaining);
-    const count = Math.floor(budget / each);
-    const limit = Math.floor(budget / 5);
-    error.hidden = remaining >= 0;
-    error.textContent = remaining < 0 ? '虫群与其他开销已超总精魂 ' + fmt(-remaining) + '。' : '';
-    put('count', count + ' 只');
-    put('rest', remaining < 0 ? '差 ' + fmt(-remaining) : fmt(budget % each));
-    put('short', fifth <= 0 ? '可开' : fmt(fifth));
-    put('budget', fmt(budget));
-    put('math', remaining < 0 ? '先降低既有保留，再计算能开几只。' :
-      '精魂总保留上限 ' + fmt(total) + '。扣除虫群 ' + fmt(swarm) + '、其他 ' + fmt(other) + ' 后，灵体可用 ' + fmt(budget) + '。' +
-      (limit > 0 ? '想开 5 只，每只实际保留最多 ' + fmt(limit) + '。' : '现有预算不足以给 5 只各分配至少 1 点精魂。'));
+    if (fields.some(input => input.value === '')) {
+      result.textContent = '目标 6 只。填完三项后显示结果。';
+      return;
+    }
+    const [total, reserved, each] = values;
+    const needed = reserved + target * each;
+    if (!Number.isSafeInteger(needed)) {
+      result.textContent = '数值过大，请核对技能面板。';
+      return;
+    }
+    const available = total - reserved;
+    if (available < 0) {
+      result.textContent = '其他技能已超出总精魂 ' + (-available) + ' 点。';
+      return;
+    }
+    const count = Math.floor(available / each);
+    const margin = total - needed;
+    result.textContent = '预算可支持 ' + count + ' 只。' +
+      (margin >= 0 ? '开 6 只后剩余 ' + margin + ' 点精魂。' : '开 6 只还差 ' + (-margin) + ' 点精魂。');
   }
-  form.addEventListener('input', calculate);
-  form.addEventListener('reset', () => requestAnimationFrame(calculate));
+  form.addEventListener('input', update);
+  form.addEventListener('reset', () => requestAnimationFrame(update));
   form.addEventListener('submit', event => event.preventDefault());
-  calculate();
+  update();
 })();
 </script>
 </body>
