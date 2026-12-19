@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-poe-surface="currency" data-theme="dark">
 <head>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("poe.theme")==="light"?"light":"dark"}catch{}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="流放之路 2 国服 1.0 瓦尔克拉斯征服者高价值通货图鉴：按神圣石 D 排序，点击查看获取路线、刷法步骤、门票来源，支持本地手填报价与成本。" />
   <link rel="icon" href="/poe2/favicon.svg?v=gold" type="image/svg+xml">
-  <title>高价值通货图鉴 · 流放之路 2 国服</title>
+  <title>高价值通货图鉴 · 流放刷宝玩法攻略</title>
   <link rel="stylesheet" href="./style.css?v=5aa0bae57c" />
-<link rel="stylesheet" href="/poe2/site-nav.css?v=ff92e5b0c1">
+<link rel="stylesheet" href="/poe2/site-nav.css?v=417b5fd2e8">
 <script src="/poe2/site-nav.js?v=56d1f6f42c"></script>
 </head>
 <body class="poe-currency">
@@ -35,6 +36,7 @@
       </div>
       <button type="button" class="icon-btn" id="refreshBtn">↻ 刷新</button>
     </div>
+    <time id="currency-quote-time" class="poe-quote-time" hidden></time>
     <div id="quickShelf"></div>
     <div class="command-bar" role="region" aria-label="检索与筛选">
       <div class="search-box">
@@ -234,7 +236,7 @@
     <p class="rune-note">只查图鉴已收录的组合。铭文从左到右看，已有的一格也算槽位。引爆前先看游戏里的奖励预览。</p>
   </dialog>
   <script src="../reference-prices.js" defer></script>
-  <script src="./app.js?v=3aa72a19a1" defer></script>
+  <script src="./app.js?v=c357c406b7" defer></script>
   <dialog id="convertQuote" aria-labelledby="fxTitle">
     <div class="rune-head">
       <div><small id="fxItem"></small><h2 id="fxTitle">折成神圣石</h2></div>

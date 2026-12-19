@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-poe-surface="market" data-theme="dark">
 <head>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("poe.theme")==="light"?"light":"dark"}catch{}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="流放之路 2 国服刷法攻略与收益试算看板：查看最近大家在刷什么、填写宝石与门票价格，以及路线成本收益参考。" />
   <link rel="icon" href="/poe2/favicon.svg?v=gold" type="image/svg+xml">
-  <title>最近大家在刷什么 · 国服刷法攻略与收益试算</title>
+  <title>社区刷法 · 流放刷宝玩法攻略</title>
   <link rel="stylesheet" href="./style.css" />
   <link rel="stylesheet" href="./guide.css" />
-<link rel="stylesheet" href="/poe2/site-nav.css?v=ff92e5b0c1">
+<link rel="stylesheet" href="/poe2/site-nav.css?v=417b5fd2e8">
 <script src="/poe2/site-nav.js?v=56d1f6f42c"></script>
 </head>
 <body class="poe-market">
@@ -20,9 +21,9 @@
       <a data-poe-tab="home" href="/poe2/">首页</a>
       <a data-poe-tab="gems" href="/poe2/?view=gems">宝石</a>
       <a data-poe-tab="currency" href="/poe2/currency/">通货</a>
-      <a data-poe-tab="community" href="/poe2/market/?view=community" aria-current="page">刷法</a>
-      <a data-poe-tab="market" href="/poe2/market/?view=market">行情</a>
-      <a data-poe-tab="routes" href="/poe2/market/?view=routes">收益</a>
+      <a data-poe-tab="community" href="/poe2/market/?view=community" aria-current="page" id="tab-community" data-board-view="community" aria-controls="panel-community">刷法</a>
+      <a data-poe-tab="market" href="/poe2/market/?view=market" id="tab-market" data-board-view="market" aria-controls="panel-market">行情</a>
+      <a data-poe-tab="routes" href="/poe2/market/?view=routes" id="tab-routes" data-board-view="routes" aria-controls="panel-routes">收益</a>
     </nav>
     <button type="button" id="themeToggle" class="poe-nav__theme" hidden>☀ 浅色</button>
   </div>
@@ -31,9 +32,10 @@
     <div class="topbar-inner">
       <div class="title-group">
         <div class="title-row">
-          <h1 class="site-title">最近大家在刷什么</h1>
+          <h1 class="site-title poe-page-title" id="boardTitle">社区刷法</h1>
           <span class="league-pill" id="leaguePill" hidden></span>
         </div>
+        <p id="boardCount" class="poe-board-count" hidden></p>
         <div class="meta-sub" id="boardMeta" aria-live="polite">正在读取国服刷法攻略与收益试算…</div>
       </div>
 
@@ -46,29 +48,14 @@
       </div>
     </div>
 
-    <nav class="tab-bar-wrap" aria-label="看板视图">
-      <div class="tab-bar" role="tablist">
-        <button type="button" role="tab" id="tab-community" class="tab-btn" data-view="community" aria-selected="true" aria-controls="panel-community">
-          <span>刷法攻略</span>
-          <span class="tab-cnt num" id="cnt-community">—</span>
-        </button>
-        <button type="button" role="tab" id="tab-market" class="tab-btn" data-view="market" aria-selected="false" aria-controls="panel-market" tabindex="-1">
-          <span>我的报价</span>
-          <span class="tab-cnt num" id="cnt-market">—</span>
-        </button>
-        <button type="button" role="tab" id="tab-routes" class="tab-btn" data-view="routes" aria-selected="false" aria-controls="panel-routes" tabindex="-1">
-          <span>刷图收益</span>
-          <span class="tab-cnt num" id="cnt-routes">—</span>
-        </button>
-      </div>
-    </nav>
+
   </header>
 
   <main class="main-wrap">
     <div id="globalAlerts" class="alerts-stack" aria-live="polite"></div>
 
     <!-- Panel 1: 刷法攻略 -->
-    <section id="panel-community" class="view-panel" role="tabpanel" aria-labelledby="tab-community">
+    <section id="panel-community" class="view-panel" aria-labelledby="boardTitle">
       <div class="view-head">
         <div class="view-head-text">
           <span class="mode-badge" id="communityModeBadge" hidden></span>
@@ -99,7 +86,7 @@
     </section>
 
     <!-- Panel 2: 我的报价 -->
-    <section id="panel-market" class="view-panel" role="tabpanel" aria-labelledby="tab-market" hidden>
+    <section id="panel-market" class="view-panel" aria-labelledby="boardTitle" hidden>
       <div id="rateStrip" class="rate-strip" hidden aria-label="当前汇率速览"></div>
 
       <div class="toolbar market-toolbar">
@@ -120,13 +107,17 @@
         按自填卖价排序。填崇高石价格时，再到「汇率」填 1 神圣石值多少崇高石。D 神圣石 · E 崇高石
       </p>
 
+      <p class="poe-reference-intro">站内参考估价供查价。收益试算用我的手填价，保存在本机。
+        <a href="/poe2/?view=gems">去宝石图鉴查参考价</a> · <a href="/poe2/currency/">去通货图鉴查参考价</a>
+        <time id="boardReferenceTime" hidden></time>
+      </p>
       <div id="marketContent" class="panel-body"></div>
     </section>
 
     <!-- Panel 3: 刷图收益 -->
-    <section id="panel-routes" class="view-panel" role="tabpanel" aria-labelledby="tab-routes" hidden>
+    <section id="panel-routes" class="view-panel" aria-labelledby="boardTitle" hidden>
       <div class="disclaimer-box" role="note">
-        <strong>十轮按自填单价估算，未计库存和滑价。</strong>
+        <strong>十轮成本与时薪只按手填价估算。参考票费另列。</strong>
         <span><a href="?view=market">先填买卖价</a>。时薪按旧版掉率、耗时和自填卖价估算，扣掉门票，未计其他掉落和沿途开销。<a href="/poe2/?view=efficiency">记录我的实刷收益 ↗</a></span>
       </div>
 
@@ -143,9 +134,11 @@
     </div>
   </footer>
 
+  <script src="/poe2/reference-prices.js" defer></script>
+  <script src="/poe2/market/reference-view.js?v=468465f3e7" data-items="./reference-items.json?v=bccfa0d01b" defer></script>
   <script src="./edition.js" defer></script>
   <script src="./personal-prices.js" defer></script>
   <script src="./guide.js" defer></script>
-  <script src="./app.js?v=12f6d5cdbf" defer></script>
+  <script src="./app.js?v=d2b63c59dd" defer></script>
 </body>
 </html>

@@ -96,3 +96,80 @@ body.poe-currency .drawer-backdrop { z-index: 60; }
   .poe-nav__brand { font-size: 16px; gap: 6px; }
   .poe-nav__brand img { width: 26px; height: 26px; flex-basis: 26px; }
 }
+
+/* Match the board to the same warm palette as the reference catalogues. */
+html[data-poe-surface="market"] {
+  --bg: var(--pn-bg);
+  --bg-card: var(--pn-panel);
+  --bg-elevated: var(--pn-selected);
+  --bg-input: var(--pn-panel);
+  --text: var(--pn-text);
+  --text-2: var(--pn-muted);
+  --text-3: var(--pn-muted);
+  --border: var(--pn-line);
+  --border-strong: var(--pn-line);
+  --gold: var(--pn-gold);
+  --gold-bright: var(--pn-gold);
+  --gold-bg: var(--pn-selected);
+  --accent: var(--pn-focus);
+  --ink: #251b10;
+  --bar: var(--pn-bg);
+}
+html[data-poe-surface="market"][data-theme="light"] { --ink: #fff7e7; }
+html[data-poe-surface], html[data-poe-surface] body { overflow-x: clip; }
+.poe-market .topbar, .poe-currency .topbar { border-bottom-color: var(--pn-line); }
+.poe-market .topbar-inner, .poe-market .main-wrap { max-width: 1240px; }
+body .poe-page-title, body.poe-market .poe-page-title {
+  font: 800 clamp(24px, 3vw, 32px)/1.2 system-ui, "Microsoft YaHei", sans-serif;
+  letter-spacing: -.02em;
+}
+.poe-market .poe-board-count {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--pn-gold);
+}
+.poe-market .refresh-btn, .poe-market .gd-dialog select {
+  background: var(--pn-panel);
+  color: var(--pn-text);
+  border-color: var(--pn-line);
+}
+.poe-market .gd-dialog select { border: 1px solid var(--pn-line); border-radius: 6px; padding: 6px; }
+.poe-quote-time {
+  display: block;
+  max-width: 1240px;
+  margin: 0 auto 6px;
+  padding-inline: 16px;
+  color: var(--pn-gold);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.poe-market .poe-reference-intro {
+  color: var(--pn-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 6px 0 13px;
+  overflow-wrap: anywhere;
+}
+.poe-market .poe-reference-intro time { display: block; color: var(--pn-gold); }
+.poe-market .poe-quote-reference { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--pn-gold); }
+.poe-market .poe-quote-reference.is-missing { color: var(--pn-muted); }
+.poe-market .poe-route-reference {
+  margin: 4px 0;
+  padding: 7px 10px;
+  color: var(--pn-text);
+  background: var(--pn-selected);
+  border: 1px solid var(--pn-line);
+  border-radius: 6px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.poe-market .poe-route-reference strong { color: var(--pn-gold); white-space: nowrap; }
+
+.poe-market .seg-group { background: var(--pn-panel); }
+.poe-market .seg-btn.active, .poe-market .filter-pill.active {
+  color: var(--pn-gold);
+  background: var(--pn-selected);
+  border-color: var(--pn-line);
+  box-shadow: inset 0 -2px var(--pn-gold);
+}

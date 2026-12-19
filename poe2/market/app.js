@@ -34,17 +34,13 @@
   const globalAlertsEl = document.getElementById('globalAlerts');
   const footerSourceEl = document.getElementById('footerSource');
 
-  const tabButtons = Array.from(document.querySelectorAll('.tab-btn[data-view]'));
+  const tabButtons = Array.from(document.querySelectorAll('.poe-nav [data-board-view]'));
   const panels = {
     community: document.getElementById('panel-community'),
     market: document.getElementById('panel-market'),
     routes: document.getElementById('panel-routes')
   };
-  const tabCounts = {
-    community: document.getElementById('cnt-community'),
-    market: document.getElementById('cnt-market'),
-    routes: document.getElementById('cnt-routes')
-  };
+  const boardCount = document.getElementById('boardCount');
 
   // Community refs
   const communityModeBadgeEl = document.getElementById('communityModeBadge');
@@ -236,12 +232,6 @@
     window.Poe2Nav.marketView(next);
     if (document.querySelector('.gd-dialog[open]')) document.querySelector('.gd-dialog-close')?.click();
 
-    for (const btn of tabButtons) {
-      const active = btn.dataset.view === next;
-      btn.setAttribute('aria-selected', String(active));
-      btn.tabIndex = active ? 0 : -1;
-    }
-
     for (const key of VALID_VIEWS) {
       panels[key].hidden = key !== next;
     }
@@ -253,25 +243,16 @@
     renderAll();
   }
 
-  tabButtons.forEach((btn, idx) => {
-    btn.addEventListener('click', () => {
-      setView(btn.dataset.view);
+  for (const link of tabButtons) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      setView(link.dataset.boardView);
     });
-    btn.addEventListener('keydown', (ev) => {
-      let nextIdx = -1;
-      if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
-      else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
-      else if (ev.key === 'Home') nextIdx = 0;
-      else if (ev.key === 'End') nextIdx = tabButtons.length - 1;
-      if (nextIdx >= 0) {
-        ev.preventDefault();
-        tabButtons[nextIdx].focus();
-        setView(tabButtons[nextIdx].dataset.view);
-      }
-    });
-  });
+  }
 
   window.addEventListener('popstate', () => {
+    state.archive = new URLSearchParams(location.search).get('season') === 'history';
     setView(readViewFromLocation(), { syncUrl: false });
   });
 
@@ -364,6 +345,7 @@
 
       const priorSeason = state.board?.season;
       state.board = normalizeBoard(data);
+      window.Poe2BoardReferences.load(state.board.season ? state.board.league : null, renderAll);
       state.error = null;
       state.loading = false;
       if (priorSeason !== undefined && priorSeason !== state.board.season) document.querySelector('.gd-dialog-close')?.click();
@@ -372,6 +354,7 @@
       if (seq !== requestSeq) return;
       state.loading = false;
       verifiedBoard = null;
+      window.Poe2BoardReferences.load(null, renderAll);
       state.error = describeFetchError(err, httpStatus);
       if (state.board) {
         const b=state.board;
@@ -405,10 +388,26 @@
 
   /* ===== Header & Global Alerts ===== */
   function renderHeader() {
-    const titles = { community:state.archive?'历史刷法参考':'最近大家在刷什么', market:'我的宝石与门票报价', routes:'刷一轮要花多少' };
+    const titles = { community: state.archive ? '历史刷法参考' : '社区刷法', market: '行情与我的报价', routes: '刷图收益' };
     document.querySelector('.site-title').textContent = titles[state.view];
-    document.title = titles[state.view] + ' · 流放 2 刷图研究';
+    document.title = titles[state.view] + ' · 流放刷宝玩法攻略';
     const b = state.board;
+    boardCount.hidden = !b;
+    const referenceTime = document.getElementById('boardReferenceTime');
+    const sample = window.Poe2BoardReferences.stamp();
+    referenceTime.hidden = !sample;
+    if (sample) {
+      referenceTime.dateTime = sample;
+      referenceTime.textContent = '参考估价采集于 ' + window.Poe2BoardReferences.time(sample);
+    }
+    if (b) {
+      const counts = {
+        community: state.archive ? b.archives.length + ' 条历史刷法' : b.community.length + ' 条社区刷法',
+        market: b.quotes.length + ' 项可填报价',
+        routes: b.routes.length + ' 条收益路线'
+      };
+      boardCount.textContent = counts[state.view];
+    }
 
     refreshBtn.disabled = state.refreshing;
     refreshBtn.classList.toggle('is-loading', state.refreshing);
@@ -430,14 +429,8 @@
       }
       footerSourceEl.textContent = b.source ? `报价方式：${b.source}` : '';
 
-      tabCounts.community.textContent = String(b.community.length);
-      tabCounts.market.textContent = String(b.quotes.length);
-      tabCounts.routes.textContent = String(b.routes.length);
     } else if (state.loading) {
       boardMetaEl.textContent = '正在读取攻略数据…';
-      tabCounts.community.textContent = '—';
-      tabCounts.market.textContent = '—';
-      tabCounts.routes.textContent = '—';
     } else {
       boardMetaEl.textContent = '暂未获取到数据 · 可点击右侧刷新重试';
     }
@@ -797,7 +790,7 @@
       if (parts.length > 0) {
         chip.appendChild(el('span', 'rate-nums num', parts.join(' / ')));
       } else {
-        chip.appendChild(el('span', 'rate-meta', '暂无报价'));
+        chip.appendChild(el('span', 'rate-meta', '未手填'));
       }
       const st = STATE_META[normalizeState(r.state)];
       if (st) {
@@ -845,6 +838,19 @@
       subline.appendChild(el('span', 'num', `${tStr} 北京`));
     }
     info.appendChild(subline);
+    if (normKind === 'gem' || normKind === 'ticket') {
+      const reference = window.Poe2BoardReferences.value(normKind, q.name, q.id);
+      if (reference && reference.amount !== null) {
+        const link = el('a', 'poe-quote-reference', '参考估价 ' + window.Poe2BoardReferences.amount(reference.amount));
+        link.href = reference.href;
+        link.title = '采集于 ' + window.Poe2BoardReferences.time(reference.asOf);
+        info.appendChild(link);
+      } else if (reference) {
+        const link = el('a', 'poe-quote-reference is-missing', '去图鉴查参考价');
+        link.href = reference.href;
+        info.appendChild(link);
+      }
+    }
 
     itemCell.appendChild(info);
     row.appendChild(itemCell);
@@ -853,7 +859,7 @@
     const primaryCell = el('div', 'quote-val-cell quote-val-primary');
     if (isFiniteNum(q.sellD)) {
       primaryCell.appendChild(el('div', 'quote-primary is-d num', `${fmtNum(q.sellD, 2)} D`));
-      primaryCell.appendChild(el('span', 'quote-subval', '折 D 价'));
+      primaryCell.appendChild(el('span', 'quote-subval', '手填折 D'));
     } else if (isFiniteNum(q.bid) || isFiniteNum(q.ask)) {
       const rawVal = isFiniteNum(q.bid) ? q.bid : q.ask;
       const rawType = normState === 'invalid' ? '异常原币' : (isFiniteNum(q.bid) ? '即卖原币' : '买入原币');
@@ -861,14 +867,14 @@
       primaryCell.appendChild(el('div', `quote-primary ${unitCls} num`.trim(), fmtPriceWithUnit(rawVal, unit)));
       primaryCell.appendChild(el('span', 'quote-subval', `${rawType} · 未折 D`));
     } else {
-      primaryCell.appendChild(el('div', 'quote-primary is-missing', '暂无报价'));
+      primaryCell.appendChild(el('div', 'quote-primary is-missing', '未手填'));
       primaryCell.appendChild(el('span', 'quote-subval', '未折 D'));
     }
     row.appendChild(primaryCell);
 
     // Col 3: Bid (即卖价)
     const bidCell = el('div', 'quote-val-cell quote-val-bid');
-    bidCell.appendChild(el('span', 'mobile-label', '立即卖出'));
+    bidCell.appendChild(el('span', 'mobile-label', '手填卖出'));
     if (isFiniteNum(q.bid)) {
       bidCell.appendChild(el('div', 'quote-price num', fmtPriceWithUnit(q.bid, unit)));
       bidCell.appendChild(
@@ -876,13 +882,13 @@
       );
     } else {
       bidCell.appendChild(el('div', 'quote-price is-muted num', '—'));
-      bidCell.appendChild(el('span', 'quote-subval', '无即卖单'));
+      bidCell.appendChild(el('span', 'quote-subval', '未填卖出'));
     }
     row.appendChild(bidCell);
 
     // Col 4: Ask (买入成本)
     const askCell = el('div', 'quote-val-cell quote-val-ask');
-    askCell.appendChild(el('span', 'mobile-label', '买入成本'));
+    askCell.appendChild(el('span', 'mobile-label', '手填买入'));
     if (isFiniteNum(q.ask)) {
       askCell.appendChild(el('div', 'quote-price num', fmtPriceWithUnit(q.ask, unit)));
       askCell.appendChild(
@@ -890,7 +896,7 @@
       );
     } else {
       askCell.appendChild(el('div', 'quote-price is-muted num', '—'));
-      askCell.appendChild(el('span', 'quote-subval', '无卖单'));
+      askCell.appendChild(el('span', 'quote-subval', '未填买入'));
     }
     row.appendChild(askCell);
 
@@ -1023,9 +1029,9 @@
     const table = el('div', 'quote-table');
     const head = el('div', 'quote-head');
     head.appendChild(el('div', '', `物品（共 ${filtered.length} 项）`));
-    head.appendChild(el('div', 'col-num', '折 D / 估值'));
-    head.appendChild(el('div', 'col-num', '立即卖出'));
-    head.appendChild(el('div', 'col-num', '买入成本'));
+    head.appendChild(el('div', 'col-num', '手填折 D'));
+    head.appendChild(el('div', 'col-num', '手填卖出'));
+    head.appendChild(el('div', 'col-num', '手填买入'));
     head.appendChild(el('div', '', '状态与说明'));
     table.appendChild(head);
 
@@ -1092,6 +1098,23 @@
     const rphText = hasSec ? `约 ${(3600 / r.seconds).toFixed(1)} 轮/时` : '';
     metrics.appendChild(buildRouteMetric('参考耗时', fmtDuration(r.seconds), !hasSec, rphText));
     card.appendChild(metrics);
+    if (!isFiniteNum(r.costD)) {
+      for (const option of r.options || []) {
+        const estimate = window.Poe2BoardReferences.ticketCost(option);
+        if (!estimate) continue;
+        const line = el('p', 'poe-route-reference');
+        line.append(el('strong', '', '参考票费约 ' + window.Poe2BoardReferences.amount(estimate.total)));
+        line.append(' · ' + option.label + '（');
+        estimate.items.forEach((item, index) => {
+          if (index) line.append(' + ');
+          const link = el('a', '', item.name + ' × ' + item.quantity);
+          link.href = item.href;
+          line.append(link);
+        });
+        line.append('） · ' + window.Poe2BoardReferences.time(estimate.asOf));
+        card.appendChild(line);
+      }
+    }
 
     // Footer: inputs & note
     const inputs = cleanStr(r.inputs);
@@ -1164,7 +1187,7 @@
 
     routesSummaryBarEl.hidden = false;
     routesSummaryBarEl.textContent = '共 ' + routes.length + ' 条路线 · ' + routes.filter(r=>isFiniteNum(r.costD)).length
-      + ' 条可算票价 · ' + (ranked.length ? ranked.length + ' 条可估时薪' : '暂无可复算时薪，先看购票成本与卖票参考');
+      + ' 条已填价可算成本 · ' + (ranked.length ? ranked.length + ' 条可估时薪' : '填入实际报价后可试算');
 
     if (ranked.length > 0) {
       routesContentEl.appendChild(

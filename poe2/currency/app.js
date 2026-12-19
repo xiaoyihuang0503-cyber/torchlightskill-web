@@ -219,6 +219,7 @@
 
   /* ===== State ===== */
   const state = {
+    publicQuoteAsOf: null,
     loading: true,
     error: null,
     season: '',
@@ -1276,9 +1277,11 @@
       state.nowMs = Date.now();
       state.checkedAt = cleanStr(data.checkedAt);
       state.cacheStatus = cleanStr(data.privateState);
+      state.publicQuoteAsOf = null;
       if (!state.cacheStatus && window.Poe2ReferencePrices) {
         const prices = await window.Poe2ReferencePrices.load(data.season);
         if (seq !== loadSeq) return;
+        if (prices && Object.keys(prices.currency || {}).length) state.publicQuoteAsOf = prices.asOf;
         if (prices) for (const item of data.items) {
           item.sellD = window.Poe2ReferencePrices.value(prices, 'currency', item.id);
           item.costD = null;
@@ -1385,6 +1388,16 @@
   }
 
   function renderHeaderMeta() {
+    const quoteTime = document.getElementById('currency-quote-time');
+    if (quoteTime) {
+      const age = Date.now() - Date.parse(state.publicQuoteAsOf);
+      const visible = state.seasonValid && age >= 0 && age < PRICE_TTL_MS;
+      quoteTime.hidden = !visible;
+      if (visible) {
+        quoteTime.dateTime = state.publicQuoteAsOf;
+        quoteTime.textContent = '参考估价采集于 ' + window.Poe2ReferencePrices.time(state.publicQuoteAsOf);
+      }
+    }
     if (state.error && !state.items.length) {
       els.seasonTag.textContent = '数据未就绪';
       els.seasonTag.classList.add('is-invalid');
@@ -1586,7 +1599,7 @@
       } else {
         const parts = ['参考估价'];
         const ageText = window.Poe2ReferencePrices?.time(pricing.asOfMs) || formatAgeShort(pricing.ageMs);
-        if (ageText) parts.push(ageText);
+        if (ageText && !state.publicQuoteAsOf) parts.push(ageText);
         if (pricing.effectiveCostD !== null) {
           parts.push((pricing.costSource === 'materials' ? '备料 ' : '成本 ') + fmtD(pricing.effectiveCostD));
         }
