@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN" id="top" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灾疫收割者与饕餮虫群 · 流放之路 2</title>
+<link rel="icon" href="/poe2/favicon.svg?v=gold" type="image/svg+xml">
+
+<link rel="stylesheet" href="/poe2/gem-theme.css">
+
+<link rel="stylesheet" href="/poe2/builds/builds.css">
+
+<style>
+  .mosquito .guide section { padding-block: 20px; border-bottom: 1px solid var(--border); }
+  .mosquito .hero, .mosquito .duo, .mosquito .node-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .mosquito .hero { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .mosquito .hero-art { display: flex; gap: 10px; }
+  .mosquito .icon { display: inline-flex; flex: none; vertical-align: middle; }
+  .mosquito .icon img { width: 42px; height: 42px; object-fit: contain; }
+  .mosquito .hero-art img { width: 64px; height: 64px; }
+  .mosquito .tile, .mosquito .gem-grid details, .mosquito aside, .mosquito .steps > li {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px;
+  }
+  .mosquito aside, .mosquito .trial { margin-top: 14px; }
+  .mosquito .tile h3 { margin-top: 0; }
+  .mosquito .tile ol { margin: 0; padding-inline-start: 1.4em; }
+  .mosquito .gem-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .mosquito .gem-title > span:last-child, .mosquito .small-name { color: var(--text-2); font-size: .85rem; font-weight: normal; }
+  .mosquito .gem-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; gap: 8px; }
+  .mosquito .gem-grid details { padding: 0; }
+  .mosquito .gem-grid summary { display: grid; align-content: start; gap: 5px; position: relative; min-height: 132px; padding: 10px; cursor: pointer; list-style: none; line-height: 1.4; }
+  .mosquito .gem-grid summary::-webkit-details-marker { display: none; }
+  .mosquito .gem-grid summary::after { content: '+'; position: absolute; right: 10px; top: 10px; color: var(--gold); }
+  .mosquito details[open] summary::after { content: '−'; }
+  .mosquito .gem-body { padding: 0 10px 12px; font-size: .9rem; overflow-wrap: anywhere; }
+  .mosquito .inline-art { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; max-width: 100%; }
+  .mosquito .inline-art img { width: 25px; height: 25px; }
+  .mosquito .steps { padding-inline-start: 1.6em; }
+  .mosquito .node-list { list-style: none; padding: 0; }
+  .mosquito .node-list li { margin: 0; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .mosquito .inputs, .mosquito .readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+  .mosquito .inputs label, .mosquito .readout span { color: var(--text-2); font-size: .9rem; }
+  .mosquito .inputs input, .mosquito .readout div { background: var(--bg-input); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 6px 8px; }
+  .mosquito .inputs input { display: block; width: 100%; min-width: 0; margin-top: 4px; font: inherit; color: var(--text); }
+  .mosquito .readout { margin-top: 12px; }
+  .mosquito .readout strong { display: block; color: var(--gold); font-size: 1.25rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .mosquito #error { color: var(--warn); font-weight: 700; }
+  .mosquito input[aria-invalid="true"] { border-color: var(--warn); }
+  .mosquito #reset { background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 5px 10px; font: inherit; color: var(--text); cursor: pointer; }
+  .mosquito summary:focus-visible, .mosquito input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 690px) {
+    .mosquito .hero h1 span { display: block; }
+    .mosquito .hero-art { flex-direction: column; gap: 3px; }
+    .mosquito .hero-art img { width: 44px; height: 44px; }
+    .mosquito .duo, .mosquito .node-list { grid-template-columns: 1fr; }
+    .mosquito .gem-grid, .mosquito .inputs, .mosquito .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mosquito .gem-grid summary { min-height: 110px; }
+  }
+</style>
+<meta name="robots" content="noindex, follow">
+<link rel="stylesheet" href="/poe2/site-nav.css?v=417b5fd2e8">
+<script src="/poe2/site-nav.js?v=56d1f6f42c"></script>
+</head>
+<body class="builds mosquito">
+<!-- poe2:shared-nav -->
+<header class="poe-nav">
+  <div class="poe-nav__inner">
+    <a class="poe-nav__brand" href="/poe2/"><img src="/poe2/favicon.svg?v=gold" alt="" width="29" height="29">流放刷宝玩法攻略</a>
+    <nav class="poe-nav__links" aria-label="流放刷宝站内导航">
+      <a data-poe-tab="home" href="/poe2/">首页</a>
+      <a data-poe-tab="gems" href="/poe2/?view=gems">宝石</a>
+      <a data-poe-tab="currency" href="/poe2/currency/">通货</a>
+      <a data-poe-tab="community" href="/poe2/market/?view=community">刷法</a>
+      <a data-poe-tab="market" href="/poe2/market/?view=market">行情</a>
+      <a data-poe-tab="routes" href="/poe2/market/?view=routes">收益</a>
+    </nav>
+    <button type="button" id="themeToggle" class="poe-nav__theme" hidden>☀ 浅色</button>
+  </div>
+</header>
+<main class="guide">
+<p class="credit"><a href="/poe2/builds/">流派攻略目录</a></p>
+<div class="hero">
+  <div class="hero-copy"><h1><span>灾疫收割者</span><span>与饕餮虫群</span></h1><p class="credit">女巫 · 驱炎使 · 国服 1.0 赛季</p><p>大蚊子施加穿刺，小虫靠近后提取。先绑出灵体、开启虫群，再用技能面板的实际精魂算能开几只。</p></div>
+  <div class="hero-art" aria-hidden="true"><span class="icon"><img width="48" height="48" src="./bind-spectre.webp" alt=""></span><span class="icon"><img width="48" height="48" src="./ravenous-swarm.webp" alt=""></span></div>
+</div>
+<nav class="jump" aria-label="章节"><a href="#start">开打</a><a href="#gems">辅助图鉴</a><a href="#spirit">精魂计算器</a><a href="#tree">升华与天赋</a><a href="#gear">装备</a><a href="#boss">首领</a><a href="#sources">资料出处</a></nav>
+<section id="start">
+  <div class="sectionhead"><div><h2>先把两种召唤开起来</h2></div></div>
+  <div class="duo">
+    <article class="tile">
+      <h3>大蚊子 · 灵体：灾疫收割者</h3>
+      <ol><li>第二章优先去<a href="https://poe2db.tw/cn/Plague_Harvester">无畏战车找大飞虫「灾疫收割者」</a>。莫丹采石场、无畏战车之痕也刷新，注意别选同群的小「灾疫虫群」。</li><li>用等级 7 或以上的未切割技能宝石刻<a href="https://poe2db.tw/cn/Bind_Spectre">束缚灵体</a>。击败目标，选中尸体绑定一次，再到技能面板调数量、开启保留。</li><li>灵体绑定看怪物种类。驯服野兽是另一套技能，别为了绑定灵体去蹲黄色稀有怪词缀。</li></ol>
+    </article>
+    <article class="tile">
+      <h3>小虫 · 饕餮虫群</h3>
+      <p>另用等级 4 或以上的未切割<strong>精魂</strong>宝石刻出<a href="https://poe2db.tw/cn/Ravenous_Swarm">饕餮虫群</a>，进面板激活。基础保留 30 精魂，攻击你 4 米内的敌人。技能实际等级 17–24 基础召唤 5 群，25 级起 6 群。</p>
+      <p>虫群数量随技能等级变化。大蚊子每加一只都要核对独立保留，两个数量分别看。</p>
+    </article>
+  </div>
+  <aside><strong>先按角色等级和智慧选宝石。</strong> 17 级灾疫收割者灵体和饕餮虫群均要求角色 72 级、126 智慧。装备加成后的实际技能等级可在面板核对。</aside>
+  <p>普通灵体品质给召唤物伤害。保留效能属于另一种品质效果。以手上那颗的提示为准，只把实际存在的效果计入精魂预算。<a href="https://poe2db.tw/cn/Bind_Spectre">束缚灵体资料</a></p>
+</section>
+<section id="gems">
+  <div class="sectionhead"><div><h2>两排辅助图鉴</h2><p>展开卡片查看作用、共用图标的候选与推荐档位。</p></div></div>
+  <aside class="starter"><strong>建议先照这两行配</strong><br>大蚊子：溅射 II、穿刺、狂噬 II、野性残暴 II、召唤生物专精。<br>小虫：护甲破坏者 II、腐蚀、狂怒 III、剜除。</aside>
+  <h3 class="gem-title"><span class="icon"><img width="48" height="48" src="./bind-spectre.webp" alt=""></span> 灵体：灾疫收割者 <span>五个辅助位</span></h3><div class="gem-grid">
+<details><summary><span class="icon"><img width="48" height="48" src="./minion-splash.webp" alt=""></span><strong>召唤生物溅射伤害</strong><span class="small-name">I／II 同图</span></summary><div class="gem-body"><p>让合格的召唤物近战打击溅射。两档共图。</p><p><strong>推荐</strong> 优先试 II，确认面板启用且近战动作有溅射。通用灵体图鉴可辅助列表未列此组。</p><small><a href="https://poe2db.tw/cn/Minion_Splash_I">I · 等阶 2</a> · <a href="https://poe2db.tw/cn/Minion_Splash_II">II · 等阶 5</a></small></div></details>
+<details><summary><span class="icon"><img width="48" height="48" src="./impale.webp" alt=""></span><strong>穿刺</strong><span class="small-name">已核对图鉴</span></summary><div class="gem-body"><p>大蚊子命中施加穿刺，但该辅助使它不能自己提取穿刺。</p><p><strong>推荐</strong> 选等阶 4 的穿刺。提取交给小虫。</p><small><a href="https://poe2db.tw/cn/Impale">穿刺 · 等阶 4</a></small></div></details>
+<details><summary><span class="icon"><img width="48" height="48" src="./feeding-frenzy.webp" alt=""></span><strong>狂噬</strong><span class="small-name">I／II 同图</span></summary><div class="gem-body"><p>I 使召唤物造成的伤害总增 30%、所受伤害总增 20%。II 使召唤物造成的伤害总增 35%、所受伤害总增 30%。</p><p><strong>推荐</strong> 灵体站得住就选 II。频繁死亡时换快速攻击 II，再核对面板实际效果。</p><small><a href="https://poe2db.tw/cn/Feeding_Frenzy_I">I · 等阶 3</a> · <a href="https://poe2db.tw/cn/Feeding_Frenzy_II">II · 等阶 4</a> · <a href="https://poe2db.tw/cn/Rapid_Attacks_II">替代：快速攻击 II</a></small></div></details>
+<details><summary><span class="icon"><img width="48" height="48" src="./brutality.webp" alt=""></span><strong>野性残暴／纯粹残暴</strong><span class="small-name">三款同图</span></summary><div class="gem-body"><p>野性残暴 I／II 获得额外物理伤害并降低元素伤害。纯粹残暴提高物理伤害，但无法造成元素或混沌伤害。</p><p><strong>推荐</strong> 先用野性残暴 II。</p><small><a href="https://poe2db.tw/cn/Brutality_I">野性残暴 I</a> · <a href="https://poe2db.tw/cn/Brutality_II">野性残暴 II</a> · <a href="https://poe2db.tw/cn/Pure_Brutality">纯粹残暴 · 等阶 5</a></small></div></details>
+<details><summary><span class="icon"><img width="48" height="48" src="./minion-mastery.webp" alt=""></span><strong>召唤生物专精</strong><span class="small-name">与物理专精同图</span></summary><div class="gem-body"><p>与物理专精共用图标。通用灵体资料列召唤生物专精，灵体技能标签也符合。</p><p><strong>推荐</strong> 选召唤生物专精，受辅助召唤生物技能等级 +1。</p><small><a href="https://poe2db.tw/cn/Minion_Mastery">召唤生物专精 · 等阶 5</a> · <a href="https://poe2db.tw/cn/Physical_Mastery">同图：物理专精</a></small></div></details>
+</div><h3 class="gem-title"><span class="icon"><img width="48" height="48" src="./ravenous-swarm.webp" alt=""></span> 饕餮虫群 <span>四个辅助位</span></h3><div class="gem-grid">
+<details><summary><span class="icon"><img width="48" height="48" src="./uruks-smelting.webp" alt=""></span><strong>厄罗克的熔炼术</strong><span class="small-name">血脉 · 生效待验证</span></summary><div class="gem-body"><p>提供更强护甲粉碎，完全粉碎时提高目标受到的物理伤害。当前虫群图鉴未列此宝石，实际生效情况待验证。</p><p><strong>推荐</strong> 护甲破坏者 II 过渡，熔炼确认生效后替换。</p><small><a href="https://poe2db.tw/cn/Uruks_Smelting">厄罗克的熔炼术</a> · <a href="https://poe2db.tw/cn/Armour_Demolisher_II">过渡：护甲破坏者 II</a></small></div></details>
+<details><summary><span class="icon"><img width="48" height="48" src="./corrosion.webp" alt=""></span><strong>腐蚀</strong><span class="small-name">已核对图鉴</span></summary><div class="gem-body"><p>让中毒附带护甲粉碎。</p><p><strong>推荐</strong> 用等阶 1 腐蚀。</p><small><a href="https://poe2db.tw/cn/Corrosion">腐蚀 · 等阶 1</a></small></div></details>
+<details><summary><span class="icon"><img width="48" height="48" src="./rage.webp" alt=""></span><strong>狂怒</strong><span class="small-name">I／II／III 同图</span></summary><div class="gem-body"><p>近战击中产生怒火。III 另有未达怒火上限时的攻击速度收益。</p><p><strong>推荐</strong> 虫群图鉴推荐 III。I／II／III 共用图标，镶嵌前查看档位。</p><small><a href="https://poe2db.tw/cn/Rage_I">I · 等阶 1</a> · <a href="https://poe2db.tw/cn/Rage_II">II · 等阶 4</a> · <a href="https://poe2db.tw/cn/Rage_III">III · 等阶 5</a></small></div></details>
+<details><summary><span class="icon"><img width="48" height="48" src="./excision.webp" alt=""></span><strong>剜除</strong><span class="small-name">已核对图鉴</span></summary><div class="gem-body"><p>受辅助的攻击命中时额外提取 1 层穿刺。</p><p><strong>推荐</strong> 选等阶 3 的剜除，让小虫接大蚊子的穿刺。</p><small><a href="https://poe2db.tw/cn/Excision">剜除 · 等阶 3</a></small></div></details>
+</div>
+  <aside><strong>小虫首孔先用 <span class="inline-art"><span class="icon"><img width="48" height="48" src="./armour-demolisher.webp" alt=""></span><a href="https://poe2db.tw/cn/Armour_Demolisher_II">护甲破坏者 II</a></span>。</strong> 编年史把护甲破坏者 II 列为虫群推荐。厄罗克的熔炼术作为候选，实际生效情况待验证。熔炼到手后，先在面板确认挂得上，再实战确认能触发。不生效就留护甲破坏者 II。两者同属护甲破坏者类，同一主技能不能同时镶嵌。</aside>
+</section>
+<section id="spirit">
+  <div class="sectionhead"><div><h2>精魂计算器</h2><p>匿名试算示例使用 393 精魂。虫群 30、大蚊子每只 84 都是基础假定。换装后以当前武器组面板的实值为准。</p></div></div>
+  <form id="calculator" class="tile" novalidate>
+  <div class="inputs">
+    <label>总精魂<input id="total" type="number" min="0" step="1" value="393" required inputmode="numeric"></label>
+    <label>虫群实际保留<input id="swarm" type="number" min="0" step="1" value="30" required inputmode="numeric"></label>
+    <label>其他已占精魂<input id="other" type="number" min="0" step="1" value="0" required inputmode="numeric"></label>
+    <label>每只大蚊子实际保留<input id="each" type="number" min="1" step="1" value="84" required inputmode="numeric"></label>
+  </div>
+  <div class="readout" id="readout" aria-live="polite">
+    <div><span>精魂最多支持</span><strong id="count">4 只</strong></div>
+    <div><span>剩余精魂</span><strong id="rest">27</strong></div>
+    <div><span>凑 5 只缺额</span><strong id="short">57</strong></div>
+    <div><span>灵体保留额度</span><strong id="budget">363</strong></div>
+  </div>
+  <p id="math">精魂总保留上限 393。扣除虫群 30、其他 0 后，灵体可用 363。想开 5 只，每只实际保留最多 72。</p>
+  <p id="error" role="status" hidden></p>
+  <button id="reset" type="reset">恢复试算值</button>
+  </form>
+</section>
+<section id="tree">
+  <div class="sectionhead"><div><h2>驱炎使升华与普通天赋</h2><p>先把火抗、护盾和精魂凑齐，再决定要不要改洗。</p></div></div>
+  <div class="duo">
+    <article class="tile"><h3>已有科塔席家臣＋炼狱之契</h3><p>可以暂留。第三次先补好火抗再点重塑身躯，第四次点贝达特的意志。重塑身躯把部分物理、冰霜、闪电承伤转成火焰，火抗没补好前先缓一缓。</p></article>
+    <article class="tile"><h3>从头配点的升华顺序</h3><p class="route"><a href="https://poe2db.tw/cn/Vassal_of_KTash">科塔席家臣</a> → <a href="https://poe2db.tw/cn/Altered_Flesh">重塑身躯</a> → <a href="https://poe2db.tw/cn/Beidats_Will">贝达特的意志</a> → <a href="https://poe2db.tw/cn/Beidats_Hand">贝达特之手</a></p><p>贝达特的意志每 25 点生命上限给 1 精魂。贝达特之手每 8 点生命上限给 1 基础能量护盾。各保留 33% 生命，一起点共保留 66%。护盾和抗性还没成型时先保留可用的配置。</p></article>
+  </div>
+  <h3 class="subhead">普通天赋在游戏里按名称搜</h3>
+  <p><strong>优先顺序</strong>　惊怖主宰 → 无情陨落 → 武装力量 → 秩序使者。已经点出的天赋可跳过。灵体容易倒时，可提前补结晶之躯、无宁之众或腐烂肉身，按实际缺项挑。</p>
+  <ul class="node-list"><li><strong><a href="https://poe2db.tw/cn/Lord_of_Horrors">惊怖主宰</a></strong><br>召唤生物保留效能 +12%</li><li><strong><a href="https://poe2db.tw/cn/Relentless_Fallen">无情陨落</a></strong><br>召唤生物移速 +20%、攻施速 +8%，角色移速 +3%</li><li><strong><a href="https://poe2db.tw/cn/Armed_Force">武装力量</a></strong><br>召唤生物物理伤害 +30%</li><li><strong><a href="https://poe2db.tw/cn/Bringer_of_Order">秩序使者</a></strong><br>角色及召唤生物伤害各提高 20%</li><li><strong><a href="https://poe2db.tw/cn/Crystalline_Flesh">结晶之躯</a></strong><br>召唤物元素抗性 +20%、上限 +5%</li><li><strong><a href="https://poe2db.tw/cn/Restless_Dead">无宁之众</a></strong><br>召唤生物复活速度加快 25%</li><li><strong><a href="https://poe2db.tw/cn/Necrotised_Flesh">腐烂肉身</a></strong><br>召唤生物生命 +40%、生命回复率降低 10%</li></ul>
+  <aside>玩家本人近期没击中敌人时，<a href="https://poe2db.tw/cn/Emboldening_Lead">鼓舞先导</a>没有加成。召唤物的击中不能代替玩家触发。</aside>
+</section>
+<section id="gear">
+  <div class="sectionhead"><div><h2>装备先看精魂，再看等级</h2><p>下面是换装建议。检查当前装备词缀，再用精魂计算器对比换装前后。</p></div></div>
+  <div class="duo">
+    <article class="tile"><h3>权杖与盾</h3><p>权杖先找高精魂和召唤生物技能等级，再看在场友军物理攻击伤害、攻击速度。盾和胸甲优先补能量护盾、元素抗性。点重塑身躯前先补火抗。</p></article>
+    <article class="tile"><h3>头、项链、鞋</h3><p>头盔找 +2 召唤生物技能等级。项链找带精魂、并有适用的 +2 技能等级词缀，逐项看词缀是否对目标技能生效。鞋保留 <span class="inline-art"><span class="icon"><img width="48" height="48" src="./bones-of-ullr.webp" alt=""></span><a href="https://poe2db.tw/cn/Bones_of_Ullr">灵骸之履</a></span>，用面板确认灵体实际保留。</p></article>
+  </div>
+  <aside>从电球狂热者转来时，保留原有灵体宝石，另用一颗绑定大蚊子，方便随时切回。技能宝石等级、装备加成后的实际等级、辅助宝石的切割等阶分开看。虫群换装后核对实际等级是否到 25、能否召唤 6 群。同图辅助的 I／II／III 看宝石提示。</aside>
+</section>
+<section id="boss">
+  <div class="sectionhead"><div><h2>首领先让小虫够得到</h2></div></div>
+  <ol class="steps">
+    <li><strong>靠近首领。</strong> 等大蚊子打出穿刺，让首领进入角色约 4 米内，小虫才有机会用剜除提取。进出危险圈优先躲机制。</li>
+    <li><strong>用魔侍开 <span class="inline-art"><span class="icon"><img width="48" height="48" src="./pain-offering.webp" alt=""></span><a href="https://poe2db.tw/cn/Pain_Offering">苦痛奉献</a></span>。</strong> <a href="https://poe2db.tw/cn/Rattling_Sceptre">罪孽权杖</a>自带<a href="https://poe2db.tw/cn/Skeletal_Warrior">魔侍武士</a>，前两只无基础精魂保留，可供奉献。把奉献骨刺放在大蚊子能吃到光环的位置。光环以尖刺为中心，范围 6 米，尖刺被打掉或超时后重放。</li>
+    <li><strong>减抗和增伤看伤害类型。</strong> 主轴是物理攻击、粉碎护甲与穿刺，元素要害降低的是元素抗性，别把它当这套物理主轴的增伤。</li>
+  </ol>
+  <article class="tile trial">
+    <h3>用已有装备免费对打一轮</h3>
+    <ol><li>先开 4 只大蚊子和虫群，记面板剩余精魂，再核对开到 5 只的实际费用。精魂不够就用 4 只测。</li><li>用现有装备，在同阶、同首领、词缀尽量一致的图里，分别用这套大蚊子加虫群和现有召唤配置各打一轮。从接战到击杀统一计时。</li><li>分别记击杀时间、复活等待或重召动作、角色与召唤物存活情况。看完再决定要不要花通货换装。</li></ol>
+  </article>
+</section>
+<footer id="sources">
+  <h2>查证来源</h2>
+  <ul>
+    <li><a href="https://poe2db.tw/cn/">流放 2 编年史简中站</a>。技能、辅助和装备配图来自编年史图鉴。逐项链接在对应卡片。</li>
+    <li><a href="https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide">PoE Vault · Lollash 与 GhazzyTV 的灵体驱炎使指南</a>。玩法参考。</li>
+    <li><a href="https://kami-labs.fr/en/path-of-exile-2/builds-path-of-exile-2/build-sorciere-demon-magus-impale-infernalist-saison-1-0/">Kami Labs · FIDISTI 12 月 18 日六灵体版</a>。参考穿刺和剜除用法。</li>
+  </ul>
+  <p>本站整理分享。技能、天赋和图标已对照列出的资料，推荐连法、换装收益和首领表现仍待国服实战验证。</p>
+</footer>
+</main>
+<script>
+(() => {
+  const ids = ['total', 'swarm', 'other', 'each'];
+  const form = document.getElementById('calculator');
+  const input = ids.map(id => document.getElementById(id));
+  const put = (id, value) => { document.getElementById(id).textContent = value; };
+  const error = document.getElementById('error');
+  const fmt = (n) => n.toLocaleString('zh-CN');
+  function calculate() {
+    const values = input.map(field => field.valueAsNumber);
+    const badField = input.findIndex((field, i) =>
+      !field.value.trim() || !Number.isSafeInteger(values[i]) || values[i] < (i === 3 ? 1 : 0));
+    input.forEach((field, i) => field.setAttribute('aria-invalid', String(i === badField)));
+    if (badField !== -1 || !Number.isSafeInteger(values[1] + values[2] + 5 * values[3])) {
+      error.hidden = false;
+      error.textContent = badField === 3 ? '每只实际保留请填大于 0 的整数。' : badField < 0 ? '数字过大，请按游戏面板填写。' : '总精魂、虫群和其他占用请填 0 或正整数。';
+      for (const id of ['count', 'rest', 'short', 'budget']) put(id, '—');
+      put('math', '填写完整后会重新计算。');
+      return;
+    }
+    const [total, swarm, other, each] = values;
+    const remaining = total - swarm - other;
+    const fifth = 5 * each - remaining;
+    const budget = Math.max(0, remaining);
+    const count = Math.floor(budget / each);
+    const limit = Math.floor(budget / 5);
+    error.hidden = remaining >= 0;
+    error.textContent = remaining < 0 ? '虫群与其他开销已超总精魂 ' + fmt(-remaining) + '。' : '';
+    put('count', count + ' 只');
+    put('rest', remaining < 0 ? '差 ' + fmt(-remaining) : fmt(budget % each));
+    put('short', fifth <= 0 ? '可开' : fmt(fifth));
+    put('budget', fmt(budget));
+    put('math', remaining < 0 ? '先降低既有保留，再计算能开几只。' :
+      '精魂总保留上限 ' + fmt(total) + '。扣除虫群 ' + fmt(swarm) + '、其他 ' + fmt(other) + ' 后，灵体可用 ' + fmt(budget) + '。' +
+      (limit > 0 ? '想开 5 只，每只实际保留最多 ' + fmt(limit) + '。' : '现有预算不足以给 5 只各分配至少 1 点精魂。'));
+  }
+  form.addEventListener('input', calculate);
+  form.addEventListener('reset', () => requestAnimationFrame(calculate));
+  form.addEventListener('submit', event => event.preventDefault());
+  calculate();
+})();
+</script>
+</body>
+</html>
