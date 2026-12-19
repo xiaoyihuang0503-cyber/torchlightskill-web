@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 528" role="img" aria-labelledby="title">
+<title id="title">贱仆捕捉与配装流程</title>
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#e1c79a" opacity=".09"/></pattern>
+ <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="#edca8d"/></marker>
+</defs>
+<style>
+ text { fill:#f5e9d6;font:18px "PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif; }
+ .small { fill:#d1bfa3;font-size:15px; } .head { font-weight:700;font-size:23px; } .hint { fill:#ace2d0; }
+ .wall { fill:#28251e;stroke:#655541;stroke-width:2; }
+ .route { fill:none;stroke:#edca8d;stroke-width:3;stroke-linecap:round;marker-end:url(#arrow); }
+ .step { fill:#262923;stroke:#83978a;stroke-width:1.5; }
+</style>
+<rect width="400" height="528" rx="12" fill="#171610"/>
+<rect x="12" y="92" width="376" height="423" rx="10" fill="url(#grid)"/>
+<text x="20" y="35" class="head">贱仆捕捉与配装流程</text>
+<text x="20" y="64" class="small">先绑定尸体，再决定谁挂穿刺</text>
+<path d="M20 79H380" stroke="#776448"/>
+
+<path class="route" d="M200 151v24M200 222v24M200 293v24M200 368v24H105v20M200 368v24h95v20"/>
+<rect class="step" x="40" y="104" width="320" height="44" rx="8"/><text x="200" y="132" text-anchor="middle">第五章 · 庄园岔路进极乐之巢</text>
+<rect class="step" x="40" y="176" width="320" height="44" rx="8"/><text x="200" y="204" text-anchor="middle">认准长臂跳扑的贱仆</text>
+<rect class="step" x="40" y="247" width="320" height="44" rx="8"/><text x="200" y="275" text-anchor="middle">击杀留尸，检查尸体名称</text>
+<rect class="step" x="40" y="318" width="320" height="48" rx="8"/><text x="200" y="347" text-anchor="middle">用另一颗束缚灵体绑定</text>
+<rect class="step" x="16" y="415" width="178" height="68" rx="8"/><text x="105" y="443" text-anchor="middle">贱仆挂穿刺</text><text x="105" y="466" class="small" text-anchor="middle">另一个攻击技能提取</text>
+<rect class="step" x="206" y="415" width="178" height="68" rx="8"/><text x="295" y="443" text-anchor="middle">虫群挂穿刺</text><text x="295" y="466" class="small" text-anchor="middle">贱仆普攻提取</text>
+<text x="200" y="511" text-anchor="middle" class="small">同一次击中不能同时挂和取</text>
+
+</svg>

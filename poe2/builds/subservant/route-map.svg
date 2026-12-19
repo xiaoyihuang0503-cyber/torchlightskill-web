@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 411" role="img" aria-labelledby="title">
+<title id="title">第五章 · 贱仆在哪抓</title>
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#e1c79a" opacity=".09"/></pattern>
+ <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="#edca8d"/></marker>
+</defs>
+<style>
+ text { fill:#f5e9d6;font:18px "PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif; }
+ .small { fill:#d1bfa3;font-size:15px; } .head { font-weight:700;font-size:23px; } .hint { fill:#ace2d0; }
+ .wall { fill:#28251e;stroke:#655541;stroke-width:2; }
+ .route { fill:none;stroke:#edca8d;stroke-width:3;stroke-linecap:round;marker-end:url(#arrow); }
+ .step { fill:#262923;stroke:#83978a;stroke-width:1.5; }
+</style>
+<rect width="400" height="411" rx="12" fill="#171610"/>
+<rect x="12" y="92" width="376" height="306" rx="10" fill="url(#grid)"/>
+<text x="20" y="35" class="head">第五章 · 贱仆在哪抓</text>
+<text x="20" y="64" class="small">堕落庄园 → 极乐之巢 · 随机地图地标示意</text>
+<path d="M20 79H380" stroke="#776448"/>
+
+<path class="wall" d="M20 306 56 275 115 281 146 258 141 220 104 205 84 167 114 127 186 113 236 129 241 164 282 164 309 118 369 111 382 157 361 217 328 227 347 273 325 337 272 351 203 340 167 369 103 359 49 378 23 350Z"/>
+<path d="M139 298h35v-32h32v-42h46V191h52M166 266v-63h-35v-33h38" fill="none" stroke="#b6a084" stroke-width="11" opacity=".28"/>
+<path class="route" d="M76 307h58q26 0 37-30l18-36h52v-45h32"/>
+<path d="M169 269v-65h-36v-35h40" fill="none" stroke="#bda88a" stroke-dasharray="5 5" stroke-width="2"/>
+<path d="M56 275l12 12-12 12-12-12Z" fill="#337a78" stroke="#a8e0cc" stroke-width="2"/>
+<text x="36" y="337" class="small">堕落庄园</text>
+<text x="154" y="307">岔路</text>
+<text x="99" y="150" class="small">另一岔路</text>
+<text x="208" y="261" class="hint">进极乐之巢</text>
+<g transform="translate(299 185)" stroke="#edca8d" stroke-width="3" stroke-linecap="round" fill="none">
+ <circle cy="-17" r="6"/><path d="M0 -11v22m0-15-14 5-12 16m26-21 14-6 15 16m-29 5-12 18m12-18 14 18"/>
+</g>
+<text x="281" y="155">贱仆</text>
+<text x="215" y="298" class="small">扭曲之女 / 血肉双生旁</text>
+<text x="20" y="394" class="small">看地图名称、怪物动作和尸体名，方位会变</text>
+
+</svg>
