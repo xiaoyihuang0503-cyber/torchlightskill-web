@@ -1296,7 +1296,12 @@
         if (prices) for (const item of data.items) {
           item.sellD = window.Poe2ReferencePrices.value(prices, 'currency', item.id);
           item.costD = null;
-          item.asOf = item.sellD === null ? null : prices.asOf;
+          const unit = window.Poe2ReferencePrices.value(prices, 'inputs', item.id);
+          const inputs = item.materials?.filter(m => m.priceInput === true);
+          const material = item.id === 'concentrated-liquid-fear' && inputs?.length === 1 ? inputs[0] : null;
+          const supported = material?.name === '液化绝望' && material.count === 3 && !material.manualOnly;
+          if (supported && unit !== null) material.unitD = unit;
+          item.asOf = item.sellD !== null || (supported && unit !== null) ? prices.asOf : null;
         }
       }
       state.conversion = state.cacheStatus==='ready' && data.conversion ? {
