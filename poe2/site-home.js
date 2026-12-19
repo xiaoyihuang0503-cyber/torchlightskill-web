@@ -74,14 +74,19 @@
   function showPrices(batch, unavailable) {
     priceStatus = unavailable;
     for (const guide of guides) {
-      const gem = prices.value(batch, 'gem', guide.dataset.gem);
+      let hasGemPrice = false;
+      for (const row of guide.querySelectorAll('[data-gem]')) {
+        const price = prices.value(batch, 'gem', row.dataset.gem);
+        row.querySelector('[data-gem-price]').textContent = price === null ? '—' : format.format(price) + ' D';
+        hasGemPrice ||= price !== null;
+      }
       const ticket = prices.value(batch, 'currency', guide.dataset.ticket);
       const total = ticket === null ? null : ticket * Number(guide.dataset.quantity);
       const stamp = guide.querySelector('[data-sample-time]');
-      guide.querySelector('[data-gem-price]').textContent = gem === null ? '—' : format.format(gem) + ' D';
+
       guide.querySelector('[data-ticket-price]').textContent = total === null ? '—' : '约 ' + format.format(total) + ' D';
-      guide.querySelector('[data-sample-state]').textContent = gem !== null || ticket !== null ? '采集时间' : unavailable;
-      stamp.hidden = gem === null && ticket === null;
+      guide.querySelector('[data-sample-state]').textContent = hasGemPrice || ticket !== null ? '采集时间' : unavailable;
+      stamp.hidden = !hasGemPrice && ticket === null;
       if (!stamp.hidden) {
         stamp.dateTime = batch.asOf;
         stamp.textContent = prices.time(batch.asOf);
