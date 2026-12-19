@@ -67,6 +67,11 @@
     .minions .minions-title .title-divider { display: none; }
     .minions .boss-steps, .minions .gear-list { grid-template-columns: 1fr; }
   }
+  .build-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 0 0 15px; max-width: 440px; }
+  .build-switch a { display: grid; place-items: center; min-height: 44px; padding: 5px 7px; background: var(--bg-card); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--radius); text-align: center; text-decoration: none; }
+  .build-switch a:hover { color: var(--gold); border-color: var(--gold); }
+  .build-switch a[aria-current=page] { border: 2px solid var(--gold); color: var(--gold); font-weight: 750; }
+  .build-switch a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 </style>
 <meta name="robots" content="noindex, follow">
 <link rel="stylesheet" href="/poe2/site-nav.css?v=417b5fd2e8">
@@ -88,7 +93,9 @@
     <button type="button" id="themeToggle" class="poe-nav__theme" hidden>☀ 浅色</button>
   </div>
 </header>
-<main class="guide"><p class="credit"><a href="/poe2/builds/">流派攻略目录</a></p><h1 class="minions-title"><span>驱炎使火召</span><span class="title-divider"> · </span><span>十只电球狂热者</span></h1>
+<main class="guide">
+<nav class="build-switch" aria-label="召唤攻略"><a href="/poe2/builds/subservant/">贱仆穿刺</a><a href="/poe2/builds/minions/" aria-current="page">电球狂热者</a></nav>
+<p class="credit"><a href="/poe2/builds/">流派攻略目录</a></p><h1 class="minions-title"><span>驱炎使火召</span><span class="title-divider"> · </span><span>十只电球狂热者</span></h1>
 <p class="credit">本站匿名实装案例 · 国服 1.0 · <span class="guide-date"><time datetime="2026-12-19">2026 年 12 月 19 日</time>整理</span></p>
 <p>75 级驱炎使，主力是十只施放闪电投射物的狂热者灵体。技能栏显示「灵体：混沌狂热者」。抓灵体时用实际弹道确认变体，遇到同名怪别只看名字。配装优先保住十只，再升级主技能和检查减抗覆盖。</p>
 <nav class="jump" aria-label="章节"><a href="#skills">技能连法</a><a href="#boss">首领手法</a><a href="#gear">装备顺序</a><a href="#tree">天赋升华</a><a href="#test">提伤试法</a><a href="#sources">资料出处</a></nav>

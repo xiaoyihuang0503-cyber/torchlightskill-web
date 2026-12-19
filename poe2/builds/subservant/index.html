@@ -40,6 +40,17 @@
   }
   .subservant .magus-sample p { margin-block: .35em; }
   .subservant .magus-level { color: var(--text-2); font-size: .9em; white-space: nowrap; }
+  .build-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 0 0 15px; max-width: 440px; }
+  .build-switch a { display: grid; place-items: center; min-height: 44px; padding: 5px 7px; background: var(--bg-card); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--radius); text-align: center; text-decoration: none; }
+  .build-switch a:hover { color: var(--gold); border-color: var(--gold); }
+  .build-switch a[aria-current=page] { border: 2px solid var(--gold); color: var(--gold); font-weight: 750; }
+  .build-switch a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .subservant #impale { scroll-margin-top: 96px; }
+  .subservant .impale-flow { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 0; list-style: none; }
+  .subservant .guide .impale-flow li { margin: 0; padding: 9px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
+  .subservant .impale-flow strong { display: block; color: var(--gold); }
+  .subservant .swap-list .gem { min-height: 40px; }
+  @media(max-width:560px) { .subservant .impale-flow { grid-template-columns: minmax(0,1fr); } }
 </style>
 <meta name="robots" content="noindex, follow">
 <link rel="stylesheet" href="/poe2/site-nav.css?v=417b5fd2e8">
@@ -63,10 +74,56 @@
 </header>
 
 <main class="guide">
+  <nav class="build-switch" aria-label="召唤攻略"><a href="/poe2/builds/subservant/" aria-current="page">贱仆穿刺</a><a href="/poe2/builds/minions/">电球狂热者</a></nav>
   <h1>贱仆召唤</h1>
   <p class="credit">驱炎使 · 国服 1.0 · 第五章可抓</p>
-  <p>从<strong>堕落庄园走岔路进极乐之巢</strong>，找长臂跳扑的贱仆，击杀后用束缚灵体。想用贱仆挂穿刺，先看<a href="#impale-subservant">Kappa 样本</a>，提取交给另一个能命中的攻击。想让虫群挂穿刺，照<a href="#impale-swarm">JacobGPT 的两组技能</a>分工，贱仆靠普攻提取。</p>
-  <nav class="jump" aria-label="章节"><a href="#capture">抓贱仆</a><a href="#links">图鉴与玩家连法</a><a href="#magus">恶魔术士</a><a href="#gear">装备、天赋与升华</a><a href="#play">实战手法</a><a href="#spirit">精魂试算</a><a href="#sources">来源</a></nav>
+  <p>从<strong>堕落庄园走岔路进极乐之巢</strong>，找长臂跳扑的贱仆，击杀后用束缚灵体。想用贱仆挂穿刺，先看<a href="#impale">贱仆穿刺连法</a>，提取交给另一个能命中的攻击。想让虫群挂穿刺，照<a href="#impale-swarm">JacobGPT 的两组技能</a>分工，贱仆靠普攻提取。</p>
+  <nav class="jump" aria-label="章节"><a href="#impale">穿刺连法与换孔</a><a href="#capture">抓贱仆</a><a href="#links">图鉴与玩家连法</a><a href="#magus">恶魔术士</a><a href="#gear">装备、天赋与升华</a><a href="#play">实战手法</a><a href="#spirit">精魂试算</a><a href="#sources">来源</a></nav>
+  <section id="impale">
+    <h2>贱仆穿刺连法</h2>
+    <p><strong>贱仆连穿刺，虫群负责提取。</strong>挂穿刺和提取由两组攻击分工。能施加穿刺的那次击中无法提取，两边别都装穿刺。贱仆跳扑只用来贴近，靠近战普攻挂层。</p>
+    <ol class="impale-flow" aria-label="穿刺实战流程">
+      <li><strong>1 · 贱仆挂层</strong>让贱仆跳近，随后用近战普攻施加穿刺。</li>
+      <li><strong>2 · 近身养虫</strong>站到虫群能打中的距离，让它们攻击、中毒和粉碎护甲。</li>
+      <li><strong>3 · 虫群提取</strong>虫群攻击命中有穿刺的敌人就能提取。目标已中毒时还有额外爆发。</li>
+    </ol>
+    <article class="card" id="impale-subservant">
+      <h3>贱仆施加穿刺 · Kappa_Conqueror 实装</h3>
+      <p>国际服 1.0 的 91 级驱炎使公开快照。以下只引用他的贱仆五颗辅助，按实装顺序列出。<a href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/KappaJP-4287/Kappa_Conqueror">查看样本</a></p>
+      <a class="gem" href="https://poe2db.tw/cn/Bind_Spectre"><img src="./bind-spectre.webp" width="40" height="40" alt=""><span>灵体：贱仆</span></a>
+      <ol class="gems" role="list">
+        <li><a class="gem" href="https://poe2db.tw/cn/Impale"><img src="./impale.webp" width="40" height="40" alt=""><span>穿刺</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Rapid_Attacks_II"><img src="./rapid-attacks-ii.webp" width="40" height="40" alt=""><span>快速攻击 II</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Feeding_Frenzy_II"><img src="./feeding-frenzy-ii.webp" width="40" height="40" alt=""><span>狂噬 II</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Brutality_II"><img src="./brutality-ii.webp" width="40" height="40" alt=""><span>野性残暴 II</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Rage_III"><img src="./rage-iii.webp" width="40" height="40" alt=""><span>狂怒 III</span></a></li>
+</ol>
+    </article>
+    <article class="card">
+      <h3>饕餮虫群提取 · 本站建议，未实测</h3>
+      <p>饕餮虫群是保留技能。宝石本体负责生成虫群，快速攻击和狂怒作用在虫群的附属攻击上。剜除作用在能击中的攻击上，提取时额外移除 1 层，有足够层数时可一次取两层。腐蚀让虫群施加的中毒同时粉碎护甲。</p>
+      <a class="gem" href="https://poe2db.tw/cn/Ravenous_Swarm"><img src="./ravenous-swarm.webp" width="40" height="40" alt=""><span>饕餮虫群</span></a>
+      <ol class="gems" role="list">
+        <li><a class="gem" href="https://poe2db.tw/cn/Excision"><img src="./excision.webp" width="40" height="40" alt=""><span>剜除</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Rapid_Attacks_II"><img src="./rapid-attacks-ii.webp" width="40" height="40" alt=""><span>快速攻击 II</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Rage_III"><img src="./rage-iii.webp" width="40" height="40" alt=""><span>狂怒 III</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Corrosion"><img src="./corrosion.webp" width="40" height="40" alt=""><span>腐蚀</span></a></li>
+        <li><a class="gem" href="https://poe2db.tw/cn/Uruks_Smelting"><img src="./uruks-smelting.webp" width="40" height="40" alt=""><span>厄罗克的熔炼术</span></a></li>
+      </ol>
+      <p class="swap-list"><strong>预算第五孔：</strong><a class="gem" href="https://poe2db.tw/cn/Armour_Demolisher_II"><img src="./armour-demolisher-ii.webp" width="40" height="40" alt=""><span>护甲破坏者 II</span></a>替换厄罗克的熔炼术。两颗同属护甲破坏者，不能同装。两者都加强已有护甲粉碎，熔炼术在完全粉碎时还能叠目标物理承伤。</p>
+      <p><strong>剜除要看供层：</strong>贱仆挂不上足够层数时，试下剜除并比较首领战。层数不足时，额外那一次提取用不上。</p>
+    </article>
+    <article class="card swap-list">
+      <h3>贱仆换孔 · 本站建议，未实测</h3>
+      <ul>
+        <li><strong>打首领：</strong>可把快速攻击 II 换成<a class="gem" href="https://poe2db.tw/cn/Heavy_Swing"><img src="./heavy-swing.webp" width="40" height="40" alt=""><span>沉重挥舞</span></a>。近战物理伤害总增 35%，攻速总降 10%。原来的快速攻击 II 也有攻速收益，不能把这两项直接折算成对原配的提伤。</li>
+        <li><strong>清图缺范围：</strong>可拿<a class="gem" href="https://poe2db.tw/cn/Minion_Splash_II"><img src="./minion-splash-ii.webp" width="40" height="40" alt=""><span>召唤生物溅射伤害 II</span></a>试一个非穿刺孔，作用在近战打击，不按跳扑触发。</li>
+        <li><strong>换海纳百川：</strong><a class="gem" href="https://poe2db.tw/cn/Muster"><img src="./muster.webp" width="40" height="40" alt=""><span>海纳百川</span></a>按你已召唤的不同可复活亡灵种类增伤。同种开多只仍只算一类，先看实际阵容再换。</li>
+      </ul>
+    </article>
+    <p class="notice"><strong>减免前的条件例：</strong>贱仆一记物理击中为 10,000，会存入 3,000 穿刺伤害。虫群提取这层时若目标已经中毒，额外爆发 600 物理伤害。这里未扣减免，也不是实战总伤。</p>
+    <p class="credit">国服 1.0 机制参照<a href="https://poe2db.tw/cn/Impale">穿刺</a>和<a href="https://poe2db.tw/cn/Ravenous_Swarm">饕餮虫群</a>。两种分工、原片和图鉴统一见<a href="#sources">来源</a>。本站仅整理分享。</p>
+  </section>
   <section id="capture">
     <h2>哪里抓，怎么认</h2>
     <div class="pair">
@@ -95,18 +152,7 @@
         <li><a class="gem" href="https://poe2db.tw/cn/Impale"><img src="./impale.webp" width="40" height="40" alt=""><span>穿刺</span></a></li>
 </ol>
     </article>
-    <article class="card" id="impale-subservant">
-      <h3>贱仆挂穿刺 · Kappa_Conqueror</h3>
-      <p>国际服 1.0 检索快照，91 级驱炎使。贱仆辅助如下。想接提取时，让不挂穿刺的饕餮虫群或另一种具备提取资格的攻击命中，虫群是本站的搭配方向。<a href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/KappaJP-4287/Kappa_Conqueror">查看样本</a></p>
-      <a class="gem" href="https://poe2db.tw/cn/Bind_Spectre"><img src="./bind-spectre.webp" width="40" height="40" alt=""><span>灵体：贱仆</span></a>
-      <ol class="gems" role="list">
-        <li><a class="gem" href="https://poe2db.tw/cn/Impale"><img src="./impale.webp" width="40" height="40" alt=""><span>穿刺</span></a></li>
-        <li><a class="gem" href="https://poe2db.tw/cn/Rapid_Attacks_II"><img src="./rapid-attacks-ii.webp" width="40" height="40" alt=""><span>快速攻击 II</span></a></li>
-        <li><a class="gem" href="https://poe2db.tw/cn/Feeding_Frenzy_II"><img src="./feeding-frenzy-ii.webp" width="40" height="40" alt=""><span>狂噬 II</span></a></li>
-        <li><a class="gem" href="https://poe2db.tw/cn/Brutality_II"><img src="./brutality-ii.webp" width="40" height="40" alt=""><span>野性残暴 II</span></a></li>
-        <li><a class="gem" href="https://poe2db.tw/cn/Rage_III"><img src="./rage-iii.webp" width="40" height="40" alt=""><span>狂怒 III</span></a></li>
-</ol>
-    </article>
+    <p><a href="#impale-subservant">回看 Kappa 的贱仆穿刺五孔</a>，虫群挂穿刺是下方 JacobGPT 的另一套。</p>
     <article class="card" id="impale-swarm">
       <h3>虫群挂穿刺 · JacobGPT</h3>
       <p>国际服 1.0 检索快照，97 级驱炎使。饕餮虫群连穿刺，先近身让虫群挂上，贱仆未连穿刺，近战普攻可提取。<a href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/Jgiga-1805/JacobGPT">查看样本</a></p>
