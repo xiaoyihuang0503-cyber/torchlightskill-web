@@ -1,7 +1,7 @@
 {
   "edition": "瓦尔克拉斯征服者",
   "active": "瓦尔克拉斯征服者",
-  "checkedAt": "2026-12-24T08:31:05+08:00",
+  "checkedAt": "2026-12-24T17:00:09+08:00",
   "topics": {
     "origin-parts": {
       "count": 0,
@@ -28,11 +28,11 @@
       "recent": ""
     },
     "ocean-expedition": {
-      "count": 1,
+      "count": 2,
       "recent": "2026-12-18T19:31:31+08:00"
     },
     "expedition-map": {
-      "count": 4,
+      "count": 5,
       "recent": "2026-12-23T17:19:43+08:00"
     },
     "commander-maps": {
@@ -44,5 +44,5 @@
       "recent": ""
     }
   },
-  "newsAt": "2026-12-24T08:31:05+08:00"
+  "newsAt": "2026-12-24T17:00:09+08:00"
 }
