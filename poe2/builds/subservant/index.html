@@ -40,7 +40,8 @@
   }
   .subservant .magus-sample p { margin-block: .35em; }
   .subservant .magus-level { color: var(--text-2); font-size: .9em; white-space: nowrap; }
-  .build-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 0 0 15px; max-width: 440px; }
+  .build-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 0 0 15px; max-width: 620px; }
+  @media (max-width: 560px) { .build-switch { grid-template-columns: minmax(0, 1fr); } }
   .build-switch a { display: grid; place-items: center; min-height: 44px; padding: 5px 7px; background: var(--bg-card); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--radius); text-align: center; text-decoration: none; }
   .build-switch a:hover { color: var(--gold); border-color: var(--gold); }
   .build-switch a[aria-current=page] { border: 2px solid var(--gold); color: var(--gold); font-weight: 750; }
@@ -79,7 +80,7 @@
 
 <main class="guide">
   <p class="credit"><a href="/poe2/builds/">流派攻略目录</a></p>
-  <nav class="build-switch" aria-label="召唤攻略"><a href="/poe2/builds/subservant/" aria-current="page">贱仆穿刺</a><a href="/poe2/builds/minions/">电球狂热者</a></nav>
+  <nav class="build-switch" aria-label="流派攻略切换"><a href="/poe2/builds/subservant/" aria-current="page">贱仆穿刺</a><a href="/poe2/builds/minions/">电球狂热者</a><a href="/poe2/builds/knight-squire/">骑士双匕首侍从</a></nav>
   <h1>贱仆召唤</h1>
   <p class="credit">国服 1.0 操作指南 · 参照国际服 96 级公开实装</p>
   <p><strong>打王先看 EliciusCoW 这套。</strong>贱仆挂穿刺，魔侍蛮兵的近战攻击可提取。实装未带饕餮虫群。需要找灵体时，从第五章堕落庄园进极乐之巢。</p>
