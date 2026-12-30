@@ -153,6 +153,27 @@
       "url": "https://www.gamespress.com/Torchlight-Infinite-Confirms-Assassins-Creed-Collaboration-Launch-and-",
       "priority": "P0",
       "coverage": "已读取12月25日原稿（12月28日发布）及11月13日公告"
+    },
+    {
+      "id": "taptap-ss13-hotfix",
+      "label": "TapTap SS13 守夜人更新合集",
+      "url": "https://www.taptap.cn/moment/827569336838260493?group_id=207687",
+      "priority": "P1",
+      "coverage": "核实2026-07-18至2026-09-15的25个更新时刻；赛季首日及其他独立公告待查。"
+    },
+    {
+      "id": "taptap-ss12-hotfix",
+      "label": "TapTap SS12 明月狂想曲更新合集",
+      "url": "https://www.taptap.cn/moment/794283029106265879?group_id=207687",
+      "priority": "P1",
+      "coverage": "原帖可读，覆盖待逐条回补。"
+    },
+    {
+      "id": "taptap-ss11-hotfix",
+      "label": "TapTap SS11 渴瘾症更新合集",
+      "url": "https://www.taptap.cn/moment/761267368889419009",
+      "priority": "P1",
+      "coverage": "原帖可读，覆盖待逐条回补。"
     }
   ]
 }

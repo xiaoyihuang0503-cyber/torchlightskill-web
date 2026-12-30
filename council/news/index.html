@@ -9,8 +9,8 @@
 <link rel="canonical" href="https://torchlightskill.com/council/news/">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./news.css?v=1">
-<link rel="stylesheet" href="./hub.css?v=20261230-2">
-<script defer src="./news.js?v=20261230-2"></script>
+<link rel="stylesheet" href="./hub.css?v=20261230-3">
+<script defer src="./news.js?v=20261230-3"></script>
 </head>
 <body><main class="news-page council-intel ci-full">
 <header class="top"><a class="brand" href="../">✳ 火炬议会 <small>TORCHLIGHT COUNCIL</small></a><a class="back" href="../#intelligence">返回议会 ↗</a></header>
@@ -29,11 +29,12 @@
   <div class="ci-filters">
     <label>赛季<select id="ci-season"><option value="all">全部赛季</option></select></label>
     <label id="ci-account-wrap" hidden>账号<select id="ci-account"><option value="all">全部追踪账号</option></select></label>
-    <label id="ci-statement-wrap" hidden>类型<select id="ci-statement"><option value="all">发帖与回复</option><option value="post">主动发帖</option><option value="reply">回复玩家</option></select></label>
+    <label id="ci-statement-wrap" hidden>类型<select id="ci-statement"><option value="all">发帖与回复</option><option value="post">主动发言</option><option value="reply">评论区回复</option><option value="qa">集中答疑</option></select></label>
     <label class="ci-search">搜索<input type="search" id="ci-query" placeholder="英雄、掉落、玩法、暗鸦…"></label>
     <label>排序<select id="ci-order"><option value="desc">最新优先</option><option value="asc">从早到晚</option></select></label>
   </div>
 </section>
+<nav id="ci-archive-seasons" class="ci-archive-seasons" aria-label="按赛季查看热修" hidden></nav>
 <p class="ci-coverage" id="ci-coverage" hidden></p>
 <p class="ci-status" data-ci-status role="status">正在读取已发布情报…</p>
 <section id="ci-feed" class="ci-feed" aria-label="情报列表"></section>
