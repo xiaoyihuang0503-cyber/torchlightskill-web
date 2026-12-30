@@ -19,45 +19,16 @@
       "tags": [
         "热修",
         "天赋",
-        "冰结"
-      ],
-      "claim_status": "confirmed"
-    },
-    {
-      "id": "taptap-884925498843467769",
-      "type": "official",
-      "season": "SS15",
-      "title": "SS15刺客信条联动定档，1月8日看前瞻",
-      "author": "〖暗鸦〗豹豹",
-      "account_id": "591424470",
-      "event_at": "2026-12-25",
-      "source_published_at": "2026-12-25",
-      "verified_on": "2026-12-30",
-      "summary": "联动赛季确认于北京时间2027年1月15日10:00全球同步上线，1月8日20:00举行前瞻。具体赛季机制、英雄与平衡改动仍待后续官方披露。",
-      "source_url": "https://www.taptap.cn/moment/884925498843467769?group_id=207687",
-      "source_title": "〖联动预告〗火炬之光×刺客信条联动赛季定档1月15日",
-      "related_sources": [
-        {
-          "url": "https://www.youtube.com/watch?v=VkJowm40dnM",
-          "title": "国际服官方联动预告"
-        }
-      ],
-      "tags": [
-        "新赛季",
-        "联动",
-        "前瞻"
+        "冰结",
+        "暗鸦发帖",
+        "版本更新"
       ],
       "claim_status": "confirmed",
-      "milestones": [
-        {
-          "title": "SS15 赛季前瞻",
-          "at": "2027-01-08T20:00:00+08:00"
-        },
-        {
-          "title": "SS15 联动赛季上线",
-          "at": "2027-01-15T10:00:00+08:00"
-        }
-      ]
+      "category": "hotfix",
+      "update_kind": "不停服",
+      "region": "CN",
+      "language": "zh-CN",
+      "statement_kind": "post"
     },
     {
       "id": "taptap-860269896959789142-20261225-1715",
@@ -75,9 +46,105 @@
       "tags": [
         "召唤",
         "追忆",
-        "客户端"
+        "客户端",
+        "暗鸦发帖",
+        "版本更新"
       ],
-      "claim_status": "confirmed"
+      "claim_status": "confirmed",
+      "category": "hotfix",
+      "update_kind": "客户端",
+      "region": "CN",
+      "language": "zh-CN",
+      "statement_kind": "post"
+    },
+    {
+      "id": "taptap-884925498843467769",
+      "type": "official",
+      "season": "SS15",
+      "title": "SS15刺客信条联动定档，1月8日看前瞻",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-12-25",
+      "source_published_at": "2026-12-25",
+      "verified_on": "2026-12-30",
+      "summary": "国服官网与TapTap公告均确认北京时间1月8日20:00中文前瞻、1月15日10:00全球开服。英文官方视频另列1月8日09:00 PST（北京时间1月9日01:00）的前瞻；应按各自官方入口核对观看时间。具体联动玩法待公布。",
+      "source_url": "https://www.taptap.cn/moment/884925498843467769?group_id=207687",
+      "source_title": "〖联动预告〗火炬之光×刺客信条联动赛季定档1月15日",
+      "related_sources": [
+        {
+          "url": "https://torchlight.xd.cn/ep?f=27",
+          "title": "国服官网赛季日程"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=VkJowm40dnM",
+          "title": "国际服官方联动预告及英文日程"
+        },
+        {
+          "url": "https://www.gamespress.com/Torchlight-Infinite-Confirms-Assassins-Creed-Collaboration-Launch-and-",
+          "title": "XD英文新闻稿"
+        }
+      ],
+      "tags": [
+        "新赛季",
+        "联动",
+        "前瞻",
+        "暗鸦发帖"
+      ],
+      "claim_status": "confirmed",
+      "milestones": [
+        {
+          "title": "SS15 赛季前瞻",
+          "at": "2027-01-08T20:00:00+08:00"
+        },
+        {
+          "title": "SS15 联动赛季上线",
+          "at": "2027-01-15T10:00:00+08:00"
+        }
+      ],
+      "category": "announcement",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN",
+      "correction_note": "2026-12-30 补充中英文前瞻时刻差异；开服时刻一致。"
+    },
+    {
+      "id": "youtube-VkJowm40dnM-global-preview",
+      "type": "official",
+      "category": "announcement",
+      "season": "SS15",
+      "title": "国际服英文预告：前瞻时间与中文公告不同",
+      "author": "Torchlight: Infinite",
+      "event_at": "2026-12-24",
+      "source_published_at": "2026-12-24",
+      "verified_on": "2026-12-30",
+      "summary": "英文官方视频说明列出2027年1月8日09:00 PST前瞻（北京时间1月9日01:00），1月14日18:00 PST上线（北京时间1月15日10:00）。英文新闻稿也列出这一安排；中文官网前瞻为1月8日20:00。暂按各自公告展示，不推断直播是否同场。",
+      "source_url": "https://www.youtube.com/watch?v=VkJowm40dnM",
+      "source_title": "Torchlight: Infinite × Assassin’s Creed | A Leap of Faith. Into the Netherrealm.",
+      "related_sources": [
+        {
+          "url": "https://www.gamespress.com/Torchlight-Infinite-Confirms-Assassins-Creed-Collaboration-Launch-and-",
+          "title": "XD英文新闻稿（原稿日期12月25日）"
+        },
+        {
+          "url": "https://torchlight.xd.cn/ep?f=27",
+          "title": "中文官方日程"
+        }
+      ],
+      "tags": [
+        "国际服",
+        "前瞻",
+        "联动"
+      ],
+      "claim_status": "confirmed",
+      "region": "global",
+      "language": "en",
+      "evidence_note": "依据公开视频文字说明，非视频内口述。",
+      "milestones": [
+        {
+          "title": "SS15 英文前瞻（以英文官方预告为准）",
+          "at": "2027-01-09T01:00:00+08:00"
+        }
+      ]
     },
     {
       "id": "taptap-860269896959789142-20261223-1145",
@@ -94,9 +161,930 @@
       "source_title": "〖塔罗斯的困兽〗更新修复内容合集（12月23日条目）",
       "tags": [
         "仓库",
-        "体验优化"
+        "体验优化",
+        "暗鸦发帖",
+        "版本更新"
       ],
-      "claim_status": "confirmed"
+      "claim_status": "confirmed",
+      "category": "hotfix",
+      "update_kind": "不停服",
+      "region": "CN",
+      "language": "zh-CN",
+      "statement_kind": "post"
+    },
+    {
+      "id": "taptap-860269896959789142-20261222-1500",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "12月22日客户端更新：背饰效果异常",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-12-22T15:00:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "至高天外观修复。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-12-22 15:00）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "外观"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "客户端",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261218-1800",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "12月18日不停服更新：文字显示",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-12-18T18:00:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "文本错误修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-12-18 18:00）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "界面"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261217-1645",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "12月17日不停服更新：启动崩溃",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-12-17T16:45:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "部分设备启动稳定性修复。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-12-17 16:45）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "稳定性"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261216-1130",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "12月16日不停服更新：服务端优化",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-12-16T11:30:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "服务器优化。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-12-16 11:30）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "服务器"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261214-2010",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "12月14日不停服更新：仓库系统更新",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-12-14T20:10:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "仓库更新。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-12-14 20:10）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "仓库"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261209-1540",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "12月09日不停服更新：迷城复活异常",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-12-09T15:40:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "迷城复活及服务器修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-12-09 15:40）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "迷城"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261203-1630",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "12月03日不停服更新：交易、引导及技能",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-12-03T16:30:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "回收、石板引导、契灵、点金手、技能词缀等修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-12-03 16:30）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "技能"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261201-1705",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "12月01日不停服更新：佣兵与档案",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-12-01T17:05:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "佣兵卡顿、档案、词缀及提示调整。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-12-01 17:05）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "追随者"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261126-1530",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "11月26日不停服更新：秘法阵词缀",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-11-26T15:30:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "秘源扩散上限修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-11-26 15:30）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "塔罗斯技能"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261120-1655",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "11月20日不停服更新：仓库与交易筛选",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-11-20T16:55:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "搜索状态、经验显示及石板筛选修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-11-20 16:55）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "交易行"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261119-1630",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "11月19日不停服更新：服务端优化",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-11-19T16:30:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "服务器优化。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-11-19 16:30）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "服务器"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261117-1630",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "11月17日不停服更新：冷却提示与希雅特性",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-11-17T16:30:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "冷却音效、希雅祝福联动修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-11-17 16:30）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "希雅"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261113-1730",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "11月13日不停服更新：灵药刷新异常",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-11-13T17:30:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "灵药效果刷新修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-11-13 17:30）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "灵药"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "gamespress-20261113-ss14-hardcore",
+      "type": "official",
+      "category": "announcement",
+      "season": "SS14",
+      "title": "国际服专家模式开放时首次公布联动计划",
+      "author": "XD Games",
+      "event_at": "2026-11-13",
+      "source_published_at": "2026-11-13",
+      "verified_on": "2026-12-30",
+      "summary": "历史公告：英文新闻稿确认SS14专家服The Unbound开放，并预告与育碧联动于2027年1月推出。专家服继续采用移动施法和天命解放机制。",
+      "source_url": "https://www.gamespress.com/Torchlight-Infinite-x-Assassins-Creed-Collab-Coming-Soon-SS14-Hardcore",
+      "source_title": "Torchlight: Infinite x Assassin’s Creed Collab Coming Soon, SS14 Hardcore Server Live Now",
+      "tags": [
+        "国际服",
+        "专家服",
+        "历史公告"
+      ],
+      "claim_status": "confirmed",
+      "region": "global",
+      "language": "en"
+    },
+    {
+      "id": "taptap-860269896959789142-20261112-2215",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "11月12日不停服更新：渴瘾终局",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-11-12T22:15:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "重复进入终局异常修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-11-12 22:15）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "渴瘾"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261112-1745",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "11月12日不停服更新：异常报错",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-11-12T17:45:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "极端情况报错修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-11-12 17:45）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "稳定性"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261110-1915",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "11月10日不停服更新：契灵查询与专家服预更新",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-11-10T19:15:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "查询入口、商城活动及专家服准备；公告预告12月10日开放K8以上组队。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-11-10 19:15）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "契灵"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261109-1442",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "11月09日不停服更新：五彩魔矢计算",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-11-09T14:42:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "诸我之我伤害乘算错误修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-11-09 14:42）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "五彩魔矢"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261106-1815",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "11月06日客户端更新：连接与伤害幸运",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-11-06T18:15:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "网络、风暴之心、转伤幸运修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-11-06 18:15）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "伤害"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "客户端",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261105-1310",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "11月05日不停服更新：服务端优化",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-11-05T13:10:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "服务器优化。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-11-05 13:10）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "服务器"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261103-1535",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "11月03日不停服更新：场景及技能异常",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-11-03T15:35:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "困兽界面、荒野首领、大亨出生点及技能修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-11-03 15:35）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "玩法"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261102-1750",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "11月02日不停服更新：协同祝福异常",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-11-02T17:50:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "追随者祝福修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-11-02 17:50）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "追随者"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261030-1515",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "10月30日不停服更新：契灵配置与首领",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-10-30T15:15:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "新增常驻契灵组合、试炼无敌帧及首领修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-10-30 15:15）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "契灵"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261029-1515",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "10月29日不停服更新：塔罗斯辅助技能",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-10-29T15:15:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "塔罗斯辅助生效修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-10-29 15:15）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "技能"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261028-1535",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "10月28日不停服更新：追随者帮助与困兽提示",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-10-28T15:35:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "系统帮助、契灵确认及塔罗斯技能修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-10-28 15:35）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "困兽"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261027-1600",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "10月27日不停服更新：困兽终局收益调整",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-10-27T16:00:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "终局产出增加，狂战试炼部分首领生命降低。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-10-27 16:00）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "掉落"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261026-1630",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "10月26日不停服更新：技能显示与玩法提示",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-10-26T16:30:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "低阶始源技能隐藏、守夜预警、深空闪避及组队提示。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-10-26 16:30）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "玩法"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261023-1605",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "10月23日不停服更新：技能联动与交易筛选",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-10-23T16:05:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "标记箭雨、元素护盾、麻痹、神格筛选及礼包修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-10-23 16:05）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "交易行"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261022-1800",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "10月22日客户端更新：材质与收割伤害",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-10-22T18:00:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "PC材质、语音、收割及电光涟漪稳定性修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-10-22 18:00）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "客户端"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "客户端",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261022-1530",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "10月22日不停服更新：雪原及侵染",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-10-22T15:30:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "机关位置、侵染叠加修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-10-22 15:30）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "雪原"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261021-1640",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "10月21日不停服更新：调香搜索与战吼",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-10-21T16:40:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "交易筛选、追随者战吼叠层修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-10-21 16:40）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "交易行"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261019-1535",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "10月19日不停服更新：玩法、契灵和技能",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-10-19T15:35:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "明月场景、追随者、引导、契灵、装备及搜索修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-10-19 15:35）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "玩法"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261018-1520",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "10月18日不停服更新：开荒阶段综合修复",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-10-18T15:20:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "兑换商店、守夜、打造、交易、典狱、怒气及稳定性修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-10-18 15:20）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "开荒"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261017-1615",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "10月17日不停服更新：神格与炮轰",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-10-17T16:15:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "活动文案、神格展示及炮轰辅助冲突修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-10-17 16:15）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "技能"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "不停服",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-860269896959789142-20261016-2125",
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS14",
+      "title": "10月16日客户端更新：首日登录及加载",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-10-16T21:25:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "PC兼容、网页与支付加载修正。具体条目见官方合集对应时刻。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "SS14更新修复内容合集（2026-10-16 21:25）",
+      "tags": [
+        "版本更新",
+        "暗鸦发帖",
+        "开荒"
+      ],
+      "claim_status": "confirmed",
+      "update_kind": "客户端",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
+    },
+    {
+      "id": "taptap-829771609584700650-pacts",
+      "type": "developer",
+      "category": "statement",
+      "season": "SS13",
+      "title": "豹豹：契灵被动生效有望扩展到旧玩法",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-07-24",
+      "source_published_at": "2026-07-24",
+      "verified_on": "2026-12-30",
+      "summary": "历史发言：守夜人赛季反馈中，官方表示将在被动生效体验稳定且玩家认可的条件下，逐步推广到旧玩法。官方也说明契灵查询页接近完成。SS14的11月10日更新记录已确认游戏内新增查询网页入口；旧玩法全面被动化仍需逐项核实。",
+      "source_url": "https://www.taptap.cn/moment/829771609584700650?group_id=207687",
+      "source_title": "〖暗鸦角落〗契灵生效查询功能即将上线",
+      "related_sources": [
+        {
+          "url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+          "title": "SS14官方合集，11月10日条目"
+        }
+      ],
+      "tags": [
+        "暗鸦发帖",
+        "历史承诺",
+        "契灵",
+        "常驻"
+      ],
+      "claim_status": "confirmed",
+      "commitment_status": "查询入口已实装；旧玩法推广为有条件计划",
+      "statement_kind": "post",
+      "region": "CN",
+      "language": "zh-CN"
     }
-  ]
+  ],
+  "hotfix_coverage": {
+    "SS14": {
+      "from": "2026-10-16",
+      "through": "2026-12-29",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "records": 37,
+      "scope": "官方TapTap置顶合集截至本次核验的全部可见更新时刻（包含不停服与客户端更新），每个时刻一条索引；详情见原帖，未核实是否覆盖其他公告。",
+      "verified_on": "2026-12-30"
+    }
+  }
 }
