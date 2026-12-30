@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-30",
+  "roster_evidence": "https://www.taptap.cn/group/207687/info",
+  "accounts": [
+    {
+      "id": "591424470",
+      "name": "〖暗鸦〗豹豹",
+      "url": "https://www.taptap.cn/user/591424470",
+      "verified_as": "官方版主"
+    },
+    {
+      "id": "35044563",
+      "name": "〖暗鸦〗阿宽",
+      "url": "https://www.taptap.cn/user/35044563",
+      "verified_as": "官方版主"
+    },
+    {
+      "id": "20381",
+      "name": "水四元",
+      "url": "https://www.taptap.cn/user/20381",
+      "verified_as": "官方版主"
+    },
+    {
+      "id": "58894471",
+      "name": "肉包子大狗",
+      "url": "https://www.taptap.cn/user/58894471",
+      "verified_as": "官方版主"
+    }
+  ],
+  "sources": [
+    {
+      "id": "taptap-official",
+      "label": "TapTap 官方公告",
+      "url": "https://www.taptap.cn/app/172664/topic?type=official",
+      "priority": "P0",
+      "coverage": "已读取"
+    },
+    {
+      "id": "taptap-crow",
+      "label": "TapTap 暗鸦角落",
+      "url": "https://www.taptap.cn/app/172664/topic?group_label_id=667592&type=group_label",
+      "priority": "P0",
+      "coverage": "已定位栏目"
+    },
+    {
+      "id": "taptap-forum",
+      "label": "TapTap 论坛",
+      "url": "https://www.taptap.cn/forum/g207687",
+      "priority": "P0",
+      "coverage": "已读取列表，部分原帖暂不可读"
+    },
+    {
+      "id": "steam-cn",
+      "label": "Steam 中文公告",
+      "url": "https://steamcommunity.com/app/2315040/announcements/",
+      "priority": "P0",
+      "coverage": "已定位入口"
+    },
+    {
+      "id": "steam-global",
+      "label": "Steam 国际服公告",
+      "url": "https://steamcommunity.com/app/1974050/announcements/",
+      "priority": "P0",
+      "coverage": "已定位入口"
+    },
+    {
+      "id": "official-trailer",
+      "label": "官方 YouTube 联动预告",
+      "url": "https://www.youtube.com/watch?v=VkJowm40dnM",
+      "priority": "P0",
+      "coverage": "已核对视频说明"
+    },
+    {
+      "id": "tieba",
+      "label": "百度贴吧 火炬之光无限吧",
+      "url": "https://tieba.baidu.com/f?kw=%E7%81%AB%E7%82%AC%E4%B9%8B%E5%85%89%E6%97%A0%E9%99%90",
+      "priority": "P1",
+      "coverage": "入口已发现，当前帖子待补证"
+    },
+    {
+      "id": "reddit",
+      "label": "Reddit r/TorchlightInfinite",
+      "url": "https://www.reddit.com/r/TorchlightInfinite/",
+      "priority": "P1",
+      "coverage": "入口已发现，需逐帖核实"
+    },
+    {
+      "id": "steam-discussion",
+      "label": "Steam 讨论区",
+      "url": "https://steamcommunity.com/app/1974050/discussions",
+      "priority": "P1",
+      "coverage": "已定位入口"
+    },
+    {
+      "id": "discord",
+      "label": "官方 Discord",
+      "url": "https://discord.com/servers/891910071800463370",
+      "priority": "P1",
+      "coverage": "仅公开页面已定位，频道消息访问未确认"
+    },
+    {
+      "id": "nga",
+      "label": "NGA",
+      "priority": "P1",
+      "coverage": "待核实具体火炬板块及原帖"
+    },
+    {
+      "id": "bilibili",
+      "label": "B站官方视频、动态与直播",
+      "priority": "P0",
+      "coverage": "待核实官方主页及视频原文"
+    },
+    {
+      "id": "douyin",
+      "label": "抖音官方账号与直播",
+      "priority": "P1",
+      "coverage": "待核实可读取的公开来源"
+    },
+    {
+      "id": "weixin",
+      "label": "官方微信公众号",
+      "priority": "P1",
+      "coverage": "公开文章可读取时采集"
+    }
+  ]
+}
