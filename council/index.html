@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="./heat-scene.css?v=20261012-1">
   <link rel="stylesheet" href="./bomb-game.css?v=20261013-top1">
   <link rel="stylesheet" href="./mobile-bomb-dock.css?v=20261013-1">
+  <link rel="stylesheet" href="./news/hub.css?v=20261230-2">
+  <script defer src="./news/news.js?v=20261230-2"></script>
   <script type="module" src="./live-bootstrap.js?v=20261014-community"></script>
 </head>
 <body>
@@ -44,7 +46,7 @@
         <div class="eyebrow"><span class="eyebrow-burst">✳</span> SS14 · 塔罗斯的困兽 <span class="eyebrow-sep">/</span> 玩家议会</div>
         <h1 id="site-title">火炬议会，<br><em>炸策划大会！</em></h1>
         <p class="intro-description">你最想问策划什么？选问题、扔炸弹，把它顶上去。英雄开荒投票在页面下方。</p>
-        <p class="intro-description"><a class="sticker-nav" href="./news/">SS15 赛季情报 · 暗鸦发言 ↗</a></p>
+        
       </div>
       <aside class="countdown-card" aria-label="新赛季开服时间">
         <span class="countdown-label">距离新赛季开服</span>
@@ -67,6 +69,20 @@
             </span>
           </button>
         </div>
+    </section>
+
+    <section id="intelligence" class="council-intel ci-home" aria-labelledby="ci-home-title">
+      <header class="ci-heading">
+        <div><span class="ci-kicker">赛季资讯</span><h2 id="ci-home-title">火炬情报站</h2><p>暗鸦说了什么、版本改了什么、海外玩家在聊什么。</p></div>
+        <a class="ci-primary" href="./news/">全部情报 ↗</a>
+      </header>
+      <div class="ci-milestones" data-ci-milestones aria-label="赛季重要时间"></div>
+      <nav class="ci-nav" aria-label="情报栏目">
+        <a href="./news/?view=official">最新公告</a><a href="./news/?view=statements">暗鸦发言</a><a href="./news/?view=hotfix">热修档案</a><a href="./news/?view=domestic">国内社区</a><a href="./news/?view=overseas">海外论坛</a><a href="./news/?view=rumor">小道消息</a>
+      </nav>
+      <div class="ci-home-grid" data-ci-home-grid></div>
+      <p class="ci-status" data-ci-status role="status">正在加载赛季情报…</p>
+      <noscript><p><a href="./news/">进入完整情报站查看资料。</a></p></noscript>
     </section>
 
     <section class="bomb-game-section" id="topics" aria-labelledby="bomb-game-title">

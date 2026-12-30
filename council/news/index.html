@@ -4,19 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff4dd">
-<meta name="description" content="火炬议会赛季情报：官方蓝贴、暗鸦发言、玩家社区讨论及版本变化，附原始出处。">
-<title>赛季情报 · 火炬议会</title>
+<meta name="description" content="火炬情报站：中外赛季公告、暗鸦发帖与回复、按赛季查询的热修档案、国内外论坛和未确认消息，附原帖出处。">
+<title>火炬情报站 · 火炬议会</title>
 <link rel="canonical" href="https://torchlightskill.com/council/news/">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./news.css?v=1">
-<script defer src="./news.js?v=1"></script>
+<link rel="stylesheet" href="./hub.css?v=20261230-2">
+<script defer src="./news.js?v=20261230-2"></script>
 </head>
-<body><main class="news-page">
-<header class="top"><a class="brand" href="../">✳ 火炬议会 <small>TORCHLIGHT COUNCIL</small></a><a class="back" href="../">返回议会 ↗</a></header>
-<section class="intro"><span class="eyebrow">赛季情报 · 官方与社区追踪</span><h1>火炬<span>情报站</span></h1><p>新赛季、暗鸦发言、版本调整和玩家讨论，按时间整理，附原始出处。</p></section>
-<section class="milestones" id="milestones" aria-label="赛季重要时间"></section>
-<section class="controls" aria-label="筛选资讯"><div class="tabs" role="group" aria-label="内容类型"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="official" aria-pressed="false">官方公告</button><button data-filter="developer" aria-pressed="false">暗鸦答疑</button><button data-filter="community" aria-pressed="false">社区讨论</button><button data-filter="accounts" aria-pressed="false">账号发言</button></div><label class="search"><span>搜索</span><input type="search" id="query" placeholder="英雄、掉落、玩法、暗鸦…"></label></section>
-<p class="state" id="state" role="status">正在读取已发布情报…</p>
-<section id="feed" class="feed" aria-label="赛季资讯列表"></section>
-<section class="sources"><h2>官方账号追踪</h2><p>以下为 TapTap 认证官方版主；具体发言人的职责以原始来源为准。</p><div id="accounts" class="accounts"></div><p><a href="https://www.taptap.cn/group/207687/info" rel="noopener noreferrer" target="_blank">核对官方版主名单 ↗</a></p></section>
-<footer>玩家独立整理，与官方无隶属关系。社区观点与官方确认内容分开标注；无法验证的消息不作已确认情报发布。</footer></main></body></html>
+<body><main class="news-page council-intel ci-full">
+<header class="top"><a class="brand" href="../">✳ 火炬议会 <small>TORCHLIGHT COUNCIL</small></a><a class="back" href="../#intelligence">返回议会 ↗</a></header>
+<section class="intro"><span class="ci-kicker">赛季档案与社区情报</span><h1>火炬<span>情报站</span></h1><p>查看官方原帖、暗鸦发言与回复、历季热修，以及国内外玩家讨论。</p></section>
+<div class="ci-milestones" data-ci-milestones aria-label="赛季重要时间"></div>
+<section class="ci-controls" aria-label="筛选情报">
+  <div class="ci-tabs" role="group" aria-label="内容栏目" data-ci-tabs>
+    <button type="button" data-view="all" aria-pressed="true">全部</button>
+    <button type="button" data-view="official" aria-pressed="false">最新公告</button>
+    <button type="button" data-view="statements" aria-pressed="false">暗鸦发言</button>
+    <button type="button" data-view="hotfix" aria-pressed="false">热修档案</button>
+    <button type="button" data-view="domestic" aria-pressed="false">国内社区</button>
+    <button type="button" data-view="overseas" aria-pressed="false">海外论坛</button>
+    <button type="button" data-view="rumor" aria-pressed="false">小道消息</button>
+  </div>
+  <div class="ci-filters">
+    <label>赛季<select id="ci-season"><option value="all">全部赛季</option></select></label>
+    <label id="ci-account-wrap" hidden>账号<select id="ci-account"><option value="all">全部追踪账号</option></select></label>
+    <label id="ci-statement-wrap" hidden>类型<select id="ci-statement"><option value="all">发帖与回复</option><option value="post">主动发帖</option><option value="reply">回复玩家</option></select></label>
+    <label class="ci-search">搜索<input type="search" id="ci-query" placeholder="英雄、掉落、玩法、暗鸦…"></label>
+    <label>排序<select id="ci-order"><option value="desc">最新优先</option><option value="asc">从早到晚</option></select></label>
+  </div>
+</section>
+<p class="ci-coverage" id="ci-coverage" hidden></p>
+<p class="ci-status" data-ci-status role="status">正在读取已发布情报…</p>
+<section id="ci-feed" class="ci-feed" aria-label="情报列表"></section>
+<details class="ci-source-details"><summary>追踪账号与来源覆盖</summary><div id="ci-accounts" class="ci-accounts"></div><div id="ci-sources" class="ci-source-list"></div></details>
+<footer>玩家独立整理，与官方无隶属关系。未确认消息独立标识；采集时间不等于发帖时间。以原帖和正式公告为准。</footer>
+</main></body></html>

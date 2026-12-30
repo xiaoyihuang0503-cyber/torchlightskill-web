@@ -1075,6 +1075,150 @@
       "statement_kind": "post",
       "region": "CN",
       "language": "zh-CN"
+    },
+    {
+      "type": "community",
+      "category": "discussion",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit",
+      "season": "未确认",
+      "event_at": null,
+      "source_published_at": null,
+      "date_status": "unknown",
+      "verified_on": "2026-12-30",
+      "claim_status": "player_view",
+      "id": "reddit-1yl8y7s",
+      "title": "赛季后期搬砖：碎片化时间还能怎么赚初火？",
+      "author": "Tyremmie",
+      "source_title": "Struggling to farm FE this season",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1yl8y7s/struggling_to_farm_fe_this_season/",
+      "summary": "一位手机端玩家希望找到适合每次10–40分钟游戏时间的收益路线。评论讨论了赛季末交易变慢、短时刷图难以依赖高额随机掉落等问题。所述收益与市场变化属于玩家体验，并非全服统计。",
+      "tags": [
+        "搬砖",
+        "初火",
+        "移动端",
+        "赛季末"
+      ]
+    },
+    {
+      "type": "community",
+      "category": "discussion",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit",
+      "season": "未确认",
+      "event_at": null,
+      "source_published_at": null,
+      "date_status": "unknown",
+      "verified_on": "2026-12-30",
+      "claim_status": "player_view",
+      "id": "reddit-1yjqw6o",
+      "title": "专家服讨论：单人自力更生模式的英雄平衡",
+      "author": "omegaenergy",
+      "source_title": "most challenging ssf hc season for majority of classess",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1yjqw6o/most_challenging_ssf_hc_season_for_majority_of/",
+      "summary": "发帖者认为硬狂暴机制与装备上限提高了旅人7的伤害门槛，并根据亚服榜单个人观察，提出不同英雄的通关难度差距过大。其排行样本和机制数值尚未独立核实。",
+      "tags": [
+        "专家服",
+        "SSF HC",
+        "旅人",
+        "英雄平衡"
+      ]
+    },
+    {
+      "type": "community",
+      "category": "discussion",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit",
+      "season": "未确认",
+      "event_at": null,
+      "source_published_at": null,
+      "date_status": "unknown",
+      "verified_on": "2026-12-30",
+      "claim_status": "player_view",
+      "id": "reddit-1yf6brz",
+      "title": "零氪能玩到什么程度？海外玩家争论契灵与收益差距",
+      "author": "shade861",
+      "source_title": "F2p friendly?",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1yf6brz/f2p_friendly/",
+      "summary": "新玩家询问零氪是否能顺利刷高阶地图。部分回复认为可通过多赛季积累契灵完成主要内容，也有人指出高阶搬砖策略、可选玩法和竞速体验仍受付费契灵影响。帖子呈现不同玩家观点，不构成官方收益或通关承诺。",
+      "tags": [
+        "零氪",
+        "契灵",
+        "搬砖",
+        "付费体验"
+      ]
+    },
+    {
+      "type": "community",
+      "category": "discussion",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit",
+      "season": "未确认",
+      "event_at": null,
+      "source_published_at": null,
+      "date_status": "unknown",
+      "verified_on": "2026-12-30",
+      "claim_status": "player_view",
+      "id": "reddit-1yc76yd",
+      "title": "海外三个玩家工具宣布协作，尝试统一构筑分享格式",
+      "author": "julien-sz",
+      "source_title": "TLI tool devs teamed up: build sharing, one-click import into TorchOfBuilding, public builds and open game data",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1yc76yd/tli_tool_devs_teamed_up_build_sharing_oneclick/",
+      "summary": "TLI Companion 作者称与 TorchOfBuilding、TLI Toolkit 的制作者开展协作，围绕 TOB1 构筑格式、分享链接与公开数据接口互通。部分功能仍在后续版本计划中，工具数据和功能未经本网站独立测试。",
+      "related_sources": [
+        {
+          "url": "https://github.com/tlidpscalc/TorchOfBuilding/releases",
+          "title": "TorchOfBuilding releases（原帖链接）"
+        },
+        {
+          "url": "https://tlitoolkit.com",
+          "title": "TLI Toolkit（原帖链接）"
+        },
+        {
+          "url": "https://tlicompanion.com",
+          "title": "TLI Companion（原帖链接）"
+        }
+      ],
+      "tags": [
+        "社区工具",
+        "构筑分享",
+        "开放数据"
+      ]
+    },
+    {
+      "type": "community",
+      "category": "discussion",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit",
+      "season": "未确认",
+      "event_at": null,
+      "source_published_at": null,
+      "date_status": "unknown",
+      "verified_on": "2026-12-30",
+      "claim_status": "player_view",
+      "id": "reddit-1yo5gti",
+      "title": "TLI Dummy Lab：浏览器端构筑编辑与木桩伤害计算工具",
+      "author": "TomSelleck09",
+      "source_title": "TLI Dummy Lab – free in-browser build planner & dummy DPS calculator for Torchlight: Infinite",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1yo5gti/tli_dummy_lab_free_inbrowser_build_planner_dummy/",
+      "summary": "作者发布自制的网页构筑编辑和伤害计算工具，介绍日志与构筑码导入、伤害来源拆解及打造计算功能，并表示项目仍在开发。工具能力以作者说明为准，数值准确性未独立验证。",
+      "related_sources": [
+        {
+          "url": "https://github.com/TomSelleck09/TLI-Dummy-Lab",
+          "title": "作者提供的 GitHub 项目"
+        }
+      ],
+      "tags": [
+        "社区工具",
+        "木桩",
+        "伤害计算",
+        "构筑"
+      ]
     }
   ],
   "hotfix_coverage": {
