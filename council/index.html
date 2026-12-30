@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="./heat-scene.css?v=20261012-1">
   <link rel="stylesheet" href="./bomb-game.css?v=20261013-top1">
   <link rel="stylesheet" href="./mobile-bomb-dock.css?v=20261013-1">
+  <link rel="stylesheet" href="./news/news.css?v=20261230-desk2">
+  <script type="module" src="./news/news.js?v=20261230-desk2"></script>
   <script type="module" src="./live-bootstrap.js?v=20261014-community"></script>
 </head>
 <body>
@@ -32,6 +34,7 @@
       <span class="logo-copy"><strong>火炬议会</strong><small>TORCHLIGHT COUNCIL</small></span>
     </a>
     <nav class="header-actions" aria-label="导航">
+      <a class="sticker-nav" href="#intel-news">火炬情报</a>
       <a class="sticker-nav" href="#topics">💣 炸策划</a>
       <a class="sticker-nav" href="#hero-board">👑 英雄榜</a>
       <a class="sticker-nav" href="#all-heroes">🎰 选英雄</a>
@@ -44,7 +47,7 @@
         <div class="eyebrow"><span class="eyebrow-burst">✳</span> SS14 · 塔罗斯的困兽 <span class="eyebrow-sep">/</span> 玩家议会</div>
         <h1 id="site-title">火炬议会，<br><em>炸策划大会！</em></h1>
         <p class="intro-description">你最想问策划什么？选问题、扔炸弹，把它顶上去。英雄开荒投票在页面下方。</p>
-        <p class="intro-description"><a class="sticker-nav" href="./news/">SS15 赛季情报 · 暗鸦发言 ↗</a></p>
+        
       </div>
       <aside class="countdown-card" aria-label="新赛季开服时间">
         <span class="countdown-label">距离新赛季开服</span>
@@ -67,6 +70,19 @@
             </span>
           </button>
         </div>
+    </section>
+
+    <section id="intel-news" class="intel-desk intel-home" data-intel-view="home" aria-labelledby="intel-title">
+      <header class="intel-head">
+        <div>
+          <h2 id="intel-title">火炬<span>情报站</span></h2>
+          <p>新赛季消息、暗鸦发言、热修记录和社区风声。</p>
+        </div>
+        <a class="intel-cta" href="./news/">全部情报 ↗</a>
+      </header>
+      <div class="intel-milestones" data-intel-milestones aria-label="赛季日程"></div>
+      <p class="intel-state" data-intel-state role="status">正在加载已发布情报…</p>
+      <div class="intel-home-grid" data-intel-home></div>
     </section>
 
     <section class="bomb-game-section" id="topics" aria-labelledby="bomb-game-title">
