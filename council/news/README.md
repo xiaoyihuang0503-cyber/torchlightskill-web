@@ -16,3 +16,11 @@ data.json 为唯一网页数据入口。items 追加或按稳定 id 修订，保
 
 ## 发布
 若无实质新增或更正，不提交，不重复发布旧新闻。更新前重读 main 最新 blob 和 data.json，去重、核对原文、校验 JSON 及字段。分支从最新 main 创建；仅改 council/news/ 允许的内容文件，创建 PR；检查差异范围、有效 JSON、唯一 ID、HTTPS 来源及已存在新闻是否保留，再按已授权流程 squash merge（使用 head SHA；禁止强推或越过保护）。若冲突或权限不足，报告而非覆盖。核对 GitHub Pages 实际部署和公开 URL，不能访问时区分代码合并与线上验收。每轮报告新增/更新条数、来源、PR/commit、发布验证状态、不可访问来源及最重要的新增消息。不捏造完成度。
+
+
+## 栏目与扩展数据约定（2026-12-30）
+首页与完整情报页共享 data.json，不为每轮采集另改页面代码。栏目为最新公告、暗鸦发言与回复、赛季热修、国内社区、海外论坛、小道消息。既有 schema_version=1 保持兼容。新增分类使用 category（announcement/statement/hotfix/discussion/rumor），region（CN/global）、language（zh-CN/en/其他）、platform（来源平台）。海外社区保留 source_title 原文标题、原始链接和准确中文摘要；仅是玩家观点的内容使用 claim_status="player_view"，开发者发言必须先核实身份。
+可读取原帖正文但只得到缓存相对时间时，仅普通讨论允许 event_at:null、source_published_at:null、date_status:"unknown"；verified_on 记录实际采集核对日期，season:"未确认"。页面明确展示“发帖日期待核实”及采集日期，不把它列为当日新消息、不推断赛季。待取得准确日期后更新原 id。官方公告、回复、热修、传闻不得借此放宽证据要求。
+暗鸦发帖与回复分别使用 statement_kind:"post"/"reply"；回复附 reply_to（被回复问题简述）和原回复直链、实际发言时间，可选 quote（短引文）及 commitment_status（承诺状态）。禁止用转述伪造原话。热修必须为 category:"hotfix"、season:"SS数字"、已核实 event_at；维护 hotfix_coverage[season] 的 from/through/records/scope/source_url，按开服至赛季结束持续回补；旧赛季保留，SS15 后自动创建新赛季档案，不用新记录覆盖旧赛季。热修归档按事件日期从早到晚查看。
+小道消息仅收录有公开原始帖、实际时间和具体可验证线索的游戏相关传闻，category:"rumor"、type:"community"、claim_status:"unconfirmed"；记录 confidence_note（证据与可信度依据）及 verification_gap（待验证点）；不得混入官宣或传播私人泄露、个人指控。后续证实/辟谣修订同 id 并留更正说明。无合格记录的栏目展示空状态，不能填充虚构内容。
+优先跟进国际服 Crow's Corner、Reddit、Steam 讨论、公开 Discord 发言及其他已验证的中外论坛；每轮兼顾最新内容、历史热修覆盖与原帖/回复日期缺口，区分采集日期与发帖日期。原有发布范围与安全约束继续有效。
