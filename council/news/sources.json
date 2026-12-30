@@ -42,7 +42,7 @@
       "label": "TapTap 暗鸦角落",
       "url": "https://www.taptap.cn/app/172664/topic?group_label_id=667592&type=group_label",
       "priority": "P0",
-      "coverage": "已读取栏目及7月24日豹豹历史发帖；未取得近期暗鸦单独回复永久链接",
+      "coverage": "核实阿宽2025-06-13集中答疑的三个问题；未取得近期单独回复直链。",
       "evidence_url": "https://www.taptap.cn/moment/829771609584700650?group_id=207687"
     },
     {
@@ -50,7 +50,7 @@
       "label": "TapTap 论坛",
       "url": "https://www.taptap.cn/forum/g207687",
       "priority": "P0",
-      "coverage": "已读取列表，部分原帖暂不可读"
+      "coverage": "新增棱镜掉率反馈原帖；仅相对时间，按日期待核实讨论入库；四个官方个人页正文未能读取。"
     },
     {
       "id": "steam-cn",
@@ -85,7 +85,7 @@
       "label": "Reddit r/TorchlightInfinite",
       "url": "https://www.reddit.com/r/TorchlightInfinite/",
       "priority": "P0",
-      "coverage": "已直接读取5条玩家原帖及部分公开回复，发布中文摘要；缓存仅显示相对时间，绝对发帖日期与所属赛季暂未核实，已明确标注。",
+      "coverage": "已读取6条不同玩家原帖及部分公开回复；相对时间未转换为绝对日期，待补证。",
       "evidence_url": "https://www.reddit.com/r/TorchlightInfinite/new/"
     },
     {
@@ -166,14 +166,22 @@
       "label": "TapTap SS12 明月狂想曲更新合集",
       "url": "https://www.taptap.cn/moment/794283029106265879?group_id=207687",
       "priority": "P1",
-      "coverage": "原帖可读，覆盖待逐条回补。"
+      "coverage": "官方TapTap合集中已核实的29次实际更新；6月9日另有计划维护（原文UTC+6），尚未核实完成，不计入热修。6月24日及25日仅公布日期；独立公告待补。"
     },
     {
       "id": "taptap-ss11-hotfix",
       "label": "TapTap SS11 渴瘾症更新合集",
       "url": "https://www.taptap.cn/moment/761267368889419009",
       "priority": "P1",
-      "coverage": "原帖可读，覆盖待逐条回补。"
+      "coverage": "官方TapTap合集中22次可见更新时刻（含客户端更新、回退），原帖首次发布时间未单独核实，按各更新标注日期归档；其他独立公告待补。"
+    },
+    {
+      "id": "bahamut",
+      "label": "巴哈姆特 火炬之光：无限哈啦板",
+      "url": "https://forum.gamer.com.tw/B.php?bsn=74756",
+      "priority": "P1",
+      "coverage": "繁体中文官网直接链接已核实；论坛正文当前无法读取，暂不发布帖子。",
+      "evidence_url": "https://torchlight.xd.com/tw/index"
     }
   ]
 }
