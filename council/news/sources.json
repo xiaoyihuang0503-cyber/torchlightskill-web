@@ -85,15 +85,15 @@
       "label": "Reddit r/TorchlightInfinite",
       "url": "https://www.reddit.com/r/TorchlightInfinite/",
       "priority": "P0",
-      "coverage": "已读取new列表及TLI Dummy Lab等公开原帖；相对时间与缓存日期无法精确核对，未入库",
-      "evidence_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1yo5gti/tli_dummy_lab_free_inbrowser_build_planner_dummy/"
+      "coverage": "已直接读取5条玩家原帖及部分公开回复，发布中文摘要；缓存仅显示相对时间，绝对发帖日期与所属赛季暂未核实，已明确标注。",
+      "evidence_url": "https://www.reddit.com/r/TorchlightInfinite/new/"
     },
     {
       "id": "steam-discussion",
       "label": "Steam 讨论区",
       "url": "https://steamcommunity.com/app/1974050/discussions",
       "priority": "P0",
-      "coverage": "可读取公开讨论列表，缓存约两周，未核实本周新帖日期"
+      "coverage": "已读取国际服公开讨论列表；暂未取得相关逐帖永久链接与准确发帖日，不把列表标题当完整消息。"
     },
     {
       "id": "discord",
@@ -145,7 +145,7 @@
       "label": "国际服官方论坛 Crow's Corner",
       "url": "https://torchlightforum.com/",
       "priority": "P0",
-      "coverage": "官网与官方YouTube链接确认；当前无法读取论坛原帖"
+      "coverage": "已确认国际服官方论坛入口；当前访问受限，尚未核实逐条帖子或回复。"
     },
     {
       "id": "gamespress",
