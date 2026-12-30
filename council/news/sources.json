@@ -42,7 +42,7 @@
       "label": "TapTap 暗鸦角落",
       "url": "https://www.taptap.cn/app/172664/topic?group_label_id=667592&type=group_label",
       "priority": "P0",
-      "coverage": "核实阿宽2025-06-13集中答疑的三个问题；未取得近期单独回复直链。",
+      "coverage": "新增2025-08-08掉落争议说明、2025-06-06集中答疑三个问题；核实2026-07-29契灵查询页试运行。近期单条回复直链仍未取得。",
       "evidence_url": "https://www.taptap.cn/moment/829771609584700650?group_id=207687"
     },
     {
@@ -57,7 +57,7 @@
       "label": "Steam 中文公告",
       "url": "https://steamcommunity.com/app/2315040/announcements/",
       "priority": "P0",
-      "coverage": "已定位入口"
+      "coverage": "已读取中文公告列表，首项仍为SS14赛季更新日志。"
     },
     {
       "id": "steam-global",
@@ -85,7 +85,7 @@
       "label": "Reddit r/TorchlightInfinite",
       "url": "https://www.reddit.com/r/TorchlightInfinite/",
       "priority": "P0",
-      "coverage": "已读取6条不同玩家原帖及部分公开回复；相对时间未转换为绝对日期，待补证。",
+      "coverage": "已核验9条原帖及部分评论；本轮新增掌机新手体验、TLI Companion测试计划和狂人1进阶讨论。仅相对时间，待补绝对日期。",
       "evidence_url": "https://www.reddit.com/r/TorchlightInfinite/new/"
     },
     {
@@ -100,7 +100,7 @@
       "label": "官方 Discord",
       "url": "https://discord.com/servers/891910071800463370",
       "priority": "P0",
-      "coverage": "可读取官方服务器公共介绍及平台自动摘要；未取得逐条原消息永久链接，不把摘要当原话"
+      "coverage": "本轮再次读取服务器公共介绍，未取得原始消息永久链接。"
     },
     {
       "id": "nga",
@@ -138,14 +138,14 @@
       "label": "国际服英文官网",
       "url": "https://torchlight.xd.com/us/index",
       "priority": "P0",
-      "coverage": "已读取，官网公开链接含独立官方论坛"
+      "coverage": "英文官网标题明确为1月8日9 AM PST；XD新闻稿同步证实。"
     },
     {
       "id": "official-forum-global",
       "label": "国际服官方论坛 Crow's Corner",
       "url": "https://torchlightforum.com/",
       "priority": "P0",
-      "coverage": "已确认国际服官方论坛入口；当前访问受限，尚未核实逐条帖子或回复。"
+      "coverage": "已再次尝试访问，暂不可读取原帖。"
     },
     {
       "id": "gamespress",
@@ -182,6 +182,20 @@
       "priority": "P1",
       "coverage": "繁体中文官网直接链接已核实；论坛正文当前无法读取，暂不发布帖子。",
       "evidence_url": "https://torchlight.xd.com/tw/index"
+    },
+    {
+      "id": "taptap-ss10-hotfix",
+      "label": "TapTap SS10 叠界更新合集",
+      "url": "https://www.taptap.cn/moment/726134730893821009?group_id=207687",
+      "priority": "P1",
+      "coverage": "已核验39个更新时刻，2025-10-11至2026-01-07；其他独立公告待核实。"
+    },
+    {
+      "id": "official-tw",
+      "label": "繁体中文官方预约专题",
+      "url": "https://torchlight.xd.com/tw?language=zh_CN",
+      "priority": "P0",
+      "coverage": "已核实中文前瞻与开服、区域预约与行程订阅。秘密任务仅有列表标题，未取得单篇官方活动正文，暂不入库。"
     }
   ]
 }
