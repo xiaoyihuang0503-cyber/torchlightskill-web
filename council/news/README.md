@@ -24,3 +24,6 @@ data.json 为唯一网页数据入口。items 追加或按稳定 id 修订，保
 暗鸦发帖与回复分别使用 statement_kind:"post"/"reply"；回复附 reply_to（被回复问题简述）和原回复直链、实际发言时间，可选 quote（短引文）及 commitment_status（承诺状态）。禁止用转述伪造原话。热修必须为 category:"hotfix"、season:"SS数字"、已核实 event_at；维护 hotfix_coverage[season] 的 from/through/records/scope/source_url，按开服至赛季结束持续回补；旧赛季保留，SS15 后自动创建新赛季档案，不用新记录覆盖旧赛季。热修归档按事件日期从早到晚查看。
 小道消息仅收录有公开原始帖、实际时间和具体可验证线索的游戏相关传闻，category:"rumor"、type:"community"、claim_status:"unconfirmed"；记录 confidence_note（证据与可信度依据）及 verification_gap（待验证点）；不得混入官宣或传播私人泄露、个人指控。后续证实/辟谣修订同 id 并留更正说明。无合格记录的栏目展示空状态，不能填充虚构内容。
 优先跟进国际服 Crow's Corner、Reddit、Steam 讨论、公开 Discord 发言及其他已验证的中外论坛；每轮兼顾最新内容、历史热修覆盖与原帖/回复日期缺口，区分采集日期与发帖日期。原有发布范围与安全约束继续有效。
+
+## 首页呈现与跨赛季档案（2026-12-30 补充）
+首页为完整主栏目；主动发言和公开回复独立列表，追踪账号可按身份筛选。回复有被回复的问题、官方摘要和原始出处；未取得证据时保持空态。热修首页显示指定赛季最近三次更新，详情默认按真实事件时间从早到晚；全部赛季模式分组展示。赛季及账号列表从 data.json / sources.json 自动生成，不需为 SS16 等未来赛季另改前端。所有资讯保留原始证据；历史合集中覆盖范围仅指所核实的实际更新时刻，不等于整个赛季无遗漏。
