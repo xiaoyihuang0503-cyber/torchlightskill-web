@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_on": "2026-12-30",
+  "verified_on": "2026-12-31",
   "roster_evidence": "https://www.taptap.cn/group/207687/info",
   "accounts": [
     {
@@ -42,7 +42,7 @@
       "label": "TapTap 暗鸦角落",
       "url": "https://www.taptap.cn/app/172664/topic?group_label_id=667592&type=group_label",
       "priority": "P0",
-      "coverage": "新增2025-08-08掉落争议说明、2025-06-06集中答疑三个问题；核实2026-07-29契灵查询页试运行。近期单条回复直链仍未取得。",
+      "coverage": "新增2025-08-08掉落争议说明、2025-06-06集中答疑三个问题；核实2026-07-29契灵查询页试运行。近期单条回复直链仍未取得。 12月31日补入阿宽2025-07-20、07-25、09-12公开发帖。",
       "evidence_url": "https://www.taptap.cn/moment/829771609584700650?group_id=207687"
     },
     {
@@ -85,7 +85,7 @@
       "label": "Reddit r/TorchlightInfinite",
       "url": "https://www.reddit.com/r/TorchlightInfinite/",
       "priority": "P0",
-      "coverage": "已核验9条原帖及部分评论；本轮新增掌机新手体验、TLI Companion测试计划和狂人1进阶讨论。仅相对时间，待补绝对日期。",
+      "coverage": "已核验9条原帖及部分评论；本轮新增掌机新手体验、TLI Companion测试计划和狂人1进阶讨论。仅相对时间，待补绝对日期。 12月31日补入专家模式构筑求助及TorchOfBuilding Alpha原帖，日期仍待补证。",
       "evidence_url": "https://www.reddit.com/r/TorchlightInfinite/new/"
     },
     {
@@ -196,6 +196,13 @@
       "url": "https://torchlight.xd.com/tw?language=zh_CN",
       "priority": "P0",
       "coverage": "已核实中文前瞻与开服、区域预约与行程订阅。秘密任务仅有列表标题，未取得单篇官方活动正文，暂不入库。"
+    },
+    {
+      "id": "taptap-ss9-hotfix",
+      "label": "TapTap SS9 头号通缉更新合集",
+      "url": "https://www.taptap.cn/moment/695362560546835968",
+      "priority": "P1",
+      "coverage": "已核实2025-07-18至2025-09-16共37个可见更新时刻；其他独立公告待核。"
     }
   ]
 }
