@@ -34,14 +34,16 @@
       "label": "TapTap 官方公告",
       "url": "https://www.taptap.cn/app/172664/topic?type=official",
       "priority": "P0",
-      "coverage": "已读取"
+      "coverage": "置顶热修合集37个时刻已核对，12月29日为最新可见条目",
+      "evidence_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687"
     },
     {
       "id": "taptap-crow",
       "label": "TapTap 暗鸦角落",
       "url": "https://www.taptap.cn/app/172664/topic?group_label_id=667592&type=group_label",
       "priority": "P0",
-      "coverage": "已定位栏目"
+      "coverage": "已读取栏目及7月24日豹豹历史发帖；未取得近期暗鸦单独回复永久链接",
+      "evidence_url": "https://www.taptap.cn/moment/829771609584700650?group_id=207687"
     },
     {
       "id": "taptap-forum",
@@ -62,14 +64,14 @@
       "label": "Steam 国际服公告",
       "url": "https://steamcommunity.com/app/1974050/announcements/",
       "priority": "P0",
-      "coverage": "已定位入口"
+      "coverage": "已读取国际服公告列表，当前结果仍显示SS14"
     },
     {
       "id": "official-trailer",
       "label": "官方 YouTube 联动预告",
       "url": "https://www.youtube.com/watch?v=VkJowm40dnM",
       "priority": "P0",
-      "coverage": "已核对视频说明"
+      "coverage": "已核实英文说明的前瞻及开服时间，与中文前瞻相差5小时"
     },
     {
       "id": "tieba",
@@ -82,22 +84,23 @@
       "id": "reddit",
       "label": "Reddit r/TorchlightInfinite",
       "url": "https://www.reddit.com/r/TorchlightInfinite/",
-      "priority": "P1",
-      "coverage": "入口已发现，需逐帖核实"
+      "priority": "P0",
+      "coverage": "已读取new列表及TLI Dummy Lab等公开原帖；相对时间与缓存日期无法精确核对，未入库",
+      "evidence_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1yo5gti/tli_dummy_lab_free_inbrowser_build_planner_dummy/"
     },
     {
       "id": "steam-discussion",
       "label": "Steam 讨论区",
       "url": "https://steamcommunity.com/app/1974050/discussions",
-      "priority": "P1",
-      "coverage": "已定位入口"
+      "priority": "P0",
+      "coverage": "可读取公开讨论列表，缓存约两周，未核实本周新帖日期"
     },
     {
       "id": "discord",
       "label": "官方 Discord",
       "url": "https://discord.com/servers/891910071800463370",
-      "priority": "P1",
-      "coverage": "仅公开页面已定位，频道消息访问未确认"
+      "priority": "P0",
+      "coverage": "可读取官方服务器公共介绍及平台自动摘要；未取得逐条原消息永久链接，不把摘要当原话"
     },
     {
       "id": "nga",
@@ -122,6 +125,34 @@
       "label": "官方微信公众号",
       "priority": "P1",
       "coverage": "公开文章可读取时采集"
+    },
+    {
+      "id": "official-cn",
+      "label": "中文官方赛季专题",
+      "url": "https://torchlight.xd.cn/ep?f=27",
+      "priority": "P0",
+      "coverage": "已核实SS15中文前瞻及开服"
+    },
+    {
+      "id": "official-global",
+      "label": "国际服英文官网",
+      "url": "https://torchlight.xd.com/us/index",
+      "priority": "P0",
+      "coverage": "已读取，官网公开链接含独立官方论坛"
+    },
+    {
+      "id": "official-forum-global",
+      "label": "国际服官方论坛 Crow's Corner",
+      "url": "https://torchlightforum.com/",
+      "priority": "P0",
+      "coverage": "官网与官方YouTube链接确认；当前无法读取论坛原帖"
+    },
+    {
+      "id": "gamespress",
+      "label": "XD英文新闻稿",
+      "url": "https://www.gamespress.com/Torchlight-Infinite-Confirms-Assassins-Creed-Collaboration-Launch-and-",
+      "priority": "P0",
+      "coverage": "已读取12月25日原稿（12月28日发布）及11月13日公告"
     }
   ]
 }
