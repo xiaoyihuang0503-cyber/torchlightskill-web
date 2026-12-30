@@ -50,3 +50,5 @@
  .ci-tracked-accounts{gap:5px}.ci-account-link{font-size:12px}
  .ci-archive-seasons button{min-height:44px}
 }
+
+.ci-statement-group+.ci-statement-group{border-top:1px solid var(--ci-line);padding-top:14px;margin-top:12px}.ci-answer-label{font-weight:800;font-size:12px;color:var(--ci-muted);margin:7px 0 3px}.ci-reply-answer{margin-top:3px!important}
