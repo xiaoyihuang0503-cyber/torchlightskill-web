@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "season": "SS15",
+  "verified_on": "2026-12-30",
+  "items": [
+    {
+      "id": "taptap-860269896959789142-20261229-2020",
+      "type": "official",
+      "season": "SS14",
+      "title": "12月29日热修：修复同袍之谊的冰结值异常",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-12-29T20:20:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "官方记录显示，12月29日20:20不停服更新修复了异香天赋「同袍之谊」可能引发的怪物冰结值异常。公告没有公布具体数值差异。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "〖塔罗斯的困兽〗更新修复内容合集（最新12月29日更新）",
+      "tags": [
+        "热修",
+        "天赋",
+        "冰结"
+      ],
+      "claim_status": "confirmed"
+    },
+    {
+      "id": "taptap-884925498843467769",
+      "type": "official",
+      "season": "SS15",
+      "title": "SS15刺客信条联动定档，1月8日看前瞻",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-12-25",
+      "source_published_at": "2026-12-25",
+      "verified_on": "2026-12-30",
+      "summary": "联动赛季确认于北京时间2027年1月15日10:00全球同步上线，1月8日20:00举行前瞻。具体赛季机制、英雄与平衡改动仍待后续官方披露。",
+      "source_url": "https://www.taptap.cn/moment/884925498843467769?group_id=207687",
+      "source_title": "〖联动预告〗火炬之光×刺客信条联动赛季定档1月15日",
+      "related_sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=VkJowm40dnM",
+          "title": "国际服官方联动预告"
+        }
+      ],
+      "tags": [
+        "新赛季",
+        "联动",
+        "前瞻"
+      ],
+      "claim_status": "confirmed",
+      "milestones": [
+        {
+          "title": "SS15 赛季前瞻",
+          "at": "2027-01-08T20:00:00+08:00"
+        },
+        {
+          "title": "SS15 联动赛季上线",
+          "at": "2027-01-15T10:00:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "taptap-860269896959789142-20261225-1715",
+      "type": "official",
+      "season": "SS14",
+      "title": "12月25日客户端更新：召唤异常叠加修复",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-12-25T17:15:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "官方修复了反复装卸追忆时召唤物可能异常叠加、导致「缸中之众」伤害异常的情况，并适配iOS折叠屏设备的界面显示。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "〖塔罗斯的困兽〗更新修复内容合集（12月25日条目）",
+      "tags": [
+        "召唤",
+        "追忆",
+        "客户端"
+      ],
+      "claim_status": "confirmed"
+    },
+    {
+      "id": "taptap-860269896959789142-20261223-1145",
+      "type": "official",
+      "season": "SS14",
+      "title": "12月23日更新：仓库列数适配屏幕宽度",
+      "author": "〖暗鸦〗豹豹",
+      "account_id": "591424470",
+      "event_at": "2026-12-23T11:45:00+08:00",
+      "source_published_at": "2026-10-16",
+      "verified_on": "2026-12-30",
+      "summary": "官方调整仓库布局，使列数随屏幕宽度自适应显示。该条为SS14体验优化记录，并非SS15新功能官宣。",
+      "source_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687",
+      "source_title": "〖塔罗斯的困兽〗更新修复内容合集（12月23日条目）",
+      "tags": [
+        "仓库",
+        "体验优化"
+      ],
+      "claim_status": "confirmed"
+    }
+  ]
+}
