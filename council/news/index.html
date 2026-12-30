@@ -2,21 +2,31 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff4dd">
-<meta name="description" content="火炬议会赛季情报：官方蓝贴、暗鸦发言、玩家社区讨论及版本变化，附原始出处。">
-<title>赛季情报 · 火炬议会</title>
+<meta name="description" content="火炬情报站：赛季公告、暗鸦发帖和回复、按赛季归档的热修、中外玩家讨论及未证实传闻。">
+<title>火炬情报站 · 火炬议会</title>
 <link rel="canonical" href="https://torchlightskill.com/council/news/">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./news.css?v=1">
-<script defer src="./news.js?v=1"></script>
+<link rel="stylesheet" href="./news.css?v=20261230-desk2">
+<script type="module" src="./news.js?v=20261230-desk2"></script>
 </head>
-<body><main class="news-page">
-<header class="top"><a class="brand" href="../">✳ 火炬议会 <small>TORCHLIGHT COUNCIL</small></a><a class="back" href="../">返回议会 ↗</a></header>
-<section class="intro"><span class="eyebrow">赛季情报 · 官方与社区追踪</span><h1>火炬<span>情报站</span></h1><p>新赛季、暗鸦发言、版本调整和玩家讨论，按时间整理，附原始出处。</p></section>
-<section class="milestones" id="milestones" aria-label="赛季重要时间"></section>
-<section class="controls" aria-label="筛选资讯"><div class="tabs" role="group" aria-label="内容类型"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="official" aria-pressed="false">官方公告</button><button data-filter="developer" aria-pressed="false">暗鸦答疑</button><button data-filter="community" aria-pressed="false">社区讨论</button><button data-filter="accounts" aria-pressed="false">账号发言</button></div><label class="search"><span>搜索</span><input type="search" id="query" placeholder="英雄、掉落、玩法、暗鸦…"></label></section>
-<p class="state" id="state" role="status">正在读取已发布情报…</p>
-<section id="feed" class="feed" aria-label="赛季资讯列表"></section>
-<section class="sources"><h2>官方账号追踪</h2><p>以下为 TapTap 认证官方版主；具体发言人的职责以原始来源为准。</p><div id="accounts" class="accounts"></div><p><a href="https://www.taptap.cn/group/207687/info" rel="noopener noreferrer" target="_blank">核对官方版主名单 ↗</a></p></section>
-<footer>玩家独立整理，与官方无隶属关系。社区观点与官方确认内容分开标注；无法验证的消息不作已确认情报发布。</footer></main></body></html>
+<body class="intel-page"><main class="intel-desk intel-archive" data-intel-view="archive">
+<header class="intel-top"><a class="intel-brand" href="../">✳ 火炬议会 <small>TORCHLIGHT COUNCIL</small></a><a class="intel-cta" href="../#intel-news">返回议会 ↗</a></header>
+<header class="intel-head"><div><h1>火炬<span>情报站</span></h1><p>查新赛季消息、策划发言和每一次版本更新。</p></div></header>
+<div class="intel-milestones" data-intel-milestones aria-label="赛季日程"></div>
+<nav class="intel-tabs" aria-label="资讯栏目" data-intel-tabs></nav>
+<div class="intel-filters">
+<label>赛季<select data-intel-filter="season"><option value="all">全部赛季</option></select></label>
+<label>地区<select data-intel-filter="region"><option value="all">全部地区</option><option value="CN">国服</option><option value="global">国际服</option></select></label>
+<label data-intel-account-wrap hidden>账号<select data-intel-filter="account"><option value="all">全部追踪账号</option></select></label>
+<label data-intel-statement-wrap hidden>发言方式<select data-intel-filter="statement"><option value="all">发帖及回复</option><option value="post">发帖</option><option value="reply">回复</option></select></label>
+<label data-intel-order-wrap hidden>热修顺序<select data-intel-filter="order"><option value="asc">赛季初 → 赛季末</option><option value="desc">最新在前</option></select></label>
+<label class="intel-search">搜索<input data-intel-filter="query" type="search" placeholder="英雄、玩法、掉落、暗鸦…"></label>
+</div>
+<p class="intel-state" data-intel-state role="status">正在加载已发布情报…</p>
+<div data-intel-coverage></div>
+<section class="intel-feed" data-intel-feed aria-label="情报记录"></section>
+<section class="intel-account-section" data-intel-accounts></section>
+<footer class="intel-foot">玩家独立整理，与游戏官方无隶属关系。官方发言、社区反馈与传闻分别标识；原始出处和时间以可核查资料为准。</footer>
+</main></body></html>
