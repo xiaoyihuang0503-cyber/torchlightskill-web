@@ -24,6 +24,9 @@ function detailURL(v,seasonValue,id){
  if(seasonValue&&seasonValue!=="all")u.searchParams.set("season",seasonValue);
  if(id)u.hash=id;return u.href;
 }
+function statementURL(kind,accountID){
+ const u=new URL(detailURL("statements"));if(kind&&kind!=="all")u.searchParams.set("statement",kind);if(accountID&&accountID!=="all")u.searchParams.set("account",String(accountID));return u.href;
+}
 function category(r){return r.category||(r.type==="official"?(r.tags||[]).includes("热修")?"hotfix":"announcement":r.type==="developer"?"statement":"discussion");}
 function isStatement(r){return r.statement_kind==="reply"||category(r)==="statement"||(accountIds.has(String(r.account_id))&&category(r)!=="hotfix");}
 function isOverseas(r){return r.region==="global"||r.region==="overseas"||(r.region!=="CN"&&r.language&&r.language!=="zh-CN"&&r.language!=="zh");}
@@ -83,7 +86,8 @@ function meta(r){
  m.append(el("span",t));return m;
 }
 function notes(r,container,compact=false){
- if(r.reply_to)container.append(el("p","回复问题："+r.reply_to,"ci-note"));
+ if(r.reply_to){const context=el("div",null,"ci-reply-context");context.append(el("strong","玩家问题"),el("p",r.reply_to));container.append(context);}
+ if(r.statement_kind==="reply")container.append(el("p","以上为官方公开回应摘要，原话及上下文见原始出处。","ci-note"));
  if(!compact&&r.quote){const b=el("blockquote",r.quote);container.append(b);}
  if(r.commitment_status)container.append(el("p","后续状态："+r.commitment_status,"ci-note"));
  if(category(r)==="rumor"){
@@ -96,13 +100,13 @@ function mini(r,v){
  const card=el("article",null,"ci-mini");card.append(meta(r));
  const title=el("h4"),a=link(detailURL(v,v==="hotfix"?r.season:null,r.id),r.title);
  if(a)title.append(a);else title.textContent=r.title||"情报";
- card.append(title,el("p",r.summary));notes(r,card,true);
+ card.append(title);if(r.statement_kind==="reply"){notes(r,card,true);card.append(el("p",r.summary,"ci-reply-answer"));}else{card.append(el("p",r.summary));notes(r,card,true);}
  const original=link(r.source_url,"查看原帖 ↗","ci-source",true);if(original)card.append(original);
  return card;
 }
 function entry(r){
- const card=el("article",null,"ci-entry");card.id=r.id;card.append(meta(r),el("h2",r.title),el("p",r.summary));
- notes(r,card,false);
+ const card=el("article",null,"ci-entry");card.id=r.id;card.append(meta(r),el("h2",r.title));
+ if(r.statement_kind==="reply"){notes(r,card,false);card.append(el("h3","官方回应","ci-answer-label"),el("p",r.summary));}else{card.append(el("p",r.summary));notes(r,card,false);}
  if(r.source_title)card.append(el("p","原帖："+r.source_title,"ci-note"));
  if(r.tags?.length)card.append(el("div",r.tags.map(t=>"#"+t).join("  "),"ci-tags"));
  const a=link(r.source_url,"查看原始出处 ↗","ci-source",true);if(a)card.append(a);
@@ -139,31 +143,44 @@ function panel(v){
  head.append(h,more);box.append(head,body);
  if(v==="hotfix"){
   const select=el("select",null,"ci-season-select");select.setAttribute("aria-label","选择热修赛季");
-  for(const s of seasons().filter(x=>/^SS\d+$/.test(x))){const option=el("option",s);option.value=s;select.append(option);}
-  select.value=latestHotfixSeason();const info=el("p",null,"ci-coverage"),list=el("div");
+  for(const s of seasons().filter(x=>/^SS\d+$/.test(x))){
+   const count=items.filter(r=>r.season===s&&match(r,"hotfix")).length;
+   const option=el("option",s+" · "+count+" 条更新");option.value=s;select.append(option);
+  }
+  select.value=latestHotfixSeason();const info=el("p",null,"ci-coverage"),list=el("div",null,"ci-hotfix-preview");
   function fill(){const s=select.value||latestHotfixSeason();more.href=detailURL("hotfix",s);info.textContent=coverageText(s);
-   const rows=sortRows(items.filter(r=>match(r,"hotfix")&&r.season===s),"desc").slice(0,2);
+   const rows=sortRows(items.filter(r=>match(r,"hotfix")&&r.season===s),"asc").slice(-3);
    list.replaceChildren();for(const row of rows)list.append(mini(row,"hotfix"));if(!rows.length)list.append(el("p",empty.hotfix,"ci-empty"));}
-  select.addEventListener("change",fill);body.append(select,info,list);fill();return box;
+  select.addEventListener("change",fill);body.append(select,info,el("h4","最近更新 · 从早到晚","ci-subheading"),list);fill();return box;
  }
  const rows=sortRows(items.filter(r=>match(r,v)));
- let show=rows.slice(0,v==="overseas"?3:v==="official"?2:2);
  if(v==="statements"){
-  const replies=rows.filter(r=>r.statement_kind==="reply");
-  const posts=rows.filter(r=>r.statement_kind!=="reply");
-  // Reserve a slot for actual replies; prefer substantive developer posts over announcement reposts.
-  const substantive=posts.filter(r=>category(r)==="statement");
-  show=[...replies.slice(0,1),...(substantive.length?substantive:posts).slice(0,replies.length?1:2)];
-  if(show.length<2)for(const r of posts){if(!show.includes(r))show.push(r);if(show.length>=2)break;}
-  if(!replies.length)body.append(el("p","已追踪 "+(registry.accounts?.length||0)+" 位官方账号；近期公开回复直链尚待核实。","ci-note"));
+  const roster=el("div",null,"ci-tracked-accounts");
+  roster.append(el("span","追踪账号","ci-subheading"));
+  for(const a of registry.accounts||[]){
+   const n=rows.filter(r=>String(r.account_id)===String(a.id)).length;
+   roster.append(link(statementURL("all",a.id),a.name+" · "+n,"ci-account-link"));
+  }
+  body.append(roster);
+  const columns=el("div",null,"ci-statement-columns");
+  for(const [kind,label] of [["post","主动发言"],["reply","回复玩家"]]){
+   const matched=rows.filter(r=>(r.statement_kind||"post")===kind);
+   const section=el("section",null,"ci-statement-column"),heading=el("div",null,"ci-subpanel-head");
+   heading.append(el("h4",label+" · "+matched.length+" 条"),link(statementURL(kind),"查看全部 ↗","ci-more"));section.append(heading);
+   for(const r of matched.slice(0,3))section.append(mini(r,"statements"));
+   if(!matched.length)section.append(el("p",kind==="reply"?"尚未取得可核实的原回复直链。后续新增会自动展示玩家问题和官方回应。":"暂无已核实的主动发言。","ci-empty"));
+   columns.append(section);
+  }
+  body.append(columns);return box;
  }
+ const show=rows.slice(0,v==="overseas"?3:v==="official"?3:2);
  for(const r of show)body.append(mini(r,v));
  if(!show.length)body.append(el("p",empty[v],"ci-empty"));
  return box;
 }
 function renderHome(){
  const grid=q("[data-ci-home-grid]");grid.replaceChildren();
- for(const v of ["official","statements","overseas","hotfix","domestic","rumor"])grid.append(panel(v));
+ for(const v of ["statements","official","overseas","hotfix","domestic","rumor"])grid.append(panel(v));
  q("[data-ci-status]").textContent="共 "+items.length+" 条情报 · 最近核对 "+dateText(feed.verified_on)+"。发帖日期未核实的海外讨论单独标注。";
 }
 function selectOptions(id,values,first,format=x=>x){
@@ -201,9 +218,27 @@ function renderFull(){
  });
  const rows=sortRows(filtered,order),host=$("ci-feed");
  host.replaceChildren();
- for(const r of rows)host.append(entry(r));
+ if(view==="hotfix"&&season==="all"){
+  for(const s of seasons().filter(x=>rows.some(r=>r.season===x))){
+   const group=el("section",null,"ci-archive-group"),heading=el("header",null,"ci-archive-heading");
+   heading.append(el("h2",seasonText(s)),el("p",coverageText(s)));group.append(heading);
+   for(const r of rows.filter(r=>r.season===s))group.append(entry(r));host.append(group);
+  }
+ }else for(const r of rows)host.append(entry(r));
  if(!rows.length)host.append(el("p",view==="statements"&&statement==="reply"?"尚未取得可核实的公开回复直链；请切换主动发帖查看已有内容。":empty[view]||empty.all,"ci-entry ci-empty"));
- const cov=$("ci-coverage");cov.hidden=view!=="hotfix";if(view==="hotfix")cov.textContent=coverageText(season);
+ const cov=$("ci-coverage");cov.hidden=view!=="hotfix";if(view==="hotfix"){
+  cov.replaceChildren(el("span",coverageText(season)));
+  const source=feed.hotfix_coverage?.[season]?.source_url;
+  if(source){const a=link(source,"官方更新合集 ↗","ci-source",true);if(a)cov.append(el("span"," · "),a);}
+ }
+ const archive=$("ci-archive-seasons");if(archive){
+  archive.hidden=view!=="hotfix";archive.replaceChildren();
+  if(view==="hotfix")for(const s of ["all",...seasons().filter(x=>/^SS\d+$/.test(x))]){
+   const count=items.filter(r=>match(r,"hotfix")&&(s==="all"||r.season===s)).length;
+   const b=el("button",(s==="all"?"全部赛季":s)+" · "+count+" 条");b.type="button";b.setAttribute("aria-pressed",String(s===season));
+   b.addEventListener("click",()=>{season=s;$("ci-season").value=s;renderFull();});archive.append(b);
+  }
+ }
  q("[data-ci-status]").textContent=labels[view]+" · "+rows.length+" 条 · 最近核对 "+dateText(feed.verified_on)+" · 北京时间";
 }
 function initFull(){
@@ -214,6 +249,11 @@ function initFull(){
  setView(params.get("view")||"all");
  const requested=params.get("season");
  if(requested&&ss.includes(requested)){season=requested;$("ci-season").value=season;}
+ if(view==="statements"){
+  const kind=params.get("statement"),id=params.get("account");
+  if(["post","reply"].includes(kind)){statement=kind;$("ci-statement").value=kind;}
+  if(id&&accountIds.has(id)){account=id;$("ci-account").value=id;}
+ }
  q("[data-ci-tabs]").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(!b)return;setView(b.dataset.view);renderFull();});
  $("ci-season").addEventListener("change",e=>{season=e.target.value;renderFull();});
  $("ci-account").addEventListener("change",e=>{account=e.target.value;renderFull();});
