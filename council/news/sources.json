@@ -85,7 +85,7 @@
       "label": "Reddit r/TorchlightInfinite",
       "url": "https://www.reddit.com/r/TorchlightInfinite/",
       "priority": "P0",
-      "coverage": "已核验9条原帖及部分评论；本轮新增掌机新手体验、TLI Companion测试计划和狂人1进阶讨论。仅相对时间，待补绝对日期。 12月31日补入专家模式构筑求助及TorchOfBuilding Alpha原帖，日期仍待补证。",
+      "coverage": "已读取13条讨论原帖及部分评论，新增伤害转换实测与装备打造求助两条。缓存只提供相对时间，绝对日期仍待补证。",
       "evidence_url": "https://www.reddit.com/r/TorchlightInfinite/new/"
     },
     {
@@ -203,6 +203,14 @@
       "url": "https://www.taptap.cn/moment/695362560546835968",
       "priority": "P1",
       "coverage": "已核实2025-07-18至2025-09-16共37个可见更新时刻；其他独立公告待核。"
+    },
+    {
+      "id": "taptap-ss8-hotfix",
+      "label": "TapTap SS8 沙海大亨更新合集",
+      "url": "https://www.taptap.cn/moment/662397292308859332",
+      "priority": "P1",
+      "coverage": "已归档40次更新，2025-04-18至07-02；5月19日客户端公告另列。原帖初发日期见官方列表。",
+      "evidence_url": "https://www.taptap.cn/app/172664/topic?page=19&type=official"
     }
   ]
 }
