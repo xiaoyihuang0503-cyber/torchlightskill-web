@@ -29,6 +29,8 @@ function statementURL(kind,accountID){
 }
 function category(r){return r.category||(r.type==="official"?(r.tags||[]).includes("热修")?"hotfix":"announcement":r.type==="developer"?"statement":"discussion");}
 function isStatement(r){return r.statement_kind==="reply"||category(r)==="statement"||(accountIds.has(String(r.account_id))&&category(r)!=="hotfix");}
+function statementKind(r){return r.statement_kind==="reply"?"reply":r.response_format==="public_qa"?"qa":"post";}
+function isResponse(r){return ["reply","qa"].includes(statementKind(r));}
 function isOverseas(r){return r.region==="global"||r.region==="overseas"||(r.region!=="CN"&&r.language&&r.language!=="zh-CN"&&r.language!=="zh");}
 function match(r,v){
  const c=category(r);
@@ -74,7 +76,8 @@ function typeText(r){
   return "未确认消息";
  }
  if(category(r)==="hotfix")return r.update_kind||"版本更新";
- if(r.statement_kind==="reply")return "官方回复";
+ if(r.statement_kind==="reply")return "官方评论回复";
+ if(r.response_format==="public_qa")return "官方集中答疑";
  if(isStatement(r))return "官方发帖";
  if(r.type==="official")return "官方公告";
  return isOverseas(r)?"海外讨论":"玩家讨论";
@@ -86,8 +89,7 @@ function meta(r){
  m.append(el("span",t));return m;
 }
 function notes(r,container,compact=false){
- if(r.reply_to){const context=el("div",null,"ci-reply-context");context.append(el("strong","玩家问题"),el("p",r.reply_to));container.append(context);}
- if(r.statement_kind==="reply")container.append(el("p","以上为官方公开回应摘要，原话及上下文见原始出处。","ci-note"));
+ if(isResponse(r)&&!compact)container.append(el("p",statementKind(r)==="qa"?"来源为官方集中答疑帖，非单条评论回复。":"来源为官方公开评论回复。","ci-note"));
  if(!compact&&r.quote){const b=el("blockquote",r.quote);container.append(b);}
  if(r.commitment_status)container.append(el("p","后续状态："+r.commitment_status,"ci-note"));
  if(category(r)==="rumor"){
@@ -96,17 +98,21 @@ function notes(r,container,compact=false){
  }else if(r.type==="community"&&!compact)container.append(el("p","社区讨论或作者自述，未独立验证其游戏结论。","ci-note"));
  if(!compact&&r.correction_note)container.append(el("p","更正："+r.correction_note,"ci-note"));
 }
+function appendResponse(r,container){
+ if(r.reply_to){const context=el("div",null,"ci-reply-context");context.append(el("strong","玩家问题"),el("p",r.reply_to));container.append(context);}
+ container.append(el("h5","官方回应","ci-answer-label"),el("p",r.summary,"ci-reply-answer"));
+}
 function mini(r,v){
  const card=el("article",null,"ci-mini");card.append(meta(r));
  const title=el("h4"),a=link(detailURL(v,v==="hotfix"?r.season:null,r.id),r.title);
  if(a)title.append(a);else title.textContent=r.title||"情报";
- card.append(title);if(r.statement_kind==="reply"){notes(r,card,true);card.append(el("p",r.summary,"ci-reply-answer"));}else{card.append(el("p",r.summary));notes(r,card,true);}
+ card.append(title);if(isResponse(r)){appendResponse(r,card);notes(r,card,true);}else{card.append(el("p",r.summary));notes(r,card,true);}
  const original=link(r.source_url,"查看原帖 ↗","ci-source",true);if(original)card.append(original);
  return card;
 }
 function entry(r){
  const card=el("article",null,"ci-entry");card.id=r.id;card.append(meta(r),el("h2",r.title));
- if(r.statement_kind==="reply"){notes(r,card,false);card.append(el("h3","官方回应","ci-answer-label"),el("p",r.summary));}else{card.append(el("p",r.summary));notes(r,card,false);}
+ if(isResponse(r)){appendResponse(r,card);notes(r,card,false);}else{card.append(el("p",r.summary));notes(r,card,false);}
  if(r.source_title)card.append(el("p","原帖："+r.source_title,"ci-note"));
  if(r.tags?.length)card.append(el("div",r.tags.map(t=>"#"+t).join("  "),"ci-tags"));
  const a=link(r.source_url,"查看原始出处 ↗","ci-source",true);if(a)card.append(a);
@@ -163,14 +169,15 @@ function panel(v){
   }
   body.append(roster);
   const columns=el("div",null,"ci-statement-columns");
-  for(const [kind,label] of [["post","主动发言"],["reply","回复玩家"]]){
-   const matched=rows.filter(r=>(r.statement_kind||"post")===kind);
-   const section=el("section",null,"ci-statement-column"),heading=el("div",null,"ci-subpanel-head");
-   heading.append(el("h4",label+" · "+matched.length+" 条"),link(statementURL(kind),"查看全部 ↗","ci-more"));section.append(heading);
-   for(const r of matched.slice(0,3))section.append(mini(r,"statements"));
-   if(!matched.length)section.append(el("p",kind==="reply"?"尚未取得可核实的原回复直链。后续新增会自动展示玩家问题和官方回应。":"暂无已核实的主动发言。","ci-empty"));
-   columns.append(section);
+  const posts=el("section",null,"ci-statement-column"),responses=el("section",null,"ci-statement-column");
+  for(const [kind,label,host,limit] of [["post","主动发言",posts,3],["reply","评论区回复",responses,2],["qa","集中答疑",responses,2]]){
+   const matched=rows.filter(r=>statementKind(r)===kind),group=el("div",null,"ci-statement-group"),heading=el("div",null,"ci-subpanel-head");
+   heading.append(el("h4",label+" · "+matched.length+" 条"),link(statementURL(kind),"查看全部 ↗","ci-more"));group.append(heading);
+   for(const r of matched.slice(0,limit))group.append(mini(r,"statements"));
+   if(!matched.length)group.append(el("p",kind==="reply"?"暂未取得可核实的单条评论回复直链。":kind==="qa"?"暂无已核实的集中答疑。":"暂无已核实的主动发言。","ci-empty"));
+   host.append(group);
   }
+  columns.append(posts,responses);
   body.append(columns);return box;
  }
  const show=rows.slice(0,v==="overseas"?3:v==="official"?3:2);
@@ -212,7 +219,7 @@ function renderFull(){
  const filtered=items.filter(r=>{
   if(!match(r,view)||(season!=="all"&&r.season!==season))return false;
   if(view==="statements"&&account!=="all"&&String(r.account_id)!==account)return false;
-  if(view==="statements"&&statement!=="all"&&(r.statement_kind||"post")!==statement)return false;
+  if(view==="statements"&&statement!=="all"&&statementKind(r)!==statement)return false;
   const hay=[r.title,r.summary,r.author,r.season,r.source_title,r.reply_to,r.quote,r.platform,...(r.tags||[])].join(" ").toLowerCase();
   return !query||hay.includes(query);
  });
@@ -251,7 +258,7 @@ function initFull(){
  if(requested&&ss.includes(requested)){season=requested;$("ci-season").value=season;}
  if(view==="statements"){
   const kind=params.get("statement"),id=params.get("account");
-  if(["post","reply"].includes(kind)){statement=kind;$("ci-statement").value=kind;}
+  if(["post","reply","qa"].includes(kind)){statement=kind;$("ci-statement").value=kind;}
   if(id&&accountIds.has(id)){account=id;$("ci-account").value=id;}
  }
  q("[data-ci-tabs]").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(!b)return;setView(b.dataset.view);renderFull();});
