@@ -42,7 +42,7 @@
       "label": "TapTap 暗鸦角落",
       "url": "https://www.taptap.cn/app/172664/topic?group_label_id=667592&type=group_label",
       "priority": "P0",
-      "coverage": "新增2025-08-08掉落争议说明、2025-06-06集中答疑三个问题；核实2026-07-29契灵查询页试运行。近期单条回复直链仍未取得。 12月31日补入阿宽2025-07-20、07-25、09-12公开发帖。",
+      "coverage": "新增2025-08-08掉落争议说明、2025-06-06集中答疑三个问题；核实2026-07-29契灵查询页试运行。近期单条回复直链仍未取得。 12月31日补入阿宽2025-07-20、07-25、09-12公开发帖。 补充2025-02-08初发、02-11修改的集中答疑，并补证共创承诺后续公告。",
       "evidence_url": "https://www.taptap.cn/moment/829771609584700650?group_id=207687"
     },
     {
@@ -85,7 +85,7 @@
       "label": "Reddit r/TorchlightInfinite",
       "url": "https://www.reddit.com/r/TorchlightInfinite/",
       "priority": "P0",
-      "coverage": "已读取13条讨论原帖及部分评论，新增伤害转换实测与装备打造求助两条。缓存只提供相对时间，绝对日期仍待补证。",
+      "coverage": "已读取13条讨论原帖及部分评论，新增伤害转换实测与装备打造求助两条。缓存只提供相对时间，绝对日期仍待补证。 补充两条构筑防御、零付费双人入门讨论，绝对日期仍待核实。",
       "evidence_url": "https://www.reddit.com/r/TorchlightInfinite/new/"
     },
     {
@@ -211,6 +211,14 @@
       "priority": "P1",
       "coverage": "已归档40次更新，2025-04-18至07-02；5月19日客户端公告另列。原帖初发日期见官方列表。",
       "evidence_url": "https://www.taptap.cn/app/172664/topic?page=19&type=official"
+    },
+    {
+      "id": "taptap-ss7-hotfix",
+      "label": "TapTap SS7 宿命塔罗更新合集",
+      "url": "https://www.taptap.cn/moment/626835375150596931",
+      "priority": "P1",
+      "coverage": "归档41次可见更新记录，2025-01-10至04-08；其他独立公告待查。",
+      "evidence_url": "https://www.taptap.cn/app/172664/topic?page=25&type=official"
     }
   ]
 }
