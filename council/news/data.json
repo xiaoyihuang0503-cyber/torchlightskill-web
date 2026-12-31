@@ -10532,6 +10532,54 @@
       "region": "global",
       "language": "en",
       "platform": "Reddit"
+    },
+    {
+      "type": "community",
+      "category": "discussion",
+      "season": "未确认",
+      "event_at": null,
+      "source_published_at": null,
+      "date_status": "unknown",
+      "verified_on": "2026-12-31",
+      "claim_status": "player_view",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit",
+      "id": "reddit-1ypp597",
+      "title": "海外玩家讨论异常伤害构筑的清图速度",
+      "author": "maicodob",
+      "summary": "发帖者玩过尤加2凋零电火花和赛琳娜1灼热射线后，希望寻找其他高速清图异常构筑。评论推荐点燃路线，并分享赛琳娜2冰冷地面技能在T7及向T8过渡的体验；均为玩家经验，未验证强度。",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1ypp597/what_other_ailment_builds_have_good_clear/",
+      "source_title": "what other ailment builds have good clear?",
+      "tags": [
+        "海外论坛",
+        "构筑",
+        "异常伤害"
+      ]
+    },
+    {
+      "type": "community",
+      "category": "discussion",
+      "season": "未确认",
+      "event_at": null,
+      "source_published_at": null,
+      "date_status": "unknown",
+      "verified_on": "2026-12-31",
+      "claim_status": "player_view",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit",
+      "id": "reddit-1yejsjj",
+      "title": "海外玩家讨论赛季末巅峰20层构筑选择",
+      "author": "ab24366",
+      "summary": "玩家希望在没有6级契灵的情况下冲击巅峰对决20层。评论讨论尤加3追踪冰弹、狂人2堆生命、尤加2凋零等构筑，并指出赛季末市场及生存成本影响选择。SS20指挑战层数，非赛季编号。",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1yejsjj/ss20_builds_this_late_in_the_league/",
+      "source_title": "SS20 builds this late in the league?",
+      "tags": [
+        "海外论坛",
+        "构筑",
+        "巅峰对决"
+      ]
     }
   ],
   "hotfix_coverage": {
