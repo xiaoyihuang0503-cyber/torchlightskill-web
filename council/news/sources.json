@@ -85,7 +85,7 @@
       "label": "Reddit r/TorchlightInfinite",
       "url": "https://www.reddit.com/r/TorchlightInfinite/",
       "priority": "P0",
-      "coverage": "已读取13条讨论原帖及部分评论，新增伤害转换实测与装备打造求助两条。缓存只提供相对时间，绝对日期仍待补证。 补充两条构筑防御、零付费双人入门讨论，绝对日期仍待核实。",
+      "coverage": "已读取13条讨论原帖及部分评论，新增伤害转换实测与装备打造求助两条。缓存只提供相对时间，绝对日期仍待补证。 补充两条构筑防御、零付费双人入门讨论，绝对日期仍待核实。 2026-12-31新增TliCompendium伤害校准与高速清图构筑两篇原帖，绝对日期未核实。",
       "evidence_url": "https://www.reddit.com/r/TorchlightInfinite/new/"
     },
     {
@@ -227,6 +227,14 @@
       "priority": "P1",
       "coverage": "核实2024-10-25至12-25的36条更新时刻；原帖初发日、独立公告及赛季末尾待补证。",
       "evidence_url": "https://www.youtube.com/@TorchlightInfiniteTW"
+    },
+    {
+      "id": "taptap-ss5-hotfix",
+      "label": "TapTap SS5 玩偶俱乐部更新合集",
+      "url": "https://www.taptap.cn/moment/558360874453043506",
+      "priority": "P1",
+      "coverage": "已核实2024-07-05至09-05共28次可见更新，独立公告及赛季末尾待查。",
+      "evidence_url": "https://www.taptap.cn/moment/556217980577383911"
     }
   ]
 }
