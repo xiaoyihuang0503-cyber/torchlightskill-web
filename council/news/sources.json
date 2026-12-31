@@ -219,6 +219,14 @@
       "priority": "P1",
       "coverage": "归档41次可见更新记录，2025-01-10至04-08；其他独立公告待查。",
       "evidence_url": "https://www.taptap.cn/app/172664/topic?page=25&type=official"
+    },
+    {
+      "id": "taptap-ss6-hotfix",
+      "label": "TapTap SS6 画中雪原更新合集",
+      "url": "https://www.taptap.cn/moment/598946623933910742",
+      "priority": "P1",
+      "coverage": "核实2024-10-25至12-25的36条更新时刻；原帖初发日、独立公告及赛季末尾待补证。",
+      "evidence_url": "https://www.youtube.com/@TorchlightInfiniteTW"
     }
   ]
 }
