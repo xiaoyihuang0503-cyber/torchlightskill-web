@@ -34,7 +34,7 @@
       "label": "TapTap 官方公告",
       "url": "https://www.taptap.cn/app/172664/topic?type=official",
       "priority": "P0",
-      "coverage": "置顶热修合集37个时刻已核对，12月29日为最新可见条目",
+      "coverage": "置顶热修合集已核对38个时刻，12月31日17:10为最新可见更新。",
       "evidence_url": "https://www.taptap.cn/moment/860269896959789142?group_id=207687"
     },
     {
@@ -85,7 +85,7 @@
       "label": "Reddit r/TorchlightInfinite",
       "url": "https://www.reddit.com/r/TorchlightInfinite/",
       "priority": "P0",
-      "coverage": "已读取13条讨论原帖及部分评论，新增伤害转换实测与装备打造求助两条。缓存只提供相对时间，绝对日期仍待补证。 补充两条构筑防御、零付费双人入门讨论，绝对日期仍待核实。 2026-12-31新增TliCompendium伤害校准与高速清图构筑两篇原帖，绝对日期未核实。",
+      "coverage": "已读取13条讨论原帖及部分评论，新增伤害转换实测与装备打造求助两条。缓存只提供相对时间，绝对日期仍待补证。 补充两条构筑防御、零付费双人入门讨论，绝对日期仍待核实。 2026-12-31新增TliCompendium伤害校准与高速清图构筑两篇原帖，绝对日期未核实。 12月31日晚新增已核实正文：First time back since launch；Yet another Y3 build help。绝对发帖日待补证。",
       "evidence_url": "https://www.reddit.com/r/TorchlightInfinite/new/"
     },
     {
@@ -235,6 +235,14 @@
       "priority": "P1",
       "coverage": "已核实2024-07-05至09-05共28次可见更新，独立公告及赛季末尾待查。",
       "evidence_url": "https://www.taptap.cn/moment/556217980577383911"
+    },
+    {
+      "id": "taptap-ss4-hotfix",
+      "label": "TapTap SS4 雾都怪谈更新合集",
+      "url": "https://www.taptap.cn/moment/537310497473564398",
+      "priority": "P1",
+      "coverage": "核实2024-05-08至06-29的12次可见更新；开服至5月7日和独立公告待补。",
+      "evidence_url": "https://www.taptap.cn/game-event/3789"
     }
   ]
 }
