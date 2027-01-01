@@ -10752,6 +10752,66 @@
       "region": "global",
       "language": "en",
       "platform": "Reddit"
+    },
+    {
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS3",
+      "author": "〖暗鸦〗阿宽",
+      "account_id": "35044563",
+      "verified_on": "2027-01-01",
+      "claim_status": "confirmed",
+      "region": "CN",
+      "language": "zh-CN",
+      "platform": "TapTap",
+      "statement_kind": "post",
+      "id": "taptap-490585906638487554-20231231",
+      "title": "12月31日修复：解梦回溯重新开放",
+      "event_at": "2023-12-31",
+      "source_published_at": "2023-12-31",
+      "summary": "官方确认解梦回溯导致装备异常的问题已经修复，功能恢复开放。公告未标明实际修复时分。",
+      "source_url": "https://www.taptap.cn/moment/490585906638487554?group_id=207687",
+      "source_title": "〖异常修复〗解梦回溯功能已正常开放",
+      "tags": [
+        "热修",
+        "解梦",
+        "装备",
+        "暗鸦发帖"
+      ],
+      "update_kind": "异常修复"
+    },
+    {
+      "type": "official",
+      "category": "hotfix",
+      "season": "SS3",
+      "author": "〖暗鸦〗阿宽",
+      "account_id": "35044563",
+      "verified_on": "2027-01-01",
+      "claim_status": "confirmed",
+      "region": "CN",
+      "language": "zh-CN",
+      "platform": "TapTap",
+      "statement_kind": "post",
+      "id": "taptap-491579611390414327-20240103",
+      "title": "1月3日热修：修复噩梦契灵词缀异常生效",
+      "event_at": "2024-01-03",
+      "source_published_at": "2024-01-03",
+      "summary": "阿宽在当日公告中预告修复噩梦掉落数量词缀错误影响其他异界掉落的问题；后续调整说明明确确认1月3日中午已执行修复，并说明泡影收益受到影响。官方随后决定让词缀仅影响噩梦相关掉落，后续调整实际执行日期尚未确认，故不计为本次已实装内容。",
+      "source_url": "https://www.taptap.cn/moment/491579611390414327?group_id=207687",
+      "source_title": "〖双生梦魇〗1月3日更新公告",
+      "related_sources": [
+        {
+          "url": "https://www.taptap.cn/moment/491648556730418864",
+          "title": "〖双生梦魇〗关于赛季契灵词缀的调整说明（页面显示2024-01-04修改）"
+        }
+      ],
+      "tags": [
+        "热修",
+        "契灵",
+        "掉落",
+        "暗鸦发帖"
+      ],
+      "update_kind": "不停服"
     }
   ],
   "hotfix_coverage": {
@@ -10842,6 +10902,14 @@
       "scope": "官方合集可见更新时刻索引，含非强制客户端更新；4月19日开服至5月7日及其他独立公告待补。原帖初发日未单独核实，最后修改显示6月26日但正文有6月29日条目。",
       "source_url": "https://www.taptap.cn/moment/537310497473564398",
       "verified_on": "2026-12-31"
+    },
+    "SS3": {
+      "from": "2023-12-31",
+      "through": "2024-01-03",
+      "records": 2,
+      "scope": "已核实的两条独立官方修复公告；1月3日词缀修复由后续说明确认实际执行。其他计划更新及赛季首尾待补，不代表完整覆盖。",
+      "source_url": "https://www.taptap.cn/app/172664/topic?group_label_id=772618&page=12&type=group_label",
+      "verified_on": "2027-01-01"
     }
   }
 }
