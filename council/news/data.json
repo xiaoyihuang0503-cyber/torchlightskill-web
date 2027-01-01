@@ -10665,6 +10665,31 @@
           "title": "开发者日志列表（初发日期）"
         }
       ]
+    },
+    {
+      "id": "reddit-1ykzkq5",
+      "type": "community",
+      "category": "discussion",
+      "season": "未确认",
+      "title": "回归玩家讨论永久服保留的早期赛季道具",
+      "author": "DeGreZet",
+      "event_at": null,
+      "source_published_at": null,
+      "date_status": "unknown",
+      "verified_on": "2027-01-01",
+      "summary": "回归玩家发现多年以前遗留的道具图标异常，询问是否正常。评论推测可能是早期黑潮赛季留给下一赛季的信标，并分享永久服仍保留部分已退出当前玩法的旧装备和追忆、其中一些已无法正常使用的个人经验。道具身份及可用性未获官方确认。",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1ykzkq5/what_is_this_thing/",
+      "source_title": "what is this thing?",
+      "tags": [
+        "海外论坛",
+        "回归玩家",
+        "永久服",
+        "旧赛季道具"
+      ],
+      "claim_status": "player_view",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit"
     }
   ],
   "hotfix_coverage": {
