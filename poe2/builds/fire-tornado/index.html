@@ -426,6 +426,106 @@ body.fire-tornado .fire-guide { color: var(--fg-text); }
   .fire-guide .actions a, .fire-guide .segmented button { font-size: 13px; padding-inline: 9px; }
   .fire-guide .result-grid dd { font-size: 15px; }
 }
+
+/* Quick route cards share the guide palette and stay fully offline. */
+main .quick-route {
+  --quick-panel: var(--fg-panel, var(--belt-card, var(--card)));
+  --quick-ink: var(--fg-text, var(--belt-text, var(--text)));
+  --quick-sub: var(--fg-muted, var(--belt-sub, var(--sub)));
+  --quick-edge: var(--fg-line, var(--belt-line, var(--line)));
+  --quick-acc: var(--fg-accent, var(--belt-gold, var(--gold)));
+  --quick-link: var(--fg-ice, var(--belt-ice, var(--ice)));
+  margin: 14px 0 22px;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid var(--quick-edge);
+  border-radius: 14px;
+  color: var(--quick-ink);
+  background: var(--quick-panel);
+}
+main .quick-route h2 { color: var(--quick-ink); font-size: clamp(21px, 3vw, 29px); line-height: 1.25; margin: 0; }
+main .quick-route p { margin: 5px 0 0; color: var(--quick-sub); }
+main .quick-route .quick-intro { margin-bottom: 12px; }
+.quick-tabs, .quick-jumps { display: flex; flex-wrap: wrap; gap: 7px; }
+main .quick-route [role="tab"], main .quick-route .quick-jumps a {
+  min-width: 0;
+  border: 1px solid var(--quick-edge);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--quick-ink);
+  padding: 7px 10px;
+  font: inherit;
+  font-size: .88rem;
+  text-align: start;
+}
+main .quick-route [aria-selected="true"] {
+  border-color: var(--quick-acc);
+  color: var(--quick-acc);
+  background: color-mix(in srgb, var(--quick-acc) 13%, var(--quick-panel));
+  font-weight: 700;
+}
+main .quick-route .quick-lead {
+  margin: 11px 0 9px;
+  padding: 7px 10px;
+  border-inline-start: 3px solid var(--quick-acc);
+  background: color-mix(in srgb, var(--quick-acc) 9%, var(--quick-panel));
+  color: var(--quick-ink);
+  font-weight: 650;
+}
+.quick-route .quick-panel[hidden] { display: none; }
+.quick-route .quick-steps {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.quick-route .quick-steps > li { min-width: 0; padding: 10px 11px; border: 1px solid var(--quick-edge); border-radius: 8px; }
+main .quick-route .quick-steps h3 { font-size: 1rem; margin: 0; line-height: 1.4; color: var(--quick-ink); }
+.quick-steps h3 span { color: var(--quick-acc); white-space: nowrap; }
+.quick-steps p { font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; }
+.quick-steps .quick-stop strong { color: var(--quick-acc); }
+.quick-term strong { color: var(--quick-ink); }
+main .quick-route .quick-copy {
+  border: 1px solid var(--quick-edge);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--quick-link);
+  padding: 2px 5px;
+  font: inherit;
+  font-size: .73rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+main .quick-route .quick-jumps a { color: var(--quick-link); text-decoration: none; }
+.quick-route :focus-visible { outline: 2px solid var(--quick-acc); outline-offset: 2px; }
+.quick-status, .quick-copy-buffer { position: fixed; inset: 0 auto auto 0; width: 1px; height: 1px; clip-path: inset(50%); }
+@media (max-width: 860px) {
+  .quick-route .quick-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .quick-route .quick-steps { grid-template-columns: minmax(0, 1fr); }
+  .quick-tabs { gap: 5px; }
+  main .quick-route [role="tab"] { padding: 5px 7px; font-size: .82rem; }
+  main .quick-route .quick-intro { font-size: .88rem; line-height: 1.4; margin-bottom: 7px; }
+  .fire-guide .guide-hero { gap: 10px; padding: 13px; }
+  .fire-guide .guide-hero h1 { margin: 7px 0 9px; }
+  .fire-guide .hero-lead { line-height: 1.45; }
+  .fire-guide .hero-emblem { display: flex; gap: 5px; align-items: center; width: auto; aspect-ratio: auto; border: 0; background: none; margin: 0; }
+  .fire-guide .hero-emblem > div { position: static; transform: none; width: 31px; height: 31px; overflow: hidden; }
+  .fire-guide .hero-emblem .game-icon { width: 100%; height: 100%; max-width: 29px; max-height: 29px; object-fit: contain; }
+  .fire-guide .hero-tags { gap: 2px 6px; }
+  .fire-guide .hero-tags li + li::before { margin-right: 6px; }
+  .fire-guide .guide-jump a { min-height: 0; padding: 4px 0; line-height: 1.25; }
+}
+@media (max-width: 350px) {
+  .fire-guide .hero-emblem { display: none; }
+  main .quick-route { margin-top: 6px; }
+  main .quick-route .quick-intro { display: none; }
+  main .quick-route h2 { margin-bottom: 8px; }
+}
 </style>
 </head>
 <body class="builds fire-tornado">
@@ -451,9 +551,9 @@ body.fire-tornado .fire-guide { color: var(--fg-text); }
     <div class="hero-copy">
       <p class="overline">流放之路 2 · 国服 1.0 · 驱炎使攻略</p>
       <h1>浴火龙卷风<span>双千万元素解放</span></h1>
-      <p class="hero-lead">伯纳巴斯自动出风，蓝焰护腕触发霜焰，再用双路元素解放引爆。先用普通宝石和魔力药剂启动，再按顺序补圣杯、冷却和暴击。</p>
+      <p class="hero-lead">腰带自动出风，蓝焰护腕触发霜焰。先跑通双解放，再补圣杯、冷却和暴击。</p>
       <ul class="hero-tags"><li>0 宏自走刷图</li><li>超低配启动</li><li>双诅咒中配</li><li>双千万毕业</li></ul>
-      <div class="actions"><a class="primary" href="#routes">挑一条配装路线 ↓</a><a href="#calculator">打开自检计算器</a></div>
+      <div class="actions"><a class="primary" href="#route-guide">先看照抄路线 ↓</a><a href="#calculator">打开自检计算器</a></div>
     </div>
     <div class="hero-emblem" aria-hidden="true">
       <div class="emblem-center"><img class="game-icon" src="data:image/webp;base64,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" alt="" width="52" height="52" loading="lazy" decoding="async"></div>
@@ -463,11 +563,100 @@ body.fire-tornado .fire-guide { color: var(--fg-text); }
       <div class="emblem-item emblem-ward"><img class="game-icon" src="data:image/webp;base64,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" alt="" width="52" height="52" loading="lazy" decoding="async"></div>
     </div>
   </header>
-  <aside class="credit" aria-label="原作署名与免责声明"><p><b>视频拆解来源</b> <a href="https://space.bilibili.com/3610963">黑黑黑v</a>　<b>开源 BD 原创致谢</b> ppppp川</p><ul><li><a href="https://www.bilibili.com/video/BV11LUmz7E1V">最终篇 · 暴击双千万（2026-12-23，16:45）</a></li><li><a href="https://www.bilibili.com/video/BV1DVU7zTEwB">二期 · 双诅咒与触发机制（10:40）</a></li><li><a href="https://www.bilibili.com/video/BV13wUiztECH">一期 · 自走原型与原作致谢（14:41）</a></li><li><a href="https://www.bilibili.com/video/BV1ZAUHz8ECD">【流放之路2】超低配版本，0键自走三倍大法师龙卷风浴火</a></li></ul><p class="disclaimer">本站仅做整理分享。技能、装备、升华与天赋词条按《流放之路：降临》国服 1.0 编年史核对。伤害和刷图表现为公开视频参考，实时行情以游戏内通货交易所和国服市集为准。</p></aside>
   <nav class="guide-jump" aria-label="攻略目录">
-    <a href="#mechanics">五大机制</a><a href="#routes">三档进阶</a><a href="#gear">全身装备</a><a href="#skills">技能连法</a>
+    <a href="#route-guide">照抄路线</a><a href="#mechanics">五大机制</a><a href="#routes">三档进阶</a><a href="#gear">全身装备</a><a href="#skills">技能连法</a>
     <a href="#tree">升华和天赋</a><a href="#rarity">刷图稀有度</a><a href="#trade">国服市集</a><a href="#calculator">交互自检</a><a href="#trouble">避坑排障</a>
   </nav>
+
+  <section class="quick-route" id="route-guide" aria-labelledby="route-guide-title">
+    <h2 id="route-guide-title">保姆级照抄路线指引</h2>
+    <p class="quick-intro">按现有装备选一档，照五步做。</p>
+    <div class="quick-tabs" role="tablist" aria-label="照抄路线">
+      <button type="button" role="tab" id="quick-tab-starter" aria-selected="true" aria-controls="quick-panel-starter" tabindex="0">超低配 0 血脉启动</button>
+      <button type="button" role="tab" id="quick-tab-mid" aria-selected="false" aria-controls="quick-panel-mid" tabindex="-1">中配三倍大法师</button>
+      <button type="button" role="tab" id="quick-tab-final" aria-selected="false" aria-controls="quick-panel-final" tabindex="-1">双千万暴击毕业</button>
+    </div>
+    <div class="quick-panel" id="quick-panel-starter" role="tabpanel" aria-labelledby="quick-tab-starter">
+      <p class="quick-lead">先用普通蓝焰和常规蓝药跑通双解放。</p>
+      <ol class="quick-steps">
+        <li>
+          <h3><span>第 1 步</span> 先买核心件（别买错）</h3>
+          <p>认准<strong>冰霜、无法冰缓版</strong>「<span class="quick-term"><strong>伯纳巴斯</strong> <button type="button" class="quick-copy" data-quick-copy="伯纳巴斯" aria-label="复制伯纳巴斯">复制</button></span>」，跳过无法感电版。法杖锁「<span class="quick-term"><strong>消耗点燃时触发元素解放</strong> <button type="button" class="quick-copy" data-quick-copy="消耗点燃时触发元素解放" aria-label="复制消耗点燃时触发元素解放">复制</button></span>」再挑 +全法术或 +冰霜等级。普通<span class="quick-term"><strong>蓝焰护腕</strong> <button type="button" class="quick-copy" data-quick-copy="蓝焰护腕" aria-label="复制蓝焰护腕">复制</button></span>先过渡，18–19 级霜焰即可开跑。</p>
+        </li>
+        <li>
+          <h3><span>第 2 步</span> 补齐防御与精魂</h3>
+          <p>点过重塑身躯，<strong>火抗和电抗先满 75%</strong>，冰抗也补满。大法师＋元素汇流＋魔力残片裸保留 190 精魂。先开这三项，精魂够再上诅咒。</p>
+        </li>
+        <li>
+          <h3><span>第 3 步</span> 技能宝石照抄连法</h3>
+          <p><span class="quick-term"><strong>风暴歌者</strong> <button type="button" class="quick-copy" data-quick-copy="风暴歌者" aria-label="复制风暴歌者">复制</button></span>连苦寒之意、冻结、范围扩大 II；<span class="quick-term"><strong>霜焰</strong> <button type="button" class="quick-copy" data-quick-copy="霜焰" aria-label="复制霜焰">复制</button></span>连元素解放、苦寒之意、冰霜专精。法杖火解放可连范围集中。<span class="quick-term"><strong>纵火之契</strong> <button type="button" class="quick-copy" data-quick-copy="纵火之契" aria-label="复制纵火之契">复制</button></span>空槽开启。没有兰拉时，手放<span class="quick-term"><strong>冰墙</strong> <button type="button" class="quick-copy" data-quick-copy="冰墙" aria-label="复制冰墙">复制</button></span>或其他冰法术补清图，先给首领叠冻结。</p>
+        </li>
+        <li>
+          <h3><span>第 4 步</span> 升华与主天赋点法顺序</h3>
+          <p>升华照超低配的修罗入魔。先满抗、确认护盾和回蓝，再走<span class="quick-term"><strong>异能魔力</strong> <button type="button" class="quick-copy" data-quick-copy="异能魔力" aria-label="复制异能魔力">复制</button></span> → <span class="quick-term"><strong>心灵升华</strong> <button type="button" class="quick-copy" data-quick-copy="心灵升华" aria-label="复制心灵升华">复制</button></span> → <span class="quick-term"><strong>秘术激荡</strong> <button type="button" class="quick-copy" data-quick-copy="秘术激荡" aria-label="复制秘术激荡">复制</button></span> → <span class="quick-term"><strong>如履薄冰</strong> <button type="button" class="quick-copy" data-quick-copy="如履薄冰" aria-label="复制如履薄冰">复制</button></span>。心灵升华压回魔，续航吃紧先延后。</p>
+        </li>
+        <li>
+          <h3><span>第 5 步</span> 进图实测排障</h3>
+          <p>进图先确认风暴点燃、霜焰耗冻结出冰解放、法杖耗点燃出火解放。保持当前魔力 ≥65%，纵火之契的高魔效果才翻倍。未重铸出符文结界前，继续喝常规蓝药。</p>
+        </li>
+      </ol>
+      <div class="quick-jumps" aria-label="继续操作"><a href="#main-passives">抄主天赋 <span aria-hidden="true">↓</span></a><a href="#trade">找国服装备 <span aria-hidden="true">↓</span></a><a href="#calculator">算魔力和冷却 <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div class="quick-panel" id="quick-panel-mid" role="tabpanel" aria-labelledby="quick-tab-mid" hidden>
+      <p class="quick-lead">先换重铸蓝焰和圣杯，再补兰拉与仲裁官。</p>
+      <ol class="quick-steps">
+        <li>
+          <h3><span>第 1 步</span> 先买核心件（别买错）</h3>
+          <p>认准<strong>冰霜、无法冰缓版</strong>「<span class="quick-term"><strong>伯纳巴斯</strong> <button type="button" class="quick-copy" data-quick-copy="伯纳巴斯" aria-label="复制伯纳巴斯">复制</button></span>」，跳过无法感电版。法杖锁「<span class="quick-term"><strong>消耗点燃时触发元素解放</strong> <button type="button" class="quick-copy" data-quick-copy="消耗点燃时触发元素解放" aria-label="复制消耗点燃时触发元素解放">复制</button></span>」再挑 +全法术或 +冰霜等级。从普通蓝焰升到 20 级已重铸的<span class="quick-term"><strong>蓝焰护腕</strong> <button type="button" class="quick-copy" data-quick-copy="蓝焰护腕" aria-label="复制蓝焰护腕">复制</button></span>。有当前符文结界时再喝<span class="quick-term"><strong>乌崔德圣杯</strong> <button type="button" class="quick-copy" data-quick-copy="乌崔德圣杯" aria-label="复制乌崔德圣杯">复制</button></span>。</p>
+        </li>
+        <li>
+          <h3><span>第 2 步</span> 补齐防御与精魂</h3>
+          <p>点过重塑身躯，<strong>火抗和电抗先满 75%</strong>，冰抗也补满。先开大法师＋元素汇流＋魔力残片，裸保留 190 精魂。用<span class="quick-term"><strong>贝达特的意志</strong> <button type="button" class="quick-copy" data-quick-copy="贝达特的意志" aria-label="复制贝达特的意志">复制</button></span>补精魂；想开双咒先点额外诅咒上限，缺精魂先单咒。</p>
+        </li>
+        <li>
+          <h3><span>第 3 步</span> 技能宝石照抄连法</h3>
+          <p><span class="quick-term"><strong>风暴歌者</strong> <button type="button" class="quick-copy" data-quick-copy="风暴歌者" aria-label="复制风暴歌者">复制</button></span>连苦寒之意、兰拉之飓风、仲裁官的点燃。<span class="quick-term"><strong>霜焰</strong> <button type="button" class="quick-copy" data-quick-copy="霜焰" aria-label="复制霜焰">复制</button></span>连元素解放、苦寒之意、冰霜专精。纵火之契空槽开启。首轮还是冻不住时，先用冰墙或极地装甲辅助起冻。</p>
+        </li>
+        <li>
+          <h3><span>第 4 步</span> 升华与主天赋点法顺序</h3>
+          <p>先切贝达特的意志，退出恶魔控血。先满抗、确认护盾和回蓝，再走<span class="quick-term"><strong>异能魔力</strong> <button type="button" class="quick-copy" data-quick-copy="异能魔力" aria-label="复制异能魔力">复制</button></span> → <span class="quick-term"><strong>心灵升华</strong> <button type="button" class="quick-copy" data-quick-copy="心灵升华" aria-label="复制心灵升华">复制</button></span> → <span class="quick-term"><strong>秘术激荡</strong> <button type="button" class="quick-copy" data-quick-copy="秘术激荡" aria-label="复制秘术激荡">复制</button></span> → <span class="quick-term"><strong>如履薄冰</strong> <button type="button" class="quick-copy" data-quick-copy="如履薄冰" aria-label="复制如履薄冰">复制</button></span>。心灵升华压回魔，续航吃紧先延后。</p>
+        </li>
+        <li>
+          <h3><span>第 5 步</span> 进图实测排障</h3>
+          <p>进图先确认风暴点燃、霜焰耗冻结出冰解放、法杖耗点燃出火解放。保持当前魔力 ≥65%，纵火之契的高魔效果才翻倍。进图测圣杯溢出，狂风断档先查鞋和法器冷却，再看卡哈塔层数。</p>
+        </li>
+      </ol>
+      <div class="quick-jumps" aria-label="继续操作"><a href="#main-passives">抄主天赋 <span aria-hidden="true">↓</span></a><a href="#trade">找国服装备 <span aria-hidden="true">↓</span></a><a href="#calculator">算魔力和冷却 <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div class="quick-panel" id="quick-panel-final" role="tabpanel" aria-labelledby="quick-tab-final" hidden>
+      <p class="quick-lead">双解放稳定后，再把精魂、暴击和珠宝换到毕业方案。</p>
+      <ol class="quick-steps">
+        <li>
+          <h3><span>第 1 步</span> 先买核心件（别买错）</h3>
+          <p>认准<strong>冰霜、无法冰缓版</strong>「<span class="quick-term"><strong>伯纳巴斯</strong> <button type="button" class="quick-copy" data-quick-copy="伯纳巴斯" aria-label="复制伯纳巴斯">复制</button></span>」，跳过无法感电版。法杖锁「<span class="quick-term"><strong>消耗点燃时触发元素解放</strong> <button type="button" class="quick-copy" data-quick-copy="消耗点燃时触发元素解放" aria-label="复制消耗点燃时触发元素解放">复制</button></span>」再挑 +全法术或 +冰霜等级。保留 20 级重铸蓝焰。主、副冰火两路都要加级时优先全法术，冰霜等级只服务冰系。</p>
+        </li>
+        <li>
+          <h3><span>第 2 步</span> 补齐防御与精魂</h3>
+          <p>点过重塑身躯，<strong>火抗和电抗先满 75%</strong>，冰抗也补满。100 精魂示例用<span class="quick-term"><strong>阿兹里的圣礼</strong> <button type="button" class="quick-copy" data-quick-copy="阿兹里的圣礼" aria-label="复制阿兹里的圣礼">复制</button></span>让大法师改占生命，元素汇流 60，带卡哈塔的魔力残片约 36；生命保留约 93%，开技能后看实际面板。</p>
+        </li>
+        <li>
+          <h3><span>第 3 步</span> 技能宝石照抄连法</h3>
+          <p><span class="quick-term"><strong>风暴歌者</strong> <button type="button" class="quick-copy" data-quick-copy="风暴歌者" aria-label="复制风暴歌者">复制</button></span>连苦寒之意、兰拉之飓风、仲裁官的点燃。<span class="quick-term"><strong>霜焰</strong> <button type="button" class="quick-copy" data-quick-copy="霜焰" aria-label="复制霜焰">复制</button></span>连元素解放、苦寒之意、冰霜专精。纵火之契空槽开启。确认暴击稳定后，再把精准暴击或特化暴击配到对应解放技能。</p>
+        </li>
+        <li>
+          <h3><span>第 4 步</span> 升华与主天赋点法顺序</h3>
+          <p>升华点科塔席家臣和贝达特的凝视。先满抗、确认护盾和回蓝，再走<span class="quick-term"><strong>异能魔力</strong> <button type="button" class="quick-copy" data-quick-copy="异能魔力" aria-label="复制异能魔力">复制</button></span> → <span class="quick-term"><strong>心灵升华</strong> <button type="button" class="quick-copy" data-quick-copy="心灵升华" aria-label="复制心灵升华">复制</button></span> → <span class="quick-term"><strong>秘术激荡</strong> <button type="button" class="quick-copy" data-quick-copy="秘术激荡" aria-label="复制秘术激荡">复制</button></span> → <span class="quick-term"><strong>如履薄冰</strong> <button type="button" class="quick-copy" data-quick-copy="如履薄冰" aria-label="复制如履薄冰">复制</button></span>。心灵升华压回魔，续航吃紧先延后。保住主干，再按毕业暴击圈补点，最后试<span class="quick-term"><strong>英雄的悲歌</strong> <button type="button" class="quick-copy" data-quick-copy="英雄的悲歌" aria-label="复制英雄的悲歌">复制</button></span>孔。</p>
+        </li>
+        <li>
+          <h3><span>第 5 步</span> 进图实测排障</h3>
+          <p>进图先确认风暴点燃、霜焰耗冻结出冰解放、法杖耗点燃出火解放。保持当前魔力 ≥65%，纵火之契的高魔效果才翻倍。先分开看冰核、火核和魔力残片，再测暴击与冷却。结界被打空时先停圣杯。</p>
+        </li>
+      </ol>
+      <div class="quick-jumps" aria-label="继续操作"><a href="#main-passives">抄主天赋 <span aria-hidden="true">↓</span></a><a href="#trade">找国服装备 <span aria-hidden="true">↓</span></a><a href="#calculator">算魔力和冷却 <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <span class="quick-status" role="status"></span>
+  </section>
+  <aside class="credit" aria-label="原作署名与免责声明"><p><b>视频拆解来源</b> <a href="https://space.bilibili.com/3610963">黑黑黑v</a>　<b>开源 BD 原创致谢</b> ppppp川</p><ul><li><a href="https://www.bilibili.com/video/BV11LUmz7E1V">最终篇 · 暴击双千万（2026-12-23，16:45）</a></li><li><a href="https://www.bilibili.com/video/BV1DVU7zTEwB">二期 · 双诅咒与触发机制（10:40）</a></li><li><a href="https://www.bilibili.com/video/BV13wUiztECH">一期 · 自走原型与原作致谢（14:41）</a></li><li><a href="https://www.bilibili.com/video/BV1ZAUHz8ECD">【流放之路2】超低配版本，0键自走三倍大法师龙卷风浴火</a></li></ul><p class="disclaimer">本站仅做整理分享。技能、装备、升华与天赋词条按《流放之路：降临》国服 1.0 编年史核对。伤害和刷图表现为公开视频参考，实时行情以游戏内通货交易所和国服市集为准。</p></aside>
 
   <section id="mechanics" aria-labelledby="mechanics-title">
     <div class="section-heading"><h2 id="mechanics-title">风暴如何打出两次解放</h2><p>先看触发顺序，再看哪一项会让伤害断档。</p></div>
@@ -923,6 +1112,64 @@ body.fire-tornado .fire-guide { color: var(--fg-text); }
     button.addEventListener("click", () => choosePreset(button.dataset.preset));
   }
   choosePreset("starter");
+})();
+
+(() => {
+  const guide = document.getElementById("route-guide");
+  const tabs = [...guide.querySelectorAll('[role="tab"]')];
+  const status = guide.querySelector(".quick-status");
+  const timers = new WeakMap();
+
+  function select(tab) {
+    for (const item of tabs) {
+      const active = item === tab;
+      item.setAttribute("aria-selected", String(active));
+      item.tabIndex = active ? 0 : -1;
+      document.getElementById(item.getAttribute("aria-controls")).hidden = !active;
+    }
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (event) => {
+      const index = tabs.indexOf(tab);
+      const offsets = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 };
+      if (!Object.hasOwn(offsets, event.key)) return;
+      event.preventDefault();
+      const next = tabs[(offsets[event.key] + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  }
+
+  guide.addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-quick-copy]");
+    if (!button) return;
+    const value = button.dataset.quickCopy;
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = value;
+      field.className = "quick-copy-buffer";
+      field.readOnly = true;
+      guide.append(field);
+      field.select();
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      } finally {
+        field.remove();
+        button.focus({ preventScroll: true });
+      }
+    }
+    status.textContent = copied ? "已复制 " + value : "请手动复制 " + value;
+    button.textContent = copied ? "已复制 ✓" : "请手动复制";
+    clearTimeout(timers.get(button));
+    timers.set(button, setTimeout(() => { button.textContent = "复制"; }, 1800));
+  });
 })();
 
 (() => {
