@@ -10814,6 +10814,30 @@
         "暗鸦发帖"
       ],
       "update_kind": "不停服"
+    },
+    {
+      "id": "reddit-1y56hut",
+      "type": "community",
+      "category": "discussion",
+      "season": "未确认",
+      "title": "海外玩家分享自研构筑：效率与玩法乐趣的取舍",
+      "author": "myearthenoven",
+      "event_at": null,
+      "source_published_at": null,
+      "date_status": "unknown",
+      "verified_on": "2027-01-02",
+      "summary": "发帖者分享自己尝试以剑和位移技能实现叠蓝 Moonstrike 构筑的过程，称法杖的强度优势及技能栏取舍曾令其考虑放弃，最终坚持原思路以获得想要的玩法体验。评论围绕抗性、戒指词缀、投入成本及终局表现展开讨论，均为玩家经验，未独立验证构筑强度。",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1y56hut/the_build_i_theorcracted_and_nearly_gave_up_on/",
+      "source_title": "The Build I theorcracted and nearly gave up on",
+      "tags": [
+        "海外论坛",
+        "构筑",
+        "玩法体验"
+      ],
+      "claim_status": "player_view",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit"
     }
   ],
   "hotfix_coverage": {
