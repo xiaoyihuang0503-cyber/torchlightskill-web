@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "season": "SS15",
-  "verified_on": "2027-01-01",
+  "verified_on": "2027-01-02",
   "items": [
     {
       "id": "taptap-860269896959789142-20261231-1710",
@@ -1128,11 +1128,10 @@
       "region": "global",
       "language": "en",
       "platform": "Reddit",
-      "season": "未确认",
-      "event_at": null,
-      "source_published_at": null,
-      "date_status": "unknown",
-      "verified_on": "2026-12-30",
+      "season": "SS14",
+      "event_at": "2026-12-15",
+      "source_published_at": "2026-12-15",
+      "verified_on": "2027-01-02",
       "claim_status": "player_view",
       "id": "reddit-1yl8y7s",
       "title": "赛季后期搬砖：碎片化时间还能怎么赚初火？",
@@ -1145,7 +1144,9 @@
         "初火",
         "移动端",
         "赛季末"
-      ]
+      ],
+      "correction_note": "2027-01-02：原帖及评论的带绝对日期索引已核实，补齐原发帖日期，原稳定ID及来源不变。",
+      "corrected_on": "2027-01-02"
     },
     {
       "type": "community",
@@ -1241,18 +1242,17 @@
       "region": "global",
       "language": "en",
       "platform": "Reddit",
-      "season": "未确认",
-      "event_at": null,
-      "source_published_at": null,
-      "date_status": "unknown",
-      "verified_on": "2026-12-30",
+      "season": "SS14",
+      "event_at": "2026-12-18",
+      "source_published_at": "2026-12-18",
+      "verified_on": "2027-01-02",
       "claim_status": "player_view",
       "id": "reddit-1yo5gti",
       "title": "TLI Dummy Lab：浏览器端构筑编辑与木桩伤害计算工具",
       "author": "TomSelleck09",
       "source_title": "TLI Dummy Lab – free in-browser build planner & dummy DPS calculator for Torchlight: Infinite",
       "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1yo5gti/tli_dummy_lab_free_inbrowser_build_planner_dummy/",
-      "summary": "作者发布自制的网页构筑编辑和伤害计算工具，介绍日志与构筑码导入、伤害来源拆解及打造计算功能，并表示项目仍在开发。工具能力以作者说明为准，数值准确性未独立验证。",
+      "summary": "作者发布自制的网页构筑编辑和伤害计算工具，介绍日志与构筑码导入、伤害来源拆解及打造计算功能，并表示项目仍在开发。工具能力以作者说明为准，数值准确性未独立验证。 作者12月22日在同帖澄清：无法直接导入游戏内专有构筑码，所述构筑码为工具自身或兼容工具的格式。",
       "related_sources": [
         {
           "url": "https://github.com/TomSelleck09/TLI-Dummy-Lab",
@@ -1264,7 +1264,9 @@
         "木桩",
         "伤害计算",
         "构筑"
-      ]
+      ],
+      "correction_note": "2027-01-02：原帖及评论的带绝对日期索引已核实，补齐原发帖日期，原稳定ID及来源不变。",
+      "corrected_on": "2027-01-02"
     },
     {
       "id": "taptap-827569336838260493-20260718-1605",
