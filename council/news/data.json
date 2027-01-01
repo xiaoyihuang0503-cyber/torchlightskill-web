@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "season": "SS15",
-  "verified_on": "2026-12-31",
+  "verified_on": "2027-01-01",
   "items": [
     {
       "id": "taptap-860269896959789142-20261231-1710",
@@ -10579,6 +10579,91 @@
         "海外论坛",
         "构筑",
         "巅峰对决"
+      ]
+    },
+    {
+      "id": "taptap-884739951961312869",
+      "type": "community",
+      "category": "discussion",
+      "season": "SS14",
+      "title": "玩家建议移动端支持90帧与可选高清资源",
+      "author": "天才杀猪匠在线吃瓜",
+      "event_at": "2026-12-23",
+      "source_published_at": "2026-12-23",
+      "verified_on": "2027-01-01",
+      "summary": "玩家反馈移动端刷图时帧率波动，希望增加90帧选项，并将高清资源设为可选下载。帧率表现为玩家自述，未获官方回应。论坛列表显示12月23日，原帖显示同日修改。",
+      "source_url": "https://www.taptap.cn/moment/884739951961312869?group_id=207687",
+      "source_title": "手机端能优化，做到90帧么？",
+      "tags": [
+        "移动端",
+        "性能",
+        "玩家反馈"
+      ],
+      "claim_status": "player_view",
+      "region": "CN",
+      "language": "zh-CN",
+      "platform": "TapTap",
+      "related_sources": [
+        {
+          "url": "https://www.taptap.cn/app/172664/topic?group_label_id=338828&type=group_label",
+          "title": "问题反馈列表（发帖日期）"
+        }
+      ]
+    },
+    {
+      "id": "reddit-1y4td5g",
+      "type": "community",
+      "category": "discussion",
+      "season": "未确认",
+      "title": "零付费玩家讨论更换构筑及伤害差距",
+      "author": "schulzz0",
+      "event_at": null,
+      "source_published_at": null,
+      "date_status": "unknown",
+      "verified_on": "2027-01-01",
+      "summary": "发帖者称狂人2已达到约10万亿伤害，想在赛季末尝试成本较低的新构筑，并询问为何相似装备的伤害仍有差距。评论讨论召唤、异常伤害、猫眼哨卫，以及契灵、装备词缀和石板的乘区影响，均为玩家经验。",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1y4td5g/looking_for_a_f2p_build_recommendation/",
+      "source_title": "Looking for a F2P Build Recommendation",
+      "tags": [
+        "海外论坛",
+        "构筑",
+        "零付费"
+      ],
+      "claim_status": "player_view",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit"
+    },
+    {
+      "id": "taptap-15215133340994212",
+      "type": "developer",
+      "category": "statement",
+      "season": "公测前",
+      "title": "肉包子大狗早期开发日志：自由构筑与战斗设计",
+      "author": "肉包子大狗",
+      "account_id": "58894471",
+      "event_at": "2020-01-02",
+      "source_published_at": "2020-01-02",
+      "verified_on": "2027-01-01",
+      "summary": "早期开发日志提出以底层机制和属性组合支持玩家自由构筑，并追求快速清怪、良好操作手感及有挑战性的首领战。作者在当时的正文自称主策；现任岗位未核实。论坛开发者日志列表标注2020年1月2日，原帖最后修改于2020年11月27日。仅依据文字，不归因视频。",
+      "source_url": "https://www.taptap.cn/moment/15215133340994212?group_id=207687",
+      "source_title": "〖开发者更新〗写给玩家朋友的第一篇开发者日志",
+      "tags": [
+        "暗鸦发帖",
+        "开发者日志",
+        "历史设计理念",
+        "构筑"
+      ],
+      "claim_status": "confirmed",
+      "region": "CN",
+      "language": "zh-CN",
+      "platform": "TapTap",
+      "statement_kind": "post",
+      "related_sources": [
+        {
+          "url": "https://www.taptap.cn/app/172664/topic?group_label_id=460589&type=group_label",
+          "title": "开发者日志列表（初发日期）"
+        }
       ]
     }
   ],

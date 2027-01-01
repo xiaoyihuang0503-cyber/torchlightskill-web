@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_on": "2026-12-31",
+  "verified_on": "2027-01-01",
   "roster_evidence": "https://www.taptap.cn/group/207687/info",
   "accounts": [
     {
@@ -25,7 +25,10 @@
       "id": "58894471",
       "name": "肉包子大狗",
       "url": "https://www.taptap.cn/user/58894471",
-      "verified_as": "官方版主"
+      "verified_as": "官方版主",
+      "historical_role": "2020年开发者日志自称主策；现任具体岗位未核实",
+      "historical_role_evidence": "https://www.taptap.cn/moment/15215133340994212?group_id=207687",
+      "historical_role_source_published_at": "2020-01-02"
     }
   ],
   "sources": [
@@ -50,7 +53,7 @@
       "label": "TapTap 论坛",
       "url": "https://www.taptap.cn/forum/g207687",
       "priority": "P0",
-      "coverage": "新增棱镜掉率反馈原帖；仅相对时间，按日期待核实讨论入库；四个官方个人页正文未能读取。"
+      "coverage": "新增棱镜掉率反馈原帖；仅相对时间，按日期待核实讨论入库；四个官方个人页正文未能读取。 2027-01-01补证移动端90帧反馈正文及2026-12-23列表日期。"
     },
     {
       "id": "steam-cn",
@@ -85,7 +88,7 @@
       "label": "Reddit r/TorchlightInfinite",
       "url": "https://www.reddit.com/r/TorchlightInfinite/",
       "priority": "P0",
-      "coverage": "已读取13条讨论原帖及部分评论，新增伤害转换实测与装备打造求助两条。缓存只提供相对时间，绝对日期仍待补证。 补充两条构筑防御、零付费双人入门讨论，绝对日期仍待核实。 2026-12-31新增TliCompendium伤害校准与高速清图构筑两篇原帖，绝对日期未核实。 12月31日晚新增已核实正文：First time back since launch；Yet another Y3 build help。绝对发帖日待补证。",
+      "coverage": "已读取13条讨论原帖及部分评论，新增伤害转换实测与装备打造求助两条。缓存只提供相对时间，绝对日期仍待补证。 补充两条构筑防御、零付费双人入门讨论，绝对日期仍待核实。 2026-12-31新增TliCompendium伤害校准与高速清图构筑两篇原帖，绝对日期未核实。 12月31日晚新增已核实正文：First time back since launch；Yet another Y3 build help。绝对发帖日待补证。 2027-01-01补入schulzz0零付费构筑求助，绝对日期待核。",
       "evidence_url": "https://www.reddit.com/r/TorchlightInfinite/new/"
     },
     {
@@ -243,6 +246,14 @@
       "priority": "P1",
       "coverage": "核实2024-05-08至06-29的12次可见更新；开服至5月7日和独立公告待补。",
       "evidence_url": "https://www.taptap.cn/game-event/3789"
+    },
+    {
+      "id": "taptap-devlog",
+      "label": "TapTap 开发者日志",
+      "url": "https://www.taptap.cn/app/172664/topic?group_label_id=460589&type=group_label",
+      "priority": "P0",
+      "coverage": "核实2020-01-02首篇开发者日志及肉包子大狗当时的公开岗位自述；当前岗位仍待核实。",
+      "evidence_url": "https://www.taptap.cn/moment/15215133340994212?group_id=207687"
     }
   ]
 }
