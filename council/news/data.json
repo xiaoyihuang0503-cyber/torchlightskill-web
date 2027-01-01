@@ -10690,6 +10690,68 @@
       "region": "global",
       "language": "en",
       "platform": "Reddit"
+    },
+    {
+      "id": "taptap-379956472810834445",
+      "type": "developer",
+      "category": "statement",
+      "season": "公测前",
+      "title": "制作人刘恒：取消先行服以减少开荒信息差",
+      "author": "〖暗鸦〗阿宽（代发制作人刘恒）",
+      "account_id": "35044563",
+      "event_at": "2023-03-01",
+      "source_published_at": "2023-03-01",
+      "verified_on": "2027-01-01",
+      "summary": "刘恒在开发者日志中说明，先行服会让部分玩家在自由交易环境下获得信息优势；团队决定取消先行服，并加强内部测试及开服应急准备。原帖明确注明制作人撰文、阿宽代发。2024年7月4日官方年度版本回顾确认国服上线时已取消先行服并统一全球赛季进度。该记录为历史决策，不代表SS15新增安排；初发日期据开发者日志列表，原帖显示2023年5月30日修改。",
+      "source_url": "https://www.taptap.cn/moment/379956472810834445?group_id=207687",
+      "source_title": "〖开发者更新〗倾听社区的声音：我们将取消先行服制度",
+      "tags": [
+        "暗鸦发帖",
+        "开发者日志",
+        "历史承诺",
+        "公平开荒"
+      ],
+      "claim_status": "confirmed",
+      "region": "CN",
+      "language": "zh-CN",
+      "platform": "TapTap",
+      "statement_kind": "post",
+      "commitment_status": "已实装（2024年7月4日官方回顾确认历史执行）",
+      "related_sources": [
+        {
+          "url": "https://www.taptap.cn/moment/557987430301434995?group_id=207687",
+          "title": "〖玩偶俱乐部〗写在“年度版本”开启之前（2024-07-04）"
+        },
+        {
+          "url": "https://www.taptap.cn/app/172664/topic?group_label_id=460589&type=group_label",
+          "title": "开发者日志列表（初发日期）"
+        }
+      ]
+    },
+    {
+      "id": "reddit-1y4dkzw",
+      "type": "community",
+      "category": "discussion",
+      "season": "未确认",
+      "title": "海外新手讨论手机、掌机与PC入门体验及通行证价值",
+      "author": "Ordinary-Section-545",
+      "event_at": null,
+      "source_published_at": null,
+      "date_status": "unknown",
+      "verified_on": "2027-01-01",
+      "summary": "有其他ARPG经验的新玩家询问手机、掌机和电脑的选择，计划先免费体验再考虑赛季通行证。评论建议长时间刷图可用PC、移动端可考虑自动化程度高的构筑，并对通行证便利功能、低付费打宝效率及旧玩法收益存在不同看法。以上均为玩家体验和建议；文中SS15指巅峰挑战层数，不是第15赛季。",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1y4dkzw/i_am_new_ingame_and_so_excited/",
+      "source_title": "I am new ingame and so excited.",
+      "tags": [
+        "海外论坛",
+        "新手体验",
+        "跨设备",
+        "零付费"
+      ],
+      "claim_status": "player_view",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit"
     }
   ],
   "hotfix_coverage": {
