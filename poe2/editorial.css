@@ -1870,6 +1870,21 @@ html.has-floor-nav {
   scroll-behavior: smooth;
 }
 
+/* Cover the clear space above and between the floating bars. */
+html.has-floor-nav .poe-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -8px;
+  z-index: -1;
+  background:
+    radial-gradient(900px 460px at 14% -6%, var(--ed-glow-a), transparent 64%) fixed,
+    radial-gradient(840px 440px at 88% 8%, var(--ed-glow-b), transparent 66%) fixed,
+    var(--ed-canvas) fixed;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  mask-image: linear-gradient(#000 calc(100% - 8px), transparent);
+}
+
 [data-floor],
 [data-route-section],
 .poe-home .guide-grid[id] {
