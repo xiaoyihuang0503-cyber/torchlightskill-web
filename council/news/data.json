@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "season": "SS15",
-  "verified_on": "2027-01-02",
+  "verified_on": "2027-01-03",
   "items": [
     {
       "id": "taptap-860269896959789142-20261231-1710",
@@ -11156,6 +11156,69 @@
         "契灵"
       ],
       "claim_status": "player_view"
+    },
+    {
+      "type": "developer",
+      "category": "statement",
+      "season": "SS5",
+      "author": "〖暗鸦〗阿宽",
+      "account_id": "35044563",
+      "verified_on": "2027-01-03",
+      "claim_status": "confirmed",
+      "region": "CN",
+      "language": "zh-CN",
+      "platform": "TapTap",
+      "statement_kind": "post",
+      "id": "taptap-576070426225020692-endgame",
+      "title": "阿宽：承认赛季寿命偏短，计划扩展终局内容",
+      "event_at": "2024-08-23",
+      "source_published_at": "2024-08-23",
+      "summary": "阿宽在SS5末期表示，赛季寿命偏短是长期存在的问题，计划下一赛季在新英雄特性和赛季玩法之外调整部分核心系统、增加后期内容。这是当时对SS6的计划，不代表SS15将采用相同方案。",
+      "source_url": "https://www.taptap.cn/moment/576070426225020692",
+      "source_title": "〖暗鸦角落〗",
+      "tags": [
+        "暗鸦发帖",
+        "历史发言",
+        "终局玩法",
+        "赛季寿命"
+      ],
+      "commitment_status": "当时计划调整；具体实装与效果待核实"
+    },
+    {
+      "type": "developer",
+      "category": "statement",
+      "season": "SS5",
+      "author": "〖暗鸦〗阿宽",
+      "account_id": "35044563",
+      "verified_on": "2027-01-03",
+      "claim_status": "confirmed",
+      "region": "CN",
+      "language": "zh-CN",
+      "platform": "TapTap",
+      "statement_kind": "post",
+      "id": "taptap-565954816581305313-beacon-task",
+      "title": "阿宽答疑：赛季手册信标任务异常，后续两次热修",
+      "event_at": "2024-07-26",
+      "source_published_at": "2024-07-26",
+      "summary": "阿宽当时称已记录信标任务异常，安排次周修复。官方更新合集显示7月30日发布相关修复，8月1日再次处理部分玩家仍不能完成任务的问题。仅确认两次更新公告，不推断所有玩家均已恢复。",
+      "source_url": "https://www.taptap.cn/moment/565954816581305313?group_id=207687",
+      "source_title": "〖暗鸦角落〗",
+      "tags": [
+        "暗鸦发帖",
+        "历史发言",
+        "集中答疑",
+        "赛季手册",
+        "热修追踪"
+      ],
+      "response_format": "public_qa",
+      "reply_to": "赛季手册的信标任务异常何时修复？",
+      "commitment_status": "已公告实施相关修复；7月30日首次、8月1日再次修复",
+      "related_sources": [
+        {
+          "url": "https://www.taptap.cn/moment/558360874453043506",
+          "title": "SS5官方更新日志：2024年7月30日、8月1日更新"
+        }
+      ]
     }
   ],
   "hotfix_coverage": {
