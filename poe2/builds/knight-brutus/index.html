@@ -1,231 +1,14 @@
 <!doctype html>
-<html lang="zh-CN" id="top" data-theme="dark">
+<html lang="zh-CN" id="top" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("exile-mentor-theme")||localStorage.getItem("poe.theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";document.documentElement.style.colorScheme=document.documentElement.dataset.theme}catch{document.documentElement.dataset.theme="light"}</script>
   <title>骑士 · 双布鲁特斯千力跃击 × 无限先祖战吼侍从（0 键自动满怒）· 流放之路 2 国服 1.0</title>
   <meta name="description" content="国服 1.0 骑士新人攻略。从双布鲁特斯、跃击和先祖战吼起步，配齐侍从、全身装备、五孔技能和三档预算。">
   <link rel="canonical" href="https://torchlightskill.com/poe2/builds/knight-brutus/">
   <link rel="icon" href="https://torchlightskill.com/poe2/favicon.svg?v=gold" type="image/svg+xml">
-  <style>html {
-  --pn-bg: #131211;
-  --pn-panel: #1c1916;
-  --pn-line: #494034;
-  --pn-text: #f5eddf;
-  --pn-muted: #c2b8a8;
-  --pn-gold: #f0ca83;
-  --pn-selected: #34291b;
-  --pn-focus: #e4af56;
-  scroll-padding-top: 116px;
-}
-html[data-theme="light"] {
-  --pn-bg: #f9f5ec;
-  --pn-panel: #fffcf7;
-  --pn-line: #cfc2ab;
-  --pn-text: #282219;
-  --pn-muted: #5e5142;
-  --pn-gold: #754509;
-  --pn-selected: #eee0c8;
-  --pn-focus: #754509;
-}
-.poe-nav {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 45;
-  isolation: isolate;
-  border-bottom: 1px solid var(--pn-line);
-  background: var(--pn-bg);
-  color: var(--pn-text);
-  font: 500 15px/1.35 system-ui, "Microsoft YaHei", sans-serif;
-}
-.poe-nav__inner {
-  box-sizing: border-box;
-  width: min(100%, 1240px);
-  margin-inline: auto;
-  padding: 9px 24px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.poe-nav a, .poe-nav button { color: inherit; text-decoration: none; }
-.poe-nav__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  white-space: nowrap;
-  font-size: 19px;
-  font-weight: 800;
-}
-.poe-nav__brand img { display: block; width: 29px; height: 29px; flex: 0 0 29px; }
-.poe-nav__links { display: flex; align-items: center; gap: 5px; margin-inline-start: auto; }
-.poe-nav__links a, .poe-nav #themeToggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  white-space: nowrap;
-}
-.poe-nav__links a:hover, .poe-nav__links [aria-current="page"] {
-  color: var(--pn-gold);
-  border-color: var(--pn-line);
-  background: var(--pn-selected);
-}
-.poe-nav__links [aria-current="page"] { font-weight: 750; box-shadow: inset 0 -2px var(--pn-gold); }
-.poe-nav #themeToggle {
-  background: var(--pn-panel);
-  border-color: var(--pn-line);
-  cursor: pointer;
-  font: inherit;
-}
-.poe-nav :focus-visible, .poe-home :focus-visible { outline: 2px solid var(--pn-focus); outline-offset: 2px; }
-html.embed .poe-nav { display: none; }
-html:not(.ready) .poe-nav #themeToggle:not([hidden]) { display: flex; }
-.poe-nav #themeToggle:hover { color: var(--pn-gold); border-color: var(--pn-focus); }
-html[data-poe-page="gems"] .poe-home,
-html[data-poe-page="home"] .poe-gems,
-.poe-nav #themeToggle[hidden] { display: none; }
-.poe-gems .topbar, body.poe-currency .topbar, body.poe-market .topbar { position: static; }
-body.poe-currency .topbar .brand-cluster { flex-wrap: wrap; column-gap: 14px; }
-body.poe-currency .topbar .poe-page-title { margin: 0; font-size: clamp(20px, 3vw, 26px); line-height: 1.25; }
-body.poe-currency .poe-currency-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-body.poe-currency .poe-currency-heading #refreshBtn { min-height: 38px; }
-body.poe-currency .drawer-backdrop { z-index: 60; }
-@media (max-width: 850px) {
-  .poe-nav__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 4px 12px 6px; }
-  .poe-nav__brand { font-size: 18px; }
-  .poe-nav #themeToggle { grid-column: 2; grid-row: 1; padding-inline: 10px; }
-  .poe-nav__links { grid-column: 1 / -1; margin: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
-  .poe-nav__links a { padding-inline: 1px; font-size: 14px; }
-}
-@media (max-width: 350px) {
-  .poe-nav__brand { font-size: 16px; gap: 6px; }
-  .poe-nav__brand img { width: 26px; height: 26px; flex-basis: 26px; }
-}
-
-/* Match the board to the same warm palette as the reference catalogues. */
-html[data-poe-surface="market"] {
-  --bg: var(--pn-bg);
-  --bg-card: var(--pn-panel);
-  --bg-elevated: var(--pn-selected);
-  --bg-input: var(--pn-panel);
-  --text: var(--pn-text);
-  --text-2: var(--pn-muted);
-  --text-3: var(--pn-muted);
-  --border: var(--pn-line);
-  --border-strong: var(--pn-line);
-  --gold: var(--pn-gold);
-  --gold-bright: var(--pn-gold);
-  --gold-bg: var(--pn-selected);
-  --accent: var(--pn-focus);
-  --ink: #251b10;
-  --bar: var(--pn-bg);
-}
-html[data-poe-surface="market"][data-theme="light"] { --ink: #fff7e7; }
-html[data-poe-surface], html[data-poe-surface] body { overflow-x: clip; }
-.poe-market .topbar, .poe-currency .topbar { border-bottom-color: var(--pn-line); }
-.poe-market .topbar-inner, .poe-market .main-wrap { max-width: 1240px; }
-body .poe-page-title, body.poe-market .poe-page-title {
-  font: 800 clamp(24px, 3vw, 32px)/1.2 system-ui, "Microsoft YaHei", sans-serif;
-  letter-spacing: -.02em;
-}
-.poe-market .poe-board-count {
-  margin: 4px 0 0;
-  font-size: 13px;
-  color: var(--pn-gold);
-}
-.poe-market .refresh-btn, .poe-market .gd-dialog select {
-  background: var(--pn-panel);
-  color: var(--pn-text);
-  border-color: var(--pn-line);
-}
-.poe-market .gd-dialog select { border: 1px solid var(--pn-line); border-radius: 6px; padding: 6px; }
-.poe-quote-time {
-  display: block;
-  max-width: 1240px;
-  margin: 0 auto 6px;
-  padding-inline: 16px;
-  color: var(--pn-gold);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-
-.poe-market .poe-reference-intro {
-  color: var(--pn-muted);
-  font-size: 13px;
-  line-height: 1.6;
-  margin: 6px 0 13px;
-  overflow-wrap: anywhere;
-}
-.poe-market .poe-reference-intro time { display: block; color: var(--pn-gold); }
-.poe-market .poe-quote-reference { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--pn-gold); }
-.poe-market .poe-quote-reference.is-missing { color: var(--pn-muted); }
-.poe-market .poe-route-reference {
-  margin: 4px 0;
-  padding: 7px 10px;
-  color: var(--pn-text);
-  background: var(--pn-selected);
-  border: 1px solid var(--pn-line);
-  border-radius: 6px;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-.poe-market .poe-route-reference strong { color: var(--pn-gold); white-space: nowrap; }
-
-.poe-market .seg-group { background: var(--pn-panel); }
-.poe-market .seg-btn.active, .poe-market .filter-pill.active {
-  color: var(--pn-gold);
-  background: var(--pn-selected);
-  border-color: var(--pn-line);
-  box-shadow: inset 0 -2px var(--pn-gold);
-}
-
-.builds .poe-guide-directory { padding-block: clamp(24px, 5vw, 58px); }
-.poe-guide-library {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: clamp(14px, 3vw, 26px);
-}
-.poe-guide-directory .poe-guide-card {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: clamp(10px, 2vw, 18px);
-  align-items: center;
-  min-height: 150px;
-  padding: clamp(13px, 2vw, 24px);
-  border: 1px solid var(--pn-line);
-  border-radius: 12px;
-  background: var(--pn-panel);
-  color: var(--pn-text);
-  text-decoration: none;
-}
-.poe-guide-directory .poe-guide-card:hover,
-.poe-guide-directory .poe-guide-card:focus-visible {
-  border-color: var(--pn-focus);
-  background: var(--pn-selected);
-}
-.poe-guide-card img {
-  display: block;
-  width: clamp(56px, 10vw, 88px);
-  height: auto;
-  border-radius: 8px;
-  border: 1px solid var(--pn-line);
-  background: #191510;
-}
-.poe-guide-card .guide-edition { color: var(--pn-gold); font-size: 13px; font-weight: 700; }
-.builds .poe-guide-card h2 { margin: 2px 0 3px; }
-.builds .poe-guide-card p { margin: 0; color: var(--pn-muted); font-size: 14px; }
-.poe-guide-card .guide-arrow { color: var(--pn-gold); font-size: 20px; }
-@media (max-width: 670px) {
-  .poe-guide-library { grid-template-columns: minmax(0, 1fr); }
-  .poe-guide-directory .poe-guide-card { min-height: 120px; }
-}
-</style>
-  <style>.brutus { --ember:#e6c284; --br-bg:#10141c; --br-card:#181e29; --br-line:#343745; --br-text:#eee8de; --br-sub:#bac0cc; --br-cool:#a7d4ea; --br-glow:#b7592936; margin:0; background:var(--br-bg); color:var(--br-text); font:16px/1.75 system-ui,-apple-system,"Microsoft YaHei","PingFang SC",sans-serif; }
+    <style>.brutus { --ember:#e6c284; --br-bg:#10141c; --br-card:#181e29; --br-line:#343745; --br-text:#eee8de; --br-sub:#bac0cc; --br-cool:#a7d4ea; --br-glow:#b7592936; margin:0; background:var(--br-bg); color:var(--br-text); font:16px/1.75 system-ui,-apple-system,"Microsoft YaHei","PingFang SC",sans-serif; }
 [data-theme=light] .brutus { --ember:#7b4814; --br-bg:#f5f3ee; --br-card:#fffcf6; --br-line:#dacebf; --br-text:#292520; --br-sub:#534b42; --br-cool:#205d79; --br-glow:#ba72252a; }
 .brutus *, .brutus *::before, .brutus *::after { box-sizing:border-box; }
 .br-wrap { width:min(1110px,calc(100% - 40px)); margin-inline:auto; overflow-wrap:break-word; }
@@ -366,73 +149,47 @@ body .poe-page-title, body.poe-market .poe-page-title {
 .bt-marker.is-current text,.bt-marker:focus-visible text { fill:var(--bt-board); }
 .bt-svg[data-through="1"] [data-step="2"],.bt-svg[data-through="1"] [data-step="3"],.bt-svg[data-through="2"] [data-step="3"] { opacity:.26; }
 </style>
+<link rel="stylesheet" href="/poe2/editorial.css?v=20270102">
+<script src="/poe2/editorial.js?v=20270102"></script>
 </head>
 <body class="brutus">
-<header class="poe-nav">
-  <div class="poe-nav__inner">
-    <a class="poe-nav__brand" href="https://torchlightskill.com/poe2/"><img src="https://torchlightskill.com/poe2/favicon.svg?v=gold" alt="" width="29" height="29">流放刷宝玩法攻略</a>
-    <nav class="poe-nav__links" aria-label="流放刷宝站内导航">
-      <a data-poe-tab="home" href="https://torchlightskill.com/poe2/">首页</a>
-      <a data-poe-tab="builds" href="https://torchlightskill.com/poe2/builds/" aria-current="page">攻略</a>
-      <a data-poe-tab="gems" href="https://torchlightskill.com/poe2/?view=gems">宝石</a>
-      <a data-poe-tab="currency" href="https://torchlightskill.com/poe2/currency/">通货</a>
-      <a data-poe-tab="community" href="https://torchlightskill.com/poe2/market/?view=community">刷法</a>
-      <a data-poe-tab="market" href="https://torchlightskill.com/poe2/market/?view=market">行情</a>
-      <a data-poe-tab="routes" href="https://torchlightskill.com/poe2/market/?view=routes">收益</a>
-    </nav>
-    <button type="button" id="themeToggle" class="poe-nav__theme" hidden>☀ 浅色</button>
+<!-- poe2:shared-nav -->
+<header class="poe-nav" data-editorial-nav>
+  <div class="poe-nav__shell">
+    <div class="poe-nav__row">
+      <div class="poe-nav__left">
+        <a class="poe-nav__back" href="/" aria-label="返回刷宝游戏工具箱主站">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+          <span class="poe-nav__back-full">工具箱</span>
+          <span class="poe-nav__back-short">主站</span>
+        </a>
+        <a class="poe-nav__brand" href="/poe2/">
+          <img src="/poe2/favicon.svg?v=gold" alt="" width="24" height="24">
+          <span>流放攻略</span>
+        </a>
+      </div>
+      <nav class="poe-nav__links" aria-label="流放刷宝站内导航">
+        <a data-poe-tab="home" href="/poe2/">总览</a>
+        <a data-poe-tab="builds" href="/poe2/builds/" aria-current="page">攻略</a>
+        <a data-poe-tab="gems" href="/poe2/?view=gems">宝石</a>
+        <a data-poe-tab="currency" href="/poe2/currency/">通货</a>
+        <a data-poe-tab="community" href="/poe2/market/?view=community">刷法</a>
+        <a data-poe-tab="market" href="/poe2/market/?view=market">行情</a>
+        <a data-poe-tab="routes" href="/poe2/market/?view=routes">收益</a>
+      </nav>
+      <div class="poe-nav__actions">
+        <a class="poe-nav__mentor" href="/poe2/mentor/">
+          <img src="/poe2/art/kajie-avatar.webp" alt="卡姐" width="24" height="24">
+          <span>流放导师</span>
+        </a>
+        <button type="button" id="themeToggle" class="poe-nav__theme" aria-label="切换到深色模式">
+          <svg class="poe-nav__theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <span class="poe-nav__theme-label">深色</span>
+        </button>
+      </div>
+    </div>
   </div>
 </header>
-<script>(() => {
-  'use strict';
-  const root = document.documentElement;
-  const key = 'poe.theme';
-  const storedTheme = () => {
-    try { return localStorage.getItem(key); } catch { return null; }
-  };
-  function initialView() {
-    const query = new URLSearchParams(location.search);
-    return ['gems', 'efficiency'].includes(query.get('view')) ||
-      query.get('embed') === '1' || /^#\/(gem|route|item)\//.test(location.hash) ? 'gems' : 'home';
-  }
-  function theme(value) {
-    root.dataset.theme = value === 'light' ? 'light' : 'dark';
-    const toggle = document.getElementById('themeToggle');
-    if (!toggle) return;
-    const light = root.dataset.theme === 'light';
-    toggle.textContent = light ? '☾ 深色' : '☀ 浅色';
-    toggle.setAttribute('aria-label', light ? '切换到深色模式' : '切换到浅色模式');
-    toggle.hidden = false;
-  }
-  function active(page) {
-    for (const link of document.querySelectorAll('.poe-nav [data-poe-tab]')) {
-      if (link.dataset.poeTab === page) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  function syncCatalogue() {
-    if (!root.hasAttribute('data-poe-page')) return;
-    root.dataset.poePage = initialView();
-    active(root.dataset.poePage);
-  }
-  theme(storedTheme());
-  syncCatalogue();
-  window.Poe2Nav = Object.freeze({ syncCatalogue, marketView: view => active(view === 'market' ? 'market' : view === 'routes' ? 'routes' : 'community') });
-  window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) theme(storedTheme());
-  });
-  window.addEventListener('pageshow', () => theme(storedTheme() || root.dataset.theme));
-  document.addEventListener('DOMContentLoaded', () => {
-    theme(root.dataset.theme);
-    syncCatalogue();
-    const toggle = document.getElementById('themeToggle');
-    toggle.addEventListener('click', () => {
-      theme(root.dataset.theme === 'light' ? 'dark' : 'light');
-      try { localStorage.setItem(key, root.dataset.theme); } catch {}
-    });
-  });
-})();
-</script>
 <main class="br-wrap">
   <header class="br-hero">
     <div>
