@@ -1,15 +1,14 @@
 <!doctype html>
-<html lang="zh-CN" id="top" data-theme="dark">
+<html lang="zh-CN" id="top" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("exile-mentor-theme")||localStorage.getItem("poe.theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";document.documentElement.style.colorScheme=document.documentElement.dataset.theme}catch{document.documentElement.dataset.theme="light"}</script>
 <meta name="description" content="流放之路 2 国服 1.0 深渊刷图、异界天赋、石板筛选与库勒马克之躯连刷攻略。">
 <title>深渊高收益与首领连刷攻略 · 流放之路 2 国服 1.0</title>
 <link href="/poe2/favicon.svg?v=gold" rel="icon" type="image/svg+xml"/>
 <link href="/poe2/gem-theme.css" rel="stylesheet"/>
 <link href="/poe2/builds/builds.css" rel="stylesheet"/>
-<link href="/poe2/site-nav.275c4c0579636f14.css" integrity="sha256-J1xMBXljbxS5hiC7y8i/r1OLkRuXQrtTbTTa/i36a68=" rel="stylesheet"/>
-<script integrity="sha256-VtH29Cy+4fepDZqv//KbIwKxES1XMh+2NSlpDma2rr8=" src="/poe2/site-nav.56d1f6f42cbee1f7.js"></script>
 <style>:root[data-theme] {
   color-scheme: dark;
   --abyss-bg: #101218;
@@ -335,23 +334,46 @@ body:not(.abyss-farm) { margin: 0; background: var(--abyss-bg); }
   .abyss-guide .hero-lead { display: none; }
 }
 </style>
+<link rel="stylesheet" href="/poe2/editorial.css?v=20270102">
+<script src="/poe2/editorial.js?v=20270102"></script>
 </head>
 <body class="builds abyss-farm">
 <!-- poe2:shared-nav -->
-<header class="poe-nav">
-<div class="poe-nav__inner">
-<a class="poe-nav__brand" href="/poe2/"><img alt="" height="29" src="data:image/webp;base64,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" width="29"/>流放刷宝玩法攻略</a>
-<nav aria-label="流放刷宝站内导航" class="poe-nav__links">
-<a data-poe-tab="home" href="/poe2/">首页</a>
-<a aria-current="page" data-poe-tab="builds" href="/poe2/builds/">攻略</a>
-<a data-poe-tab="gems" href="/poe2/?view=gems">宝石</a>
-<a data-poe-tab="currency" href="/poe2/currency/">通货</a>
-<a data-poe-tab="community" href="/poe2/market/?view=community">刷法</a>
-<a data-poe-tab="market" href="/poe2/market/?view=market">行情</a>
-<a data-poe-tab="routes" href="/poe2/market/?view=routes">收益</a>
-</nav>
-<button class="poe-nav__theme" hidden="" id="themeToggle" type="button">☀ 浅色</button>
-</div>
+<header class="poe-nav" data-editorial-nav>
+  <div class="poe-nav__shell">
+    <div class="poe-nav__row">
+      <div class="poe-nav__left">
+        <a class="poe-nav__back" href="/" aria-label="返回刷宝游戏工具箱主站">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+          <span class="poe-nav__back-full">工具箱</span>
+          <span class="poe-nav__back-short">主站</span>
+        </a>
+        <a class="poe-nav__brand" href="/poe2/">
+          <img src="/poe2/favicon.svg?v=gold" alt="" width="24" height="24">
+          <span>流放攻略</span>
+        </a>
+      </div>
+      <nav class="poe-nav__links" aria-label="流放刷宝站内导航">
+        <a data-poe-tab="home" href="/poe2/">总览</a>
+        <a data-poe-tab="builds" href="/poe2/builds/" aria-current="page">攻略</a>
+        <a data-poe-tab="gems" href="/poe2/?view=gems">宝石</a>
+        <a data-poe-tab="currency" href="/poe2/currency/">通货</a>
+        <a data-poe-tab="community" href="/poe2/market/?view=community">刷法</a>
+        <a data-poe-tab="market" href="/poe2/market/?view=market">行情</a>
+        <a data-poe-tab="routes" href="/poe2/market/?view=routes">收益</a>
+      </nav>
+      <div class="poe-nav__actions">
+        <a class="poe-nav__mentor" href="/poe2/mentor/">
+          <img src="/poe2/art/kajie-avatar.webp" alt="卡姐" width="24" height="24">
+          <span>流放导师</span>
+        </a>
+        <button type="button" id="themeToggle" class="poe-nav__theme" aria-label="切换到深色模式">
+          <svg class="poe-nav__theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <span class="poe-nav__theme-label">深色</span>
+        </button>
+      </div>
+    </div>
+  </div>
 </header>
 <main class="wrap guide abyss-guide">
   <nav class="guide-breadcrumb" aria-label="面包屑"><a href="/poe2/builds/">← 返回流派攻略目录</a></nav>

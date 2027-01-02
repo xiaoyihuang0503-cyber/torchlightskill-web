@@ -1,15 +1,14 @@
 <!doctype html>
-<html lang="zh-CN" id="top" data-theme="dark">
+<html lang="zh-CN" id="top" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("exile-mentor-theme")||localStorage.getItem("poe.theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";document.documentElement.style.colorScheme=document.documentElement.dataset.theme}catch{document.documentElement.dataset.theme="light"}</script>
 <title>高价值腰带标准与 150+ 抗 / 法血词条做装攻略 · 流放之路 2 国服 1.0</title>
 <link href="/poe2/favicon.svg?v=gold" rel="icon" type="image/svg+xml"/>
 <link href="/poe2/gem-theme.css" rel="stylesheet"/>
 <link href="/poe2/builds/builds.css" rel="stylesheet"/>
 <meta content="noindex, follow" name="robots"/>
-<link href="/poe2/site-nav.275c4c0579636f14.css" integrity="sha256-J1xMBXljbxS5hiC7y8i/r1OLkRuXQrtTbTTa/i36a68=" rel="stylesheet"/>
-<script integrity="sha256-VtH29Cy+4fepDZqv//KbIwKxES1XMh+2NSlpDma2rr8=" src="/poe2/site-nav.56d1f6f42cbee1f7.js"></script>
 <style>:root[data-theme] {
   color-scheme: dark;
   --belt-bg: #101218;
@@ -316,23 +315,46 @@ main .quick-route .quick-jumps a { color: var(--quick-link); text-decoration: no
   main .quick-route h2 { margin-bottom: 8px; }
 }
 </style>
+<link rel="stylesheet" href="/poe2/editorial.css?v=20270102">
+<script src="/poe2/editorial.js?v=20270102"></script>
 </head>
 <body class="builds belt-craft">
 <!-- poe2:shared-nav -->
-<header class="poe-nav">
-<div class="poe-nav__inner">
-<a class="poe-nav__brand" href="/poe2/"><img alt="" height="29" src="data:image/webp;base64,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" width="29"/>流放刷宝玩法攻略</a>
-<nav aria-label="流放刷宝站内导航" class="poe-nav__links">
-<a data-poe-tab="home" href="/poe2/">首页</a>
-<a aria-current="page" data-poe-tab="builds" href="/poe2/builds/">攻略</a>
-<a data-poe-tab="gems" href="/poe2/?view=gems">宝石</a>
-<a data-poe-tab="currency" href="/poe2/currency/">通货</a>
-<a data-poe-tab="community" href="/poe2/market/?view=community">刷法</a>
-<a data-poe-tab="market" href="/poe2/market/?view=market">行情</a>
-<a data-poe-tab="routes" href="/poe2/market/?view=routes">收益</a>
-</nav>
-<button class="poe-nav__theme" hidden="" id="themeToggle" type="button">☀ 浅色</button>
-</div>
+<header class="poe-nav" data-editorial-nav>
+  <div class="poe-nav__shell">
+    <div class="poe-nav__row">
+      <div class="poe-nav__left">
+        <a class="poe-nav__back" href="/" aria-label="返回刷宝游戏工具箱主站">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+          <span class="poe-nav__back-full">工具箱</span>
+          <span class="poe-nav__back-short">主站</span>
+        </a>
+        <a class="poe-nav__brand" href="/poe2/">
+          <img src="/poe2/favicon.svg?v=gold" alt="" width="24" height="24">
+          <span>流放攻略</span>
+        </a>
+      </div>
+      <nav class="poe-nav__links" aria-label="流放刷宝站内导航">
+        <a data-poe-tab="home" href="/poe2/">总览</a>
+        <a data-poe-tab="builds" href="/poe2/builds/" aria-current="page">攻略</a>
+        <a data-poe-tab="gems" href="/poe2/?view=gems">宝石</a>
+        <a data-poe-tab="currency" href="/poe2/currency/">通货</a>
+        <a data-poe-tab="community" href="/poe2/market/?view=community">刷法</a>
+        <a data-poe-tab="market" href="/poe2/market/?view=market">行情</a>
+        <a data-poe-tab="routes" href="/poe2/market/?view=routes">收益</a>
+      </nav>
+      <div class="poe-nav__actions">
+        <a class="poe-nav__mentor" href="/poe2/mentor/">
+          <img src="/poe2/art/kajie-avatar.webp" alt="卡姐" width="24" height="24">
+          <span>流放导师</span>
+        </a>
+        <button type="button" id="themeToggle" class="poe-nav__theme" aria-label="切换到深色模式">
+          <svg class="poe-nav__theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <span class="poe-nav__theme-label">深色</span>
+        </button>
+      </div>
+    </div>
+  </div>
 </header>
 <main class="wrap guide belt-guide">
   <div class="craft-breadcrumb"><a href="/poe2/builds/">← 返回流派攻略目录</a></div>

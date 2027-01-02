@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{var t=localStorage.getItem("exile-mentor-theme")||localStorage.getItem("poe.theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";document.documentElement.style.colorScheme=document.documentElement.dataset.theme}catch{document.documentElement.dataset.theme="light"}</script>
   <meta name="description" content="流放之路 2 国服刷宝攻略，查看首领走位、首次解锁与复刷、宝石掉落、入场门票、参考估价与收益。">
 <link rel="icon" href="/poe2/favicon.svg?v=gold" type="image/svg+xml"><link rel="alternate" type="application/json" href="./cards/v1/index.json" title="PoE2 卡片索引">
 <title>流放刷宝玩法攻略</title>
@@ -1320,28 +1321,76 @@ html:not(.ready) .eff-switch,html:not(.ready) #effPanel,.eff-view #catalogGrid,.
 <link rel="stylesheet" href="/poe2/gem-theme.css?v=89ef9de797">
 <link rel="stylesheet" href="/poe2/site-home.css?v=beea04f2e9">
 <script src="/poe2/site-home.js?v=6b5e601b2a" defer></script>
-<link rel="stylesheet" href="/poe2/site-nav.275c4c0579636f14.css" integrity="sha256-J1xMBXljbxS5hiC7y8i/r1OLkRuXQrtTbTTa/i36a68=">
-<script src="/poe2/site-nav.56d1f6f42cbee1f7.js" integrity="sha256-VtH29Cy+4fepDZqv//KbIwKxES1XMh+2NSlpDma2rr8="></script>
+<link rel="stylesheet" href="/poe2/editorial.css?v=20270102">
+<script src="/poe2/editorial.js?v=20270102"></script>
 </head>
 <body>
   <!-- poe2:shared-nav -->
-<header class="poe-nav">
-  <div class="poe-nav__inner">
-    <a class="poe-nav__brand" href="/poe2/"><img src="/poe2/favicon.svg?v=gold" alt="" width="29" height="29">流放刷宝玩法攻略</a>
-    <nav class="poe-nav__links" aria-label="流放刷宝站内导航">
-      <a data-poe-tab="home" href="/poe2/" aria-current="page">首页</a>
-      <a data-poe-tab="builds" href="/poe2/builds/">攻略</a>
-      <a data-poe-tab="gems" href="/poe2/?view=gems">宝石</a>
-      <a data-poe-tab="currency" href="/poe2/currency/">通货</a>
-      <a data-poe-tab="community" href="/poe2/market/?view=community">刷法</a>
-      <a data-poe-tab="market" href="/poe2/market/?view=market">行情</a>
-      <a data-poe-tab="routes" href="/poe2/market/?view=routes">收益</a>
-    </nav>
-    <button type="button" id="themeToggle" class="poe-nav__theme" hidden>☀ 浅色</button>
+<header class="poe-nav" data-editorial-nav>
+  <div class="poe-nav__shell">
+    <div class="poe-nav__row">
+      <div class="poe-nav__left">
+        <a class="poe-nav__back" href="/" aria-label="返回刷宝游戏工具箱主站">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+          <span class="poe-nav__back-full">工具箱</span>
+          <span class="poe-nav__back-short">主站</span>
+        </a>
+        <a class="poe-nav__brand" href="/poe2/">
+          <img src="/poe2/favicon.svg?v=gold" alt="" width="24" height="24">
+          <span>流放攻略</span>
+        </a>
+      </div>
+      <nav class="poe-nav__links" aria-label="流放刷宝站内导航">
+        <a data-poe-tab="home" href="/poe2/" aria-current="page">总览</a>
+        <a data-poe-tab="builds" href="/poe2/builds/">攻略</a>
+        <a data-poe-tab="gems" href="/poe2/?view=gems">宝石</a>
+        <a data-poe-tab="currency" href="/poe2/currency/">通货</a>
+        <a data-poe-tab="community" href="/poe2/market/?view=community">刷法</a>
+        <a data-poe-tab="market" href="/poe2/market/?view=market">行情</a>
+        <a data-poe-tab="routes" href="/poe2/market/?view=routes">收益</a>
+      </nav>
+      <div class="poe-nav__actions">
+        <a class="poe-nav__mentor" href="/poe2/mentor/">
+          <img src="/poe2/art/kajie-avatar.webp" alt="卡姐" width="24" height="24">
+          <span>流放导师</span>
+        </a>
+        <button type="button" id="themeToggle" class="poe-nav__theme" aria-label="切换到深色模式">
+          <svg class="poe-nav__theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <span class="poe-nav__theme-label">深色</span>
+        </button>
+      </div>
+    </div>
   </div>
 </header>
 <!-- poe2:home-start -->
 <main class="poe-home" aria-label="刷宝攻略">
+  <section class="ed-home-header" aria-label="攻略总览与流放导师">
+    <div class="ed-home-hero">
+      <div class="ed-home-hero__badges">
+        <span class="ed-pill ed-pill--ok">国服 1.0 实装同步</span>
+        <span class="ed-pill ed-pill--gold">每 4 小时更新参考价</span>
+      </div>
+      <h2 class="ed-home-hero__title">少走弯路，直接开刷高收益</h2>
+      <p class="ed-home-hero__sub">把首领门槛、门票成本与掉落参考价摆在明面上，按阶段打完首通就切复刷。</p>
+      <div class="ed-home-hero__quick">
+        <a href="/poe2/builds/">流派与做装攻略</a>
+        <a href="/poe2/?view=gems">血脉宝石行情</a>
+        <a href="/poe2/currency/">高价通货图鉴</a>
+        <a href="/poe2/market/?view=routes">刷图收益试算</a>
+      </div>
+    </div>
+    <article class="ed-mentor-card">
+      <div class="ed-mentor-card__avatar">
+        <img src="/poe2/art/kajie-avatar.webp" alt="卡姐 · 流放导师" width="82" height="82">
+      </div>
+      <div class="ed-mentor-card__body">
+        <span class="ed-pill ed-pill--info">AI 构筑诊断</span>
+        <h2>卡姐帮你 10 秒看号配装</h2>
+        <p>导入角色直接查抗性缺口、算伤害短板，给出下一步最划算的换装顺序。</p>
+        <a class="ed-mentor-card__cta" href="/poe2/mentor/">进入流放导师</a>
+      </div>
+    </article>
+  </section>
   <div class="guide-picker" role="group" aria-label="切换攻略">
     <span>选择刷法</span>
     <button type="button" data-choose-guide="bodach" aria-pressed="true">伯达克</button><button type="button" data-choose-guide="raven" aria-pressed="false">黑鸦欺诈者</button><button type="button" data-choose-guide="atziri" aria-pressed="false">红女王阿兹里</button>
