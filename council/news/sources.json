@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_on": "2027-01-01",
+  "verified_on": "2027-01-03",
   "roster_evidence": "https://www.taptap.cn/group/207687/info",
   "accounts": [
     {
@@ -13,7 +13,10 @@
       "id": "35044563",
       "name": "〖暗鸦〗阿宽",
       "url": "https://www.taptap.cn/user/35044563",
-      "verified_as": "官方版主"
+      "verified_as": "官方版主",
+      "historical_role": "2025年3月14日公开自述担任火炬社区运营；现任具体岗位未核实",
+      "historical_role_evidence": "https://www.taptap.cn/moment/649571304369818686",
+      "historical_role_source_published_at": "2025-03-14"
     },
     {
       "id": "20381",
