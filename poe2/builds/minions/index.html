@@ -76,8 +76,9 @@
   .build-switch a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 </style>
 <meta name="robots" content="noindex, follow">
-<link rel="stylesheet" href="/poe2/editorial.css?v=20270102">
+<link rel="stylesheet" href="/poe2/editorial.css?v=floor-nav-v1">
 <script src="/poe2/editorial.js?v=20270102"></script>
+<script src="/poe2/floor-nav.js?v=1" defer></script>
 </head>
 <body class="builds minions">
 <!-- poe2:shared-nav -->
@@ -122,8 +123,22 @@
 <p class="credit"><a href="/poe2/builds/">流派攻略目录</a></p><h1 class="minions-title"><span>驱炎使火召</span><span class="title-divider"> · </span><span>十只电球狂热者</span></h1>
 <p class="credit">本站匿名实装案例 · 国服 1.0 · <span class="guide-date"><time datetime="2026-12-19">2026 年 12 月 19 日</time>整理</span></p>
 <p>75 级驱炎使，主力是十只施放闪电投射物的狂热者灵体。技能栏显示「灵体：混沌狂热者」。抓灵体时用实际弹道确认变体，遇到同名怪别只看名字。配装优先保住十只，再升级主技能和检查减抗覆盖。</p>
-<nav class="jump" aria-label="章节"><a href="#skills">技能连法</a><a href="#boss">首领手法</a><a href="#gear">装备顺序</a><a href="#tree">天赋升华</a><a href="#test">提伤试法</a><a href="#sources">资料出处</a></nav>
-<section id="skills"><h2>主技能与五个辅助孔</h2>
+  <ul class="floor-summary" aria-label="攻略摘要">
+    <li>75 级驱炎使</li>
+    <li>十只电球灵体</li>
+    <li>先补召唤数量，再补等级</li>
+  </ul>
+  <nav class="floor-nav" aria-label="楼层导航">
+    <div class="floor-nav__rail">
+      <a href="#skills">技能连法</a>
+      <a href="#boss">首领手法</a>
+      <a href="#gear">装备顺序</a>
+      <a href="#tree">天赋升华</a>
+      <a href="#test">提伤试法</a>
+      <a href="#sources">资料出处</a>
+    </div>
+  </nav>
+<section data-floor id="skills"><h2>主技能与五个辅助孔</h2>
 <div class="setup">
   <div class="setup-main">
     <img src="../art/spectre.webp" alt="" width="42" height="42">
@@ -143,7 +158,7 @@
 <li>恶魔术士嵌天雷之珠，配活体闪电 II、电磁力场、范围扩大 II。电磁力场更适合有多个目标的怪群。</li>
 <li>冰墙配施法回响、快速施法 II、多重范围施法。用来挡冲脸怪，窄门处要留出灵体通过的路线。</li>
 <li>地堡克星来自突围者腰带，可连助力之风 II、点燃 III、冷却回复 II、火焰协调。魔侍刚献祭或尚未复活时先停用，防止误耗输出灵体。</li></ul></section>
-<section id="boss"><h2>首领四步</h2>
+<section data-floor id="boss"><h2>首领四步</h2>
 <ol class="boss-steps" role="list">
   <li><div class="icon-title"><img src="../art/elemental-weakness.webp" alt="" width="42" height="42"><h3>手施元素要害</h3></div>
     <p><strong>等首领停稳，确认目标在咒的等级范围内。</strong> 案例实装 15 级，可作用至 74 级。建议升 17 级，可作用至 78 级，要求人物 72 级、126 智慧。</p>
@@ -159,7 +174,7 @@
     <p>案例连持续时间延长 II、助力之风 III、冷却回复 I、效能 I。</p></li>
 </ol>
 <p>先测试单咒。想同时保留光环里的时空锁链，先补诅咒上限并核对两颗咒的等级门槛。点灭世之语会拉长手施诅咒延迟，短爆发要留出时间。</p></section>
-<section id="gear"><h2>装备先看等级，再看灵体数量</h2>
+<section data-floor id="gear"><h2>装备先看等级，再看灵体数量</h2>
 <ul class="gear-list" role="list">
   <li><div class="icon-title"><img src="icons/bloodstone.webp" alt="" width="42" height="42"><h3>血岩项链</h3></div><p>实装 +1 召唤技能等级。建议比 +2 替换件，先确认属性、抗性、精魂和数量。</p></li>
   <li><div class="icon-title"><img src="icons/sceptre.webp" alt="" width="42" height="42"><h3>罪孽权杖</h3></div><p>实装 +2。对比 +3 时，把精魂、友军伤害和施法速度一起算，换后仍要能带十只。</p></li>
@@ -171,14 +186,14 @@
 </ul>
 <div class="swap-check"><h3>换装前检查</h3>
 <ul><li>对比新旧装备的属性需求、抗性、精魂和保留效能。</li><li>在安全区保持平时的常驻技能开启，检查十只灵体是否都能召出，再核对主技能有效等级和护盾。</li></ul></div></section>
-<section id="tree"><h2>天赋保留精魂效能和灵体存活</h2>
+<section data-floor id="tree"><h2>天赋保留精魂效能和灵体存活</h2>
 <p>沿女巫侧找亡者之力、秩序使者补召唤伤害，惊怖主宰补保留效能，无情陨落补速度，腐烂肉身保召唤物生命，坚忍屏障补人物护盾。武装力量的召唤物理伤害帮不到主力电球，洗点前在自己的树上确认路径连通。鼓舞先导依赖本人近期击中，手放寒霜爆要等最后爆炸命中。</p>
 <p>升华以科塔席家臣和炼狱之契的臣服科塔席构成案例核心。后续可看重塑身躯的承伤转换，或在精魂卡住时评估贝达特的意志并重新核对可用生命。</p></section>
-<section id="test"><h2>实际配置与提伤试算</h2>
+<section data-floor id="test"><h2>实际配置与提伤试算</h2>
 <p><strong>配置已核对</strong>　75 级、十只灵体及上面的主力孔位来自匿名实装。换辅助、换装备带来的击杀时间变化仍待对照实测。</p>
 <p><strong>试算</strong>　全员存活且单只命中频率相同，总伤害相对值约等于「新只数 ÷ 10 × 单只伤害倍率」。十只掉到九只，单只伤害至少要提高约 11.1% 才能持平。能维持原有命中效率时，十只升到十一只约增 10%。走位和增益覆盖都会改变实际结果。</p>
 <p><strong>实测步骤</strong>　挑同类型、同难度首领，原组和改组交替各打三场，每轮只改一个孔或一件装备。记录各组击杀中位数、减员次数、咒是否落地及骨刺覆盖。先测元素要害，再测第三孔。</p></section>
-<section id="sources"><h2>游戏资料与整理说明</h2>
+<section data-floor id="sources"><h2>游戏资料与整理说明</h2>
 <p>本站按匿名实装配置和编年史技能机制重新整理。图标为游戏图鉴素材。强能狂热者条目供对照电火花技能，混沌狂热者条目仅用于辨认同名异种。以游戏里是否能束缚，以及灵体实际施放的技能和弹道确认变体。</p>
 <ul><li><a href="https://poe2db.tw/cn/Bind_Spectre">束缚灵体</a> · <a href="https://poe2db.tw/cn/Powered_Zealot">强能狂热者（电火花变体对照）</a> · <a href="https://poe2db.tw/cn/Chaotic_Zealot">混沌狂热者（仅作同名对照）</a></li>
 <li><a href="https://poe2db.tw/cn/Elemental_Weakness">元素要害</a> · <a href="https://poe2db.tw/cn/Frost_Bomb">寒霜爆</a></li>

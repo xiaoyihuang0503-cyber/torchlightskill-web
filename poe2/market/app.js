@@ -1,7 +1,7 @@
 // POE2 market compatibility entry
 (() => {
   'use strict';
-  const choices = {"modern": ["market-app.f48467dd80662d46.js", "sha256-9IRn3YBmLUZaXzm7V2yNUcakHjy7JezJSH0mULKOu2s="], "legacy": ["market-legacy.6419e46b30fda50b.js", "sha256-ZBnkazD9pQtsmMSBvY4Yct0oPEQqDc6zbEQVxAFKDSk="]};
+  const choices = {"modern": ["market-app.aa1b4a06fa4cb1ee.js", "sha256-qhtKBvpMse7RpBT6+BeXoPAKSkCFB3fQ73kf1brOrcY="], "legacy": ["market-legacy.6419e46b30fda50b.js", "sha256-ZBnkazD9pQtsmMSBvY4Yct0oPEQqDc6zbEQVxAFKDSk="]};
   const current = document.currentScript;
   const [asset, hash] = document.getElementById('boardCount') ? choices.modern : choices.legacy;
   const script = document.createElement('script');

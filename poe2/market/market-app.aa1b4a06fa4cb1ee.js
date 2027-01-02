@@ -14,7 +14,6 @@
   let verifiedBoard = null;
   const AUTO_REFRESH_MS = 5 * 60 * 1000;
   const FETCH_TIMEOUT_MS = 15000;
-  const VALID_VIEWS = ['community', 'market', 'routes'];
 
   const STATE_META = Object.freeze({
     ok: { label: '正常', cls: 'tag-state-ok' },
@@ -42,12 +41,6 @@
   const globalAlertsEl = document.getElementById('globalAlerts');
   const footerSourceEl = document.getElementById('footerSource');
 
-  const tabButtons = Array.from(document.querySelectorAll('.poe-nav [data-board-view]'));
-  const panels = {
-    community: document.getElementById('panel-community'),
-    market: document.getElementById('panel-market'),
-    routes: document.getElementById('panel-routes')
-  };
   const boardCount = document.getElementById('boardCount');
 
   // Community refs
@@ -70,7 +63,6 @@
 
   /* ===== State ===== */
   const state = {
-    view: readViewFromLocation(),
     board: null,
     loading: true,
     refreshing: false,
@@ -211,57 +203,12 @@
     return Object.prototype.hasOwnProperty.call(STATE_META, s) ? s : 'missing';
   }
 
-  /* ===== View Routing (?view=community|market|routes) ===== */
-  function readViewFromLocation() {
-    try {
-      const v = new URLSearchParams(window.location.search).get('view');
-      if (v && VALID_VIEWS.includes(v)) return v;
-    } catch {
-      // ignore
-    }
-    return 'community';
-  }
-
-  function syncUrlView(view, replace = false) {
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.set('view', view);
-      if (url.href !== window.location.href) {
-        window.history[replace ? 'replaceState' : 'pushState']({ view }, '', url.pathname + url.search + url.hash);
-      }
-    } catch {
-      // ignore if history API unavailable
-    }
-  }
-
-  function setView(view, opts = {}) {
-    const next = VALID_VIEWS.includes(view) ? view : 'community';
-    state.view = next;
-    window.Poe2Nav?.marketView?.(next);
-    if (document.querySelector('.gd-dialog[open]')) document.querySelector('.gd-dialog-close')?.click();
-
-    for (const key of VALID_VIEWS) {
-      panels[key].hidden = key !== next;
-    }
-
-    if (opts.syncUrl !== false) {
-      syncUrlView(next, Boolean(opts.replace));
-    }
-
-    renderAll();
-  }
-
-  for (const link of tabButtons) {
-    link.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      setView(link.dataset.boardView);
-    });
-  }
-
   window.addEventListener('popstate', () => {
-    state.archive = new URLSearchParams(location.search).get('season') === 'history';
-    setView(readViewFromLocation(), { syncUrl: false });
+    const archive = new URLSearchParams(location.search).get('season') === 'history';
+    if (archive !== state.archive) {
+      state.archive = archive;
+      renderAll();
+    }
   });
 
   /* ===== Data Fetching & Auto Refresh ===== */
@@ -328,10 +275,11 @@
     state.refreshing = true;
     renderHeader();
     if (!state.board) {
-      renderActiveView();
+      renderPanels();
     }
 
     let httpStatus = 0;
+    let referencesReady;
     try {
       const resp = await fetch(API_URL, {
         method: 'GET',
@@ -354,7 +302,7 @@
 
       const priorSeason = state.board?.season;
       state.board = normalizeBoard(data);
-      window.Poe2BoardReferences?.load(state.board.season ? state.board.league : null, renderAll);
+      referencesReady = window.Poe2BoardReferences?.load(state.board.season ? state.board.league : null, renderAll);
       state.error = null;
       state.loading = false;
       if (priorSeason !== undefined && priorSeason !== state.board.season) document.querySelector('.gd-dialog-close')?.click();
@@ -383,6 +331,7 @@
         renderAll();
       }
     }
+    await referencesReady;
   }
 
   refreshBtn.addEventListener('click', () => {
@@ -397,9 +346,6 @@
 
   /* ===== Header & Global Alerts ===== */
   function renderHeader() {
-    const titles = { community: state.archive ? '历史刷法参考' : '社区刷法', market: '行情与我的报价', routes: '刷图收益' };
-    document.querySelector('.site-title').textContent = titles[state.view];
-    document.title = titles[state.view] + ' · 流放刷宝玩法攻略';
     const b = state.board;
     boardCount.hidden = !b;
     const referenceTime = document.getElementById('boardReferenceTime');
@@ -410,12 +356,7 @@
       referenceTime.textContent = '参考估价采集于 ' + window.Poe2BoardReferences?.time(sample);
     }
     if (b) {
-      const counts = {
-        community: state.archive ? b.archives.length + ' 条历史刷法' : b.community.length + ' 条社区刷法',
-        market: b.quotes.length + ' 项可填报价',
-        routes: b.routes.length + ' 条收益路线'
-      };
-      boardCount.textContent = counts[state.view];
+      boardCount.textContent = b.community.length + ' 条社区刷法 · ' + b.quotes.length + ' 项报价';
     }
 
     refreshBtn.disabled = state.refreshing;
@@ -430,12 +371,7 @@
     }
 
     if (b) {
-      boardMetaEl.textContent=state.view==='market' ?
-        '按游戏市集单价填写。报价只保存在本浏览器，按赛季分开，不会上传。' :
-        '按「我的报价」比较门票成本。没有可靠样本的路线只算投入。';
-      if (state.view === 'community') {
-        boardMetaEl.textContent = state.archive ? '旧赛季的门票、掉落可能已经变化。下单前先查当季攻略。' : '点开玩法，看门票、流程、掉落和卖法。';
-      }
+      boardMetaEl.textContent = '查门票与掉落，用自己的报价计算投入和时薪。';
       footerSourceEl.textContent = b.source ? `报价方式：${b.source}` : '';
 
     } else if (state.loading) {
@@ -460,7 +396,7 @@
   function renderGlobalAlerts() {
     clearNode(globalAlertsEl);
 
-    if (state.view !== 'community' && state.board && state.board.warning) {
+    if (state.board && state.board.warning) {
       const warnBar = el('div', 'alert-banner is-warn');
       warnBar.setAttribute('role', 'status');
       warnBar.appendChild(el('span', '', `提示：${state.board.warning}`));
@@ -1237,16 +1173,16 @@
   }
 
   /* ===== Top-level Render ===== */
-  function renderActiveView() {
-    if (state.view === 'community') renderCommunity();
-    else if (state.view === 'market') renderMarket();
-    else renderRoutes();
+  function renderPanels() {
+    renderCommunity();
+    renderMarket();
+    renderRoutes();
   }
 
   function renderAll() {
     renderHeader();
     renderGlobalAlerts();
-    renderActiveView();
+    renderPanels();
   }
 
   window.PoePrices?.install(()=>{
@@ -1255,8 +1191,8 @@
     renderAll();
   });
   /* ===== Init ===== */
-  setView(state.view, { syncUrl: false });
+  renderAll();
   document.documentElement.dataset.marketReady = 'true';
   document.getElementById('market-boot-fallback')?.remove();
-  loadBoard({ manual: false });
+  loadBoard({ manual: false }).then(() => window.dispatchEvent(new Event('poe2:market-loaded')));
 })();

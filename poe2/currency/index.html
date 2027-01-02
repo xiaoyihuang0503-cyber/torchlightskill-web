@@ -8,8 +8,9 @@
   <link rel="icon" href="/poe2/favicon.svg?v=gold" type="image/svg+xml">
   <title>高价值通货图鉴 · 流放刷宝玩法攻略</title>
   <link rel="stylesheet" href="./style.css?v=5aa0bae57c" />
-<link rel="stylesheet" href="/poe2/editorial.css?v=20270102">
+<link rel="stylesheet" href="/poe2/editorial.css?v=floor-nav-v1">
 <script src="/poe2/editorial.js?v=20270102"></script>
+<script src="/poe2/floor-nav.js?v=1" defer></script>
 </head>
 <body class="poe-currency">
 <!-- poe2:shared-nav -->
@@ -49,7 +50,14 @@
     </div>
   </div>
 </header>
-  <header class="topbar">
+  <nav class="floor-nav" aria-label="楼层导航">
+    <div class="floor-nav__rail">
+      <a href="#currency-filters">通货筛选</a>
+      <a href="#currency-controls">排序与报价</a>
+      <a href="#currency-ledger">通货排行</a>
+    </div>
+  </nav>
+  <header data-floor id="currency-filters" class="topbar">
     <div class="topbar-row poe-currency-heading">
       <div class="brand-cluster">
         <h1 class="poe-page-title">高价值通货图鉴</h1>
@@ -102,7 +110,7 @@
     </section>
 
     <!-- 列表统计与排序规则条 -->
-    <div class="ledger-meta-bar">
+    <div data-floor id="currency-controls" class="ledger-meta-bar">
       <div class="ledger-summary" id="ledgerSummary">正在读取通货数据…</div>
       <div class="ledger-actions">
         <div class="sort-mode" role="group" aria-label="选择排行依据">
@@ -118,7 +126,7 @@
     <button type="button" id="resumeRun" hidden class="run-resume"></button>
     <p class="run-explain" id="runsHint" hidden></p>
     <!-- 主账本列表 -->
-    <section class="ledger-frame" aria-label="高价值通货列表">
+    <section data-floor id="currency-ledger" class="ledger-frame" aria-label="高价值通货列表">
       <div class="ledger-head" aria-hidden="true">
         <span class="col-rank">#</span>
         <span class="col-item">通货 / 分类</span>

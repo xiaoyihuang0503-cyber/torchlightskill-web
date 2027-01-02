@@ -3,7 +3,6 @@
   const home = document.querySelector('.poe-home');
   if (!home) return;
   const guides = [...home.querySelectorAll('[data-guide]')];
-  const choices = [...home.querySelectorAll('[data-choose-guide]')];
   const memoryKey = 'poe2.home-guide.v1';
   let saved;
   try { saved = JSON.parse(localStorage.getItem(memoryKey)); } catch {}
@@ -11,58 +10,26 @@
   const persist = () => {
     try { localStorage.setItem(memoryKey, JSON.stringify(saved)); } catch {}
   };
-  function setGuide(id) {
-    for (const guide of guides) guide.hidden = guide.dataset.guide !== id;
-    for (const choice of choices) choice.setAttribute('aria-pressed', String(choice.dataset.chooseGuide === id));
-  }
-  function readGuide() {
-    const requested = new URLSearchParams(location.search).get('guide');
-    setGuide(guides.some(guide => guide.dataset.guide === requested) ? requested : guides[0].dataset.guide);
-  }
-  function updateProgress(guide, mode, progress) {
-    const panel = guide.querySelector('[data-checklist="' + mode + '"]');
-    const boxes = [...panel.querySelectorAll('input[type=checkbox]')];
-    const complete = boxes.filter(box => box.checked).length;
-    progress.textContent = '已完成 ' + complete + ' / ' + boxes.length + ' 步';
-  }
   for (const guide of guides) {
-    const id = guide.dataset.guide;
-    const modeButtons = [...guide.querySelectorAll('[data-mode-choice]')];
-    const modes = [...guide.querySelectorAll('[data-checklist]')];
-    const progress = guide.querySelector('.guide-progress');
-    const data = saved[id] ||= { mode: modes[0].dataset.checklist, checks: {} };
-    function setMode(mode) {
-      if (!modes.some(panel => panel.dataset.checklist === mode)) mode = modes[0].dataset.checklist;
-      data.mode = mode;
-      for (const panel of modes) panel.hidden = panel.dataset.checklist !== mode;
-      for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.modeChoice === mode));
-      updateProgress(guide, mode, progress);
+    const data = saved[guide.dataset.guide] ||= { checks: {} };
+    for (const panel of guide.querySelectorAll('[data-checklist]')) {
+      const progress = panel.querySelector('.guide-progress');
+      const boxes = [...panel.querySelectorAll('input[type=checkbox]')];
+      function updateProgress() {
+        const complete = boxes.filter(box => box.checked).length;
+        progress.textContent = '已完成 ' + complete + ' / ' + boxes.length + ' 步';
+      }
+      for (const box of boxes) {
+        box.checked = Boolean(data.checks[box.id]);
+        box.addEventListener('change', () => {
+          data.checks[box.id] = box.checked;
+          updateProgress();
+          persist();
+        });
+      }
+      updateProgress();
     }
-    for (const box of guide.querySelectorAll('input[type=checkbox]')) {
-      box.checked = Boolean(data.checks[box.id]);
-      box.addEventListener('change', () => {
-        data.checks[box.id] = box.checked;
-        updateProgress(guide, data.mode, progress);
-        persist();
-      });
-    }
-    for (const button of modeButtons) button.addEventListener('click', () => {
-      setMode(button.dataset.modeChoice);
-      persist();
-    });
-    setMode(data.mode);
   }
-  for (const choice of choices) choice.addEventListener('click', () => {
-    if (choice.getAttribute('aria-pressed') === 'true') return;
-    const url = new URL(location.href);
-    const id = choice.dataset.chooseGuide;
-    if (id === guides[0].dataset.guide) url.searchParams.delete('guide');
-    else url.searchParams.set('guide', id);
-    history.pushState(history.state, '', url);
-    setGuide(id);
-  });
-  window.addEventListener('popstate', readGuide);
-  readGuide();
 
   const season = document.querySelector('[data-catalog]').dataset.catalog;
   const prices = window.Poe2ReferencePrices;
@@ -114,9 +81,11 @@
     expiry = setTimeout(clearExpired, Math.max(0, Date.parse(asOf) + 4 * 3600000 - Date.now()));
   }
   if (prices) {
-    refresh();
+    refresh().then(() => window.dispatchEvent(new Event('poe2:home-loaded')));
     setInterval(refresh, 300000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
     window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+  } else {
+    window.dispatchEvent(new Event('poe2:home-loaded'));
   }
 })();

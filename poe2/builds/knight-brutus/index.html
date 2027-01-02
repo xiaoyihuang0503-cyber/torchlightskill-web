@@ -149,8 +149,9 @@
 .bt-marker.is-current text,.bt-marker:focus-visible text { fill:var(--bt-board); }
 .bt-svg[data-through="1"] [data-step="2"],.bt-svg[data-through="1"] [data-step="3"],.bt-svg[data-through="2"] [data-step="3"] { opacity:.26; }
 </style>
-<link rel="stylesheet" href="/poe2/editorial.css?v=20270102">
+<link rel="stylesheet" href="/poe2/editorial.css?v=floor-nav-v1">
 <script src="/poe2/editorial.js?v=20270102"></script>
+<script src="/poe2/floor-nav.js?v=1" defer></script>
 </head>
 <body class="brutus">
 <!-- poe2:shared-nav -->
@@ -210,11 +211,19 @@
       <li><strong>POE牙医召唤</strong> · <a href="https://www.bilibili.com/video/BV1vpSVzBExA/" target="_blank" rel="noopener noreferrer">20D 畅游 T15 佣兵从 0 开始（梅德维德的砍伐侍从怒火实证）</a></li>
     </ul>
   </aside>
-  <nav class="br-jump" aria-label="攻略目录">
-    <a href="#mechanics">五大机制</a><a href="#start">从零起步</a><a href="#skills">技能五孔</a><a href="#gear">装备市集</a><a href="#tree">天赋与战旗升华</a><a href="#play">刷图与打王</a><a href="#faq">常见问题</a>
+  <nav class="floor-nav" aria-label="楼层导航">
+    <div class="floor-nav__rail">
+      <a href="#mechanics">五大机制</a>
+      <a href="#start">从零起步</a>
+      <a href="#skills">技能五孔</a>
+      <a href="#gear">装备市集</a>
+      <a href="#tree">天赋与战旗升华</a>
+      <a href="#play">刷图与打王</a>
+      <a href="#faq">常见问题</a>
+    </div>
   </nav>
 
-  <section id="mechanics">
+  <section data-floor id="mechanics">
     <h2>人物堆血力，侍从跳进怪群</h2>
     <p class="br-intro">先补齐双锤、铁腕和邪眼，伤害才够点燃。再用手套符文和项链涂油加快荣耀，最后选一条怒火路线。</p>
     <ol class="br-flow" aria-label="五个核心机制">
@@ -258,7 +267,7 @@
     </div>
   </section>
 
-  <section id="start">
+  <section data-floor id="start">
     <h2>从主线过渡到 T15</h2>
     <ol class="br-steps">
       <li><strong>先过主线、解锁骑士。</strong>以单手锤和盾配合前期自用猛击过渡。拿到尊崇导师后，在技能面板打开召唤侍从并试装武器。到 22 级可切跃击，到 45 级再换流星锤版双布鲁特斯，先满足侍从六栏装备的属性需求。</li>
@@ -282,7 +291,7 @@
     <p class="br-note">D 指神圣石，E 指崇高石。这里是三档配装预算，实际价格以国服当前挂单和通货兑换价为准。人物和侍从的力量分别在两个面板确认。</p>
   </section>
 
-  <section id="skills">
+  <section data-floor id="skills">
     <h2>技能与宝石</h2>
     <p class="br-intro">下面每排是召唤侍从面板的五个共享插槽。跃击和先祖战吼是两颗主动宝石，其余三颗是按技能标签生效的辅助宝石。</p>
     <article class="br-card br-loadout">
@@ -323,7 +332,7 @@
     </div>
   </section>
 
-  <section id="gear">
+  <section data-floor id="gear">
     <h2>全身配装与国服市集</h2>
     <p class="br-intro">交易按钮打开「瓦尔克拉斯征服者」预填筛选。稀有黄装的数值是成型目标，先按全身补齐三元抗 75%、混沌抗 60% 以上，再补生命和力量，最后才追在场范围和伤害。</p>
     <h3 class="br-subheading">侍从六栏</h3>
@@ -444,7 +453,7 @@
     <p class="br-note">部分符文、雕像及液化情感走游戏内通货兑换，血统宝石按物品名搜索或按掉落来源获取。装备交易需登录国服账号才能查看实际挂单。</p>
   </section>
 
-  <section id="tree">
+  <section data-floor id="tree">
     <h2>升华 8 点与天赋点法</h2>
     <p class="br-intro">斯瓦林盾路线用 8 点拿齐<strong>尊崇导师、正义堡垒、战旗领主和统御圣战</strong>。主树从决斗者起点沿金线点，普通属性优先选力量，敏捷和智慧先够宝石与装备需求。紫色虚线的按图索骥由均衡之符涂油获得，沿图手点要再花 7 点。</p>
     <div class="bt" id="brutus-tree">
@@ -693,7 +702,7 @@
     <p><a href="https://poe2db.tw/cn/Knight">查看国服 1.0 骑士升华</a> · <a href="https://poe2db.tw/cn/Lead_by_Example">核对按图索骥涂油</a> · <a href="https://poe2db.tw/cn/passive-skill-tree/">打开编年史天赋树</a></p>
   </section>
 
-  <section id="play">
+  <section data-floor id="play">
     <h2>实战怎么走</h2>
     <div class="br-grid br-two">
       <article class="br-card br-accent">
@@ -716,7 +725,7 @@
     <p class="br-note"><strong>高阶图优先重洗</strong>：降低最大元素抗性、怪物高额额外混沌伤害、大幅降低或无法回复生命。用梅德维德时尤其避开回复受限。0 键指侍从输出、叠怒和战吼自动运行，羁绊、主动防御和首领辅助技能按需要施放。</p>
   </section>
 
-  <section id="faq">
+  <section data-floor id="faq">
     <h2>常见问题</h2>
     <div class="br-faq">
       <details><summary>双锤为什么不触发熔岩骤雨？</summary><p>熔岩骤雨属于武器赋予技能，召唤侍从的技能说明明确排除这些技能。双锤的每 25 力量附火属于物品词缀，仍能给跃击、陨坑等攻击提供点伤。配装和伤害估算均只计可用部分。</p></details>

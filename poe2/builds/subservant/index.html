@@ -58,8 +58,9 @@
   @media(max-width:560px) { .subservant .impale-flow { grid-template-columns: minmax(0,1fr); } }
 </style>
 <meta name="robots" content="noindex, follow">
-<link rel="stylesheet" href="/poe2/editorial.css?v=20270102">
+<link rel="stylesheet" href="/poe2/editorial.css?v=floor-nav-v1">
 <script src="/poe2/editorial.js?v=20270102"></script>
+<script src="/poe2/floor-nav.js?v=1" defer></script>
 </head>
 <body class="builds subservant">
 <!-- poe2:shared-nav -->
@@ -107,8 +108,23 @@
   <p class="credit">国服 1.0 操作指南 · 参照国际服 96 级公开实装</p>
   <p><strong>打王先看 EliciusCoW 这套。</strong>贱仆挂穿刺，魔侍蛮兵的近战攻击可提取。实装未带饕餮虫群。需要找灵体时，从第五章堕落庄园进极乐之巢。</p>
   <p><a class="primary-guide" href="#impale">直达 96 级打王技能与操作</a></p>
-  <nav class="jump" aria-label="章节"><a href="#impale">96 级打王连法</a><a href="#capture">抓贱仆</a><a href="#links">图鉴与玩家连法</a><a href="#magus">恶魔术士</a><a href="#gear">装备、天赋与升华</a><a href="#play">实战手法</a><a href="#spirit">精魂试算</a><a href="#sources">来源</a></nav>
-  <section id="impale">
+  <ul class="floor-summary" aria-label="攻略摘要">
+    <li>96 级实装参考</li>
+    <li>贱仆挂穿刺</li>
+    <li>魔像战士回收层数</li>
+  </ul>
+  <nav class="floor-nav" aria-label="楼层导航">
+    <div class="floor-nav__rail">
+      <a href="#impale">96 级打王连法</a>
+      <a href="#capture">抓贱仆</a>
+      <a href="#links">图鉴与玩家连法</a>
+      <a href="#magus">恶魔术士</a>
+      <a href="#gear">装备、天赋与升华</a>
+      <a href="#play">实战手法</a>
+      <a href="#spirit">精魂试算</a>
+    </div>
+  </nav>
+  <section data-floor id="impale">
     <h2>96 级首选打王 · EliciusCoW</h2>
     <p class="credit">国际服 1.0 · 北京时间 2026 年 12 月 19 日晚公开快照 · <a href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/Eliciius-5044/EliciusCoW">角色实装与天赋</a></p>
     <article class="card" id="elicius-links">
@@ -169,7 +185,7 @@
     <p class="notice"><strong>减免前的条件例：</strong>贱仆一记物理击中为 10,000，会存入 3,000 穿刺伤害。虫群提取这层时若目标已经中毒，额外爆发 600 物理伤害。这里未扣减免，也不是实战总伤。</p>
     <p class="credit">国服 1.0 机制参照<a href="https://poe2db.tw/cn/Impale">穿刺</a>和<a href="https://poe2db.tw/cn/Ravenous_Swarm">饕餮虫群</a>。两种分工、原片和图鉴统一见<a href="#sources">来源</a>。本站仅整理分享。</p>
   </section>
-  <section id="capture">
+  <section data-floor id="capture">
     <h2>哪里抓，怎么认</h2>
     <div class="pair">
       <figure><a href="./route-map.svg"><img src="./route-map.svg" alt="第五章堕落庄园岔路到极乐之巢的地标示意" width="400" height="411"></a><figcaption>地图随机，按区域名走，从极乐之巢的怪群中认出贱仆。点图放大。</figcaption></figure>
@@ -182,7 +198,7 @@
     </ol>
     <p class="notice">Truditoru 的 1.0 记录为裸保留 <strong>32 精魂／只</strong>。编年史怪物条目仍列旧的 50，换装试算填当前武器组实扣。<a href="https://poe2spectrewiki.com/subservant-details/">1.0 贱仆图鉴</a></p>
   </section>
-  <section id="links">
+  <section data-floor id="links">
     <h2>怎么连，谁挂谁取</h2>
     <p>能施加穿刺的同一次击中无法提取。挂穿刺的那套技能和提取用的攻击要分开。贱仆跳扑用来接敌，数据冷却 6 秒，贴住后才靠近战普攻挂或取。溅射按近战打击结算。<a href="https://poe2db.tw/cn/Subservant">贱仆动作</a> · <a href="https://poe2db.tw/cn/Impale">穿刺图鉴</a></p>
     <article class="card">
@@ -244,7 +260,7 @@
     <p class="notice"><strong>特克罗的复仇是濒死效果。</strong> 贱仆生命降到 0 才进入延迟死亡阶段并获得相应效果，满血时没有这一段收益。狂噬也要留心召唤物承伤和复活空档。</p>
   </section>
 
-  <section id="magus">
+  <section data-floor id="magus">
     <h2>恶魔术士怎么配</h2>
     <p>先列主方案，后面四份国际服 1.0 旧快照供对照。斜杠前是宝石等级，后是品质。术士的法术和辅助分行列出，样本等级和实战释放顺序按各自角色与场景看。</p>
     <article class="card magus-sample" id="elicius-magus">
@@ -274,7 +290,7 @@
       <p><strong>辅助</strong>　<a href="https://poe2db.tw/cn/Romiras_Requital">罗米拉的报复</a>、<a href="https://poe2db.tw/cn/Efficiency_II">效能 II</a>、<a href="https://poe2db.tw/cn/Magnified_Area_II">范围扩大 II</a></p><p class="credit"><a href="https://poe2db.tw/cn/Vulnerability">脆弱</a>在样本中另列。</p>
     </article>
   </section>
-  <section id="gear">
+  <section data-floor id="gear">
     <h2>装备、天赋与升华</h2>
     <article class="card">
       <h3>EliciusCoW · 96 级实装重点</h3>
@@ -308,7 +324,7 @@
       </article>
     </div>
   </section>
-  <section id="play">
+  <section data-floor id="play">
     <h2>刷图与首领怎么操作</h2>
     <ol>
       <li><strong>清图。</strong> 保持召唤队伍能跟上，看到贱仆跳入第一群后再往下一群走。用了召唤生物溅射伤害 II 时，看近战打击是否扫到旁边的敌人。</li>
@@ -317,7 +333,7 @@
     </ol>
     <p>中毒目标上的穿刺提取才会触发 1.0 的相关爆炸。测试时固定装备、武器组和场景，再比较两套分工。<a href="https://poe2db.tw/cn/Hit_Damage">击中与穿刺</a></p>
   </section>
-  <section id="spirit">
+  <section data-floor id="spirit">
     <h2>空白精魂试算</h2>
     <p>在同一武器组先开启打算保留的常驻技能，再抄总精魂、其他常驻实占和每只贱仆变化后的实扣。算出的是预算能支持的数量，最终在游戏里确认数量与召唤状态。</p>
     <form id="calculator" class="card" autocomplete="off" novalidate>

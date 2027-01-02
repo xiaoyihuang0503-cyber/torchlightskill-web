@@ -11,9 +11,6 @@
 .poe-home h2 { font-size: clamp(20px, 2.5vw, 27px); line-height: 1.25; }
 .poe-home h3 { font-size: 17px; line-height: 1.35; }
 .poe-home p, .poe-home figcaption, .poe-home .guide-progress { color: var(--pn-muted); }
-.guide-picker, .guide-modes { display: flex; flex-wrap: wrap; gap: 7px; }
-.guide-picker { align-items: center; margin-bottom: 16px; }
-.guide-picker > span { font-size: 14px; color: var(--pn-muted); margin-inline-end: 3px; }
 .poe-home button {
   min-height: 44px;
   color: var(--pn-text);
@@ -35,10 +32,9 @@
 .guide-intro, .guide-panel, .guide-figure { border: 1px solid var(--pn-line); background: var(--pn-panel); border-radius: 12px; }
 .guide-intro, .guide-panel { padding: clamp(14px, 2.3vw, 24px); }
 .guide-intro { border-top: 2px solid var(--pn-focus); }
-.guide-intro h1 { font-size: clamp(33px, 5vw, 61px); line-height: 1.1; letter-spacing: -.035em; margin: 3px 0 10px; }
+.guide-intro h3 { font-size: clamp(33px, 5vw, 61px); line-height: 1.1; letter-spacing: -.035em; margin: 3px 0 10px; }
 .guide-intro .guide-season { color: var(--pn-gold); font-weight: 650; font-size: 13px; }
 
-.guide-intro .guide-modes { margin-top: 14px; }
 .guide-progress { margin-top: 6px; font-size: 13px; }
 .guide-panel > * + * { margin-top: 11px; }
 .guide-figure { padding: 9px; }
@@ -61,8 +57,6 @@
   .guide-main { gap: 12px; }
 }
 @media (max-width: 425px) {
-  .guide-picker > span { flex-basis: 100%; }
-  .guide-picker button { flex: 1; white-space: nowrap; padding-inline: 5px; }
   .poe-home { font-size: 15px; }
 }
 .guide-drop-heading, .guide-drop {
@@ -95,6 +89,5 @@
 
 
   .guide-outcomes { order: 1; }
-  .guide-intro h1 { margin-bottom: 4px; }
-  .guide-intro .guide-modes { margin-top: 9px; }
+  .guide-intro h3 { margin-bottom: 4px; }
 }

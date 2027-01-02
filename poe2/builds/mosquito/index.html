@@ -106,8 +106,9 @@
   }
 </style>
 <meta name="robots" content="noindex, follow">
-<link rel="stylesheet" href="/poe2/editorial.css?v=20270102">
+<link rel="stylesheet" href="/poe2/editorial.css?v=floor-nav-v1">
 <script src="/poe2/editorial.js?v=20270102"></script>
+<script src="/poe2/floor-nav.js?v=1" defer></script>
 </head>
 <body class="builds mosquito">
 <!-- poe2:shared-nav -->
@@ -154,8 +155,26 @@
   <p class="credit">驱炎使 · 国服 1.0 赛季 · FIDISTI 六灵体版</p>
   <p>先用马拉克斯神射手过渡。当前武器组开得出六只灾疫收割者，而且虫群和功能召唤都能一起开，再换成穿刺版。大蚊子打穿刺，饕餮虫群负责提取，打首领额外按苦痛奉献。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=191s">原片 03:11</a></p>
   <p class="credit">根据 <a href="https://www.youtube.com/watch?v=eZG2C1NV4bw">FIDISTI 原视频</a>与<a href="https://pobb.in/xFi29cR8bdMc">随片 93 级 PoB</a>整理，参照 <a href="https://kami-labs.fr/en/path-of-exile-2/builds-path-of-exile-2/build-sorciere-demon-magus-impale-infernalist-saison-1-0/">Kami Labs 12 月 18 日更新</a>。本站仅做整理分享。</p>
-  <nav class="jump" aria-label="章节"><a href="#start">抓灵体与过渡</a><a href="#capture">捕捉指南</a><a href="#keth">克斯驯兽</a><a href="#skills">完整连法</a><a href="#gear">装备</a><a href="#anoint">项链涂油</a><a href="#jewels">珠宝</a><a href="#tree">升华和天赋</a><a href="#boss">实战操作</a><a href="#damage">提伤顺序</a><a href="#spirit">精魂配置与试算</a><a href="#sources">来源</a></nav>
-  <section id="start">
+  <ul class="floor-summary" aria-label="攻略摘要">
+    <li>93 级实装参考</li>
+    <li>割裂穿刺叠伤</li>
+    <li>分开抓取虫群和执政官</li>
+  </ul>
+  <nav class="floor-nav" aria-label="楼层导航">
+    <div class="floor-nav__rail">
+      <a href="#start">抓灵体与过渡</a>
+      <a href="#capture">捕捉指南</a>
+      <a href="#skills">完整连法</a>
+      <a href="#gear">装备</a>
+      <a href="#anoint">项链涂油</a>
+      <a href="#jewels">珠宝</a>
+      <a href="#tree">升华和天赋</a>
+      <a href="#boss">实战操作</a>
+      <a href="#damage">提伤顺序</a>
+      <a href="#spirit">精魂配置与试算</a>
+    </div>
+  </nav>
+  <section data-floor id="start">
     <h2>能抓到就先存，能开六只再换</h2>
     <ol>
       <li>第二章到<a href="https://poe2db.tw/cn/Mawdun_Quarry">莫丹采石场</a>找<a href="https://poe2db.tw/cn/Plague_Harvester">灾疫收割者</a>。用等级 7 或以上的未切割技能宝石刻出<a href="https://poe2db.tw/cn/Bind_Spectre">束缚灵体</a>，打倒后选中大飞虫尸体绑定。采石场同群会有小虫，绑定前先看尸体名。编年史还列出无畏战车和无畏战车之痕。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=200s">原片 03:20</a></li>
@@ -168,7 +187,7 @@
     </details>
   </section>
 
-  <section id="capture">
+  <section data-floor id="capture">
     <h2>蚊子捕捉指南</h2>
     <p>跟 FIDISTI 配六只灾疫收割者，走莫丹采石场的<strong>尸体绑定</strong>。想另外养一只带词缀的伙伴，才走<a href="#keth">克斯的活体驯服</a>。</p>
     <div class="capture-maps">
@@ -207,7 +226,7 @@
     <p><a href="https://poe2db.tw/cn/Atlas_passive_skill">异界补充</a>：完成东方或西方通道后，70 级以上异界地图可用「适应生物学」或「变异怪物」提高地图稀有怪的词缀上限与几率。这不影响剧情克斯，也不保证刷到蚊子，驯兽仍最多保留 4 条。</p>
     <p class="credit">克斯补充路线依据 <a href="https://www.youtube.com/watch?v=K4jnuFVdtFs&amp;t=9s">토리센세的示范视频</a>整理。两张地图按<a href="https://poe2db.tw/cn/Mawdun_Quarry">莫丹采石场</a>、<a href="https://poe2db.tw/cn/Keth">克斯</a>的区域资料和视频地标绘制，区域与事件标记参考编年史，采石场地貌参考 <a href="https://mobalytics.gg/poe-2/guides/campaign-layout-act-2">Mobalytics 第二章示例</a>。本站仅做整理分享。</p>
   </section>
-  <section id="skills">
+  <section data-floor id="skills">
     <div id="skills-full">
     <h2>终局技能栏</h2>
     <nav class="skill-views" aria-label="技能栏视图">
@@ -567,7 +586,7 @@
     </div>
   </section>
 
-  <section id="gear">
+  <section data-floor id="gear">
     <h2>装备逐部位对照</h2>
     <p>换装先保六只、虫群和功能召唤，再补生命、抗性和护盾。想按原配做七件计数前，先看<a href="#swarm-check">苍白王谕的作者提醒</a>。标出的 +4／+2 是作者配装目标，逐件替换后都回技能栏试开。各卡的精魂和保留效能数值是作者随片 PoB 的本次实装，仅供对照。</p>
     <ul class="gear">
@@ -586,7 +605,7 @@
     </ul>
   </section>
 
-  <section id="anoint">
+  <section data-floor id="anoint">
     <h2>项链涂油</h2>
     <p>FIDISTI 的 93 级随片 PoB 实装<strong>太阳项链 + 督军领袖</strong>。照原配就买浓缩的液化恐惧两份、液化偏执一份，按下图从第 1 格放到第 3 格。<a href="https://pobb.in/xFi29cR8bdMc">作者配装</a></p>
     <article class="card anoint-recipe" data-recipe="Warlord_Leader">
@@ -684,7 +703,7 @@
     </div>
     <p class="credit">任务和材料参照<a href="https://poe2db.tw/cn/Strange_Reflection">编年史任务资料</a>、<a href="https://poe2db.tw/cn/Liquid_Emotions">液化情感图鉴</a>与<a href="https://wap.gamersky.com/gl/Content-2268886.html">国服 1.0 路线说明</a>。小图来自编年史。</p>
   </section>
-  <section id="jewels">
+  <section data-floor id="jewels">
     <h2>珠宝怎样核七件和种子</h2>
     <article class="card">
       <h3><span class="item"><img src="./pale-sovereigns-demand.webp" alt="" width="40" height="40"><a href="https://poe2db.tw/cn/Pale_Sovereigns_Demand">苍白王谕</a></span></h3>
@@ -710,7 +729,7 @@
       <p class="credit"><a href="https://poe2db.tw/cn/Liquid_Emotions">蓝玉工艺数值与材料来源</a></p>
     </div>
   </section>
-  <section id="tree">
+  <section data-floor id="tree">
     <h2>升华和 93 级天赋</h2>
     <ul class="gear">
       <li><strong><a href="https://poe2db.tw/cn/Vassal_of_KTash">科塔席家臣</a></strong><p>取得恶魔术士。</p></li>
@@ -725,7 +744,7 @@
     <details><summary>查看图中 22 个大点的国服名称</summary><ol class="node-list"><li><a href="https://poe2db.tw/cn/Insightfulness">洞察万物</a> <small>· Insightfulness</small></li><li><a href="https://poe2db.tw/cn/Illuminated_Crown">明光冠冕</a> <small>· Illuminated Crown</small></li><li><a href="https://poe2db.tw/cn/Melding">融合</a> <small>· Melding</small></li><li><a href="https://poe2db.tw/cn/Elemental_Force">元素之力</a> <small>· Elemental Force</small></li><li><a href="https://poe2db.tw/cn/Right_Hand_of_Darkness">黑暗的右臂</a> <small>· Right Hand of Darkness</small></li><li><a href="https://poe2db.tw/cn/Dampening_Shield">抑能护盾</a> <small>· Dampening Shield</small></li><li><a href="https://poe2db.tw/cn/Growing_Swarm">成群结队</a> <small>· Growing Swarm</small></li><li><a href="https://poe2db.tw/cn/Silent_Guardian">沉默卫士</a> <small>· Silent Guardian</small></li><li><a href="https://poe2db.tw/cn/Holy_Protector">神圣捍卫者</a> <small>· Holy Protector</small></li><li><a href="https://poe2db.tw/cn/Entropic_Incarnation">熵能化身</a> <small>· Entropic Incarnation</small></li><li><a href="https://poe2db.tw/cn/Lord_of_Horrors">惊怖主宰</a> <small>· Lord of Horrors</small></li><li><a href="https://poe2db.tw/cn/Vile_Mending">邪恶愈合</a> <small>· Vile Mending</small></li><li><a href="https://poe2db.tw/cn/Restless_Dead">无宁之众</a> <small>· Restless Dead</small></li><li><a href="https://poe2db.tw/cn/Enhanced_Barrier">强化圣盾</a> <small>· Enhanced Barrier</small></li><li><a href="https://poe2db.tw/cn/Expendable_Army">敢死大军</a> <small>· Expendable Army</small></li><li><a href="https://poe2db.tw/cn/Bringer_of_Order">秩序使者</a> <small>· Bringer of Order</small></li><li><a href="https://poe2db.tw/cn/Armed_Force">武装力量</a> <small>· Armed Force</small></li><li><a href="https://poe2db.tw/cn/Raw_Power">原始力量</a> <small>· Raw Power</small></li><li><a href="https://poe2db.tw/cn/Firestarter">引火</a> <small>· Firestarter</small></li><li><a href="https://poe2db.tw/cn/Relentless_Fallen">无情陨落</a> <small>· Relentless Fallen</small></li><li><a href="https://poe2db.tw/cn/Crystalline_Flesh">结晶之躯</a> <small>· Crystalline Flesh</small></li><li><a href="https://poe2db.tw/cn/Patient_Barrier">坚忍屏障</a> <small>· Patient Barrier</small></li></ol></details>
     <p>优先核对惊怖主宰的保留效能和珠宝孔是否正确。图是终局分配，升华先后与过渡点法可按当前装备调整。<a href="https://kami-labs.fr/wp-content/uploads/poe2-builds/BUILD-1369/tree-viewer.html?embed=1&amp;lang=en">打开 Kami 同版交互天赋</a>。</p>
   </section>
-  <section id="boss">
+  <section data-floor id="boss">
     <h2>刷图走位，打首领先放奉献</h2>
     <ol>
       <li><strong>普通怪群。</strong> 维持主武器组，走进召唤物能接敌的位置，再继续走向下一群；让恶魔术士和召唤军队出手。<a class="timecode" href="https://www.youtube.com/watch?v=eZG2C1NV4bw&amp;t=450s">原片 07:30</a></li>
@@ -735,7 +754,7 @@
     <p class="credit">补充核对：作者把穿刺提取后的清怪效果称为爆炸。<a href="https://poe2db.tw/cn/Version_1.0.0">1.0 版本说明</a>注明爆炸涉及目标中毒，别把每次提取都当成必定爆炸。连法和打法依据作者演示与配装整理，站内未做国服服务器实战复演。</p>
   </section>
 
-  <section id="damage">
+  <section data-floor id="damage">
     <h2>提伤顺序</h2>
     <p>先让六只大蚊子、饕餮虫群和功能召唤一起运转，再花钱追伤害。打首领优先修站位和奉献覆盖，接着补灵体等级。</p>
     <h3>作者原配怎么打</h3>
@@ -753,7 +772,7 @@
       <li><strong>功能技能都开着，才考虑加数量。</strong> 假设单只大蚊子伤害相同，其他条件不变，4→5 约 +25%、5→6 约 +20%、6→7 约 +16.7%，这些都只算大蚊子本体。别为多一只关虫群或功能召唤。<a href="#spirit">精魂拆账与试算</a></li>
     </ol>
   </section>
-  <section id="spirit">
+  <section data-floor id="spirit">
     <h2>六只灾疫收割者的精魂配置</h2>
     <div class="card spirit-budget">
       <h3>作者的 383 精魂从哪来</h3>
