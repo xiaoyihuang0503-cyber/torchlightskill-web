@@ -11044,6 +11044,118 @@
       "region": "global",
       "language": "en",
       "platform": "Reddit"
+    },
+    {
+      "type": "developer",
+      "category": "statement",
+      "author": "〖暗鸦〗阿宽",
+      "account_id": "35044563",
+      "verified_on": "2027-01-02",
+      "claim_status": "confirmed",
+      "region": "CN",
+      "language": "zh-CN",
+      "platform": "TapTap",
+      "statement_kind": "post",
+      "id": "taptap-501808057378932368",
+      "season": "SS3",
+      "title": "阿宽：竞赛服异常成绩将从排名中剔除",
+      "event_at": "2024-01-31",
+      "source_published_at": "2024-01-31",
+      "summary": "官方称发现非正常手段修改竞速成绩的情况，宣布在奖励结算时排查并剔除异常排名。原帖截至2024年2月5日的修改版已公布排查结果并说明剔除成绩；具体执行时刻和奖励发放情况未核实。不代表SS15竞赛规则。",
+      "source_url": "https://www.taptap.cn/moment/501808057378932368?group_id=207687",
+      "source_title": "〖双生梦魇〗竞赛服异常成绩说明",
+      "tags": [
+        "暗鸦发帖",
+        "历史发言",
+        "竞赛公平"
+      ],
+      "commitment_status": "官方修改版公布排查与剔除结果，实际结算未独立核实",
+      "related_sources": [
+        {
+          "url": "https://www.taptap.cn/app/172664/topic?group_label_id=772618&page=10&type=group_label",
+          "title": "官方公告列表：初发2024-01-31"
+        }
+      ]
+    },
+    {
+      "type": "developer",
+      "category": "statement",
+      "author": "〖暗鸦〗阿宽",
+      "account_id": "35044563",
+      "verified_on": "2027-01-02",
+      "claim_status": "confirmed",
+      "region": "CN",
+      "language": "zh-CN",
+      "platform": "TapTap",
+      "statement_kind": "post",
+      "id": "taptap-565954816581305313-script-monitoring",
+      "season": "SS5",
+      "title": "阿宽：脚本监测以行为分析为依据",
+      "event_at": "2024-07-26",
+      "source_published_at": "2024-07-26",
+      "summary": "阿宽回应限制召唤职业创建的提议，称脚本监测按行为分析，覆盖所有英雄特性；英雄榜与避难所显示快照可能仍包含被封账号的数据。该发言仅说明当时的监管思路，不足以判断SS15局外AI工具是否违规。",
+      "source_url": "https://www.taptap.cn/moment/565954816581305313?group_id=207687",
+      "source_title": "〖暗鸦角落〗",
+      "tags": [
+        "暗鸦发帖",
+        "历史发言",
+        "游戏公平",
+        "脚本治理"
+      ],
+      "response_format": "public_qa",
+      "reply_to": "是否应限制召唤职业的创建以处理脚本工作室？",
+      "commitment_status": "官方称持续监管；当前执行规则待核实"
+    },
+    {
+      "type": "developer",
+      "category": "statement",
+      "author": "〖暗鸦〗阿宽",
+      "account_id": "35044563",
+      "verified_on": "2027-01-02",
+      "claim_status": "confirmed",
+      "region": "CN",
+      "language": "zh-CN",
+      "platform": "TapTap",
+      "statement_kind": "post",
+      "id": "taptap-560862303608638013",
+      "season": "SS5",
+      "title": "阿宽：承认当季初火源质产出超预期，准备下赛季调整",
+      "event_at": "2024-07-12",
+      "source_published_at": "2024-07-12",
+      "summary": "阿宽表示当季初火源质产出超出预期，团队将参考本季经验准备下一赛季调整，同时考虑当季增加可玩内容并持续修复异常。未公布具体经济调整措施，后续执行待核实。",
+      "source_url": "https://www.taptap.cn/moment/560862303608638013",
+      "source_title": "〖暗鸦角落〗",
+      "tags": [
+        "暗鸦发帖",
+        "历史发言",
+        "赛季经济"
+      ],
+      "commitment_status": "计划调整；具体措施及实施待补证"
+    },
+    {
+      "id": "reddit-1xytspx",
+      "type": "community",
+      "category": "discussion",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit",
+      "season": "未确认",
+      "title": "海外玩家讨论稀有掉落玩法的收益波动与契灵门槛",
+      "author": "Altruistic-Meet1744",
+      "event_at": null,
+      "source_published_at": null,
+      "date_status": "unknown",
+      "verified_on": "2027-01-02",
+      "summary": "玩家对比稳定产出与依赖稀有掉落的玩法，称守夜与明月类玩法的短时体验不及视频中的收益预期，并询问低等级契灵玩家适合的策略。作者明确未用收益统计工具；评论指出稀有掉落的波动、投入成本及样本不足，不能据此认定掉率改动或收益水平。",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1xytspx/why_lucky_drop_farms_feels_so_bad/",
+      "source_title": "Why lucky drop farms feels so bad",
+      "tags": [
+        "海外论坛",
+        "打宝策略",
+        "收益波动",
+        "契灵"
+      ],
+      "claim_status": "player_view"
     }
   ],
   "hotfix_coverage": {
