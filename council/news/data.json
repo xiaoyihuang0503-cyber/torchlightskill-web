@@ -4799,13 +4799,13 @@
       "id": "reddit-1yaiuac",
       "type": "community",
       "category": "discussion",
-      "season": "未确认",
+      "season": "SS14",
       "title": "海外工具 TLI Companion 招募构筑测试用户",
       "author": "u/julien-sz",
-      "event_at": null,
-      "source_published_at": null,
-      "date_status": "unknown",
-      "verified_on": "2026-12-30",
+      "event_at": "2026-12-01",
+      "source_published_at": "2026-12-01",
+      "date_status": "confirmed",
+      "verified_on": "2027-01-02",
       "summary": "作者介绍分阶段构筑指南、角色数据读取和下一步购买建议；编辑补充称测试计划改为开放参与。作者称伤害计算仍需校验，评论关注单位初火投入能带来多少伤害。工具进展为作者自述，尚未独立测试。",
       "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1yaiuac/closed_beta_tli_companion_is_looking_for_testers/",
       "source_title": "[Closed beta] TLI Companion is looking for testers: build planner, build guides, and an app that follows your build with you",
@@ -4817,7 +4817,8 @@
       "claim_status": "player_view",
       "region": "global",
       "language": "en",
-      "platform": "Reddit"
+      "platform": "Reddit",
+      "correction_note": "2027-01-02：Reddit 原帖索引显示明确日历日期，补齐原始发帖日；属于历史讨论。"
     },
     {
       "id": "reddit-1y6r2kt",
@@ -5982,15 +5983,16 @@
       ],
       "type": "community",
       "category": "discussion",
-      "season": "未确认",
-      "event_at": null,
-      "source_published_at": null,
-      "date_status": "unknown",
-      "verified_on": "2026-12-31",
+      "season": "SS14",
+      "event_at": "2026-12-02",
+      "source_published_at": "2026-12-02",
+      "date_status": "confirmed",
+      "verified_on": "2027-01-02",
       "claim_status": "player_view",
       "region": "global",
       "language": "en",
-      "platform": "Reddit"
+      "platform": "Reddit",
+      "correction_note": "2027-01-02：Reddit 原帖索引显示明确日历日期，补齐原始发帖日；属于历史讨论。"
     },
     {
       "id": "taptap-662397292308859332-20250702-server",
@@ -10937,6 +10939,30 @@
         "构筑平衡",
         "视觉反馈"
       ]
+    },
+    {
+      "id": "reddit-1x8cosn",
+      "type": "community",
+      "category": "discussion",
+      "season": "SS14",
+      "title": "海外历史讨论：TLI Companion 发布搬砖收益与构筑排行榜工具",
+      "author": "julien-sz",
+      "event_at": "2026-10-17",
+      "source_published_at": "2026-10-17",
+      "verified_on": "2027-01-02",
+      "summary": "作者发布免费玩家工具，提供地图收益与每小时初火估算、刷图会话记录、分服务器的英雄构筑排行榜。10月18日回复称新增背包估价，并提醒交易行价格需要复核。功能与数据读取方式为作者自述，未独立测试或取得官方认可。",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1x8cosn/i_made_tli_companion_a_free_live_profit_overlay/",
+      "source_title": "I made TLI Companion – a free live profit overlay + farm session tracker + class meta (per server & global) for Torchlight: Infinite",
+      "tags": [
+        "海外论坛",
+        "历史讨论",
+        "玩家工具",
+        "收益统计"
+      ],
+      "claim_status": "player_view",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit"
     }
   ],
   "hotfix_coverage": {
