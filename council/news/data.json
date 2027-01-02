@@ -6436,8 +6436,8 @@
       "account_id": "35044563",
       "event_at": "2025-04-30",
       "source_published_at": "2025-04-18",
-      "verified_on": "2026-12-31",
-      "summary": "该次更新的主题索引，完整改动与适用条件见官方原帖。",
+      "verified_on": "2027-01-02",
+      "summary": "官方更新合集明确记载，提高深空难度空岛金币的掉落量及8级劳工出现率。阿宽同日暗鸦角落说明，这次调整是对赛季收益偏低、肝度偏高反馈的回应，并表示将持续关注体验。",
       "source_url": "https://www.taptap.cn/moment/662397292308859332",
       "source_title": "〖沙海大亨〗更新修复内容合集（最新7月2日更新）",
       "tags": [
@@ -6451,7 +6451,13 @@
       "region": "CN",
       "language": "zh-CN",
       "platform": "TapTap",
-      "statement_kind": "post"
+      "statement_kind": "post",
+      "related_sources": [
+        {
+          "url": "https://www.taptap.cn/moment/666700185925061455?group_id=207687",
+          "title": "〖暗鸦角落〗祝各位猎人劳动节快乐！（2025-04-30页面更新时间）"
+        }
+      ]
     },
     {
       "id": "taptap-662397292308859332-20250429-crash",
@@ -10958,6 +10964,81 @@
         "历史讨论",
         "玩家工具",
         "收益统计"
+      ],
+      "claim_status": "player_view",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit"
+    },
+    {
+      "id": "taptap-887372270719206029",
+      "type": "community",
+      "category": "discussion",
+      "season": "SS14",
+      "title": "玩家担忧历代玩法养成材料的长期成本",
+      "author": "。。。",
+      "event_at": "2026-12-30",
+      "source_published_at": "2026-12-30",
+      "verified_on": "2027-01-02",
+      "summary": "玩家担忧新增赛季玩法和契灵不断增加，会分散旧玩法的参与人数；如果旧养成材料供给不足，可能推高构筑成本。该帖为玩家对经济系统的判断，未提供市场数据验证，也没有官方回应。",
+      "source_url": "https://www.taptap.cn/moment/887372270719206029?group_id=207687",
+      "source_title": "我也好奇以后玩法养成太多怎么办",
+      "tags": [
+        "国内社区",
+        "赛季养成",
+        "材料供给",
+        "契灵"
+      ],
+      "claim_status": "player_view",
+      "region": "CN",
+      "language": "zh-CN",
+      "platform": "TapTap"
+    },
+    {
+      "id": "reddit-1xux3oy",
+      "type": "community",
+      "category": "discussion",
+      "season": "SS14",
+      "title": "海外历史讨论：刺客信条联动公布后的商业化与风格担忧",
+      "author": "Old-Employment881",
+      "event_at": "2026-11-13",
+      "source_published_at": "2026-11-13",
+      "verified_on": "2027-01-02",
+      "summary": "作者分享对联动公告的评论文章，原帖及其回复中有玩家担忧付费设计、联动IP与原游戏风格的融合，也有人表示等待具体内容。属于SS14期间对SS15联动的历史讨论；不能据此判断实际付费方案或全体玩家态度。",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1xux3oy/the_greatest_announcement_in_history_is_an/",
+      "source_title": "The \"Greatest Announcement in History\" is an Assassin's Creed crossover - My Take on it",
+      "tags": [
+        "海外论坛",
+        "历史讨论",
+        "SS15",
+        "刺客信条",
+        "商业化"
+      ],
+      "claim_status": "player_view",
+      "region": "global",
+      "language": "en",
+      "platform": "Reddit"
+    },
+    {
+      "id": "reddit-1y4cqmn",
+      "type": "community",
+      "category": "discussion",
+      "season": "未确认",
+      "title": "TLI Toolkit 整合收益统计与玩法建议，玩家工具讨论共享数据成本",
+      "author": "SheF1k",
+      "event_at": null,
+      "source_published_at": null,
+      "date_status": "unknown",
+      "verified_on": "2027-01-02",
+      "summary": "作者介绍整合日志收益统计、屏幕识别玩法建议及交易行估价的非官方测试工具，称游戏操作仍由玩家完成。TITrack 维护者在评论区提出众包价格数据的持续贡献、服务器成本及数据分散问题，双方讨论共享数据与分摊成本的可能性，未确认合作实施。作者也说明默认开启部分数据共享、诊断和识别回放；工具安全性及官方认可情况未独立核实。",
+      "source_url": "https://www.reddit.com/r/TorchlightInfinite/comments/1y4cqmn/i_got_tired_of_running_three_torchlight_infinite/",
+      "source_title": "I got tired of running three Torchlight Infinite tools, so I made one",
+      "tags": [
+        "海外论坛",
+        "玩家工具",
+        "收益统计",
+        "共享数据",
+        "隐私"
       ],
       "claim_status": "player_view",
       "region": "global",
